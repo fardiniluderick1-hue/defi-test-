@@ -1,0 +1,2112 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>L'Élite des Enchères - Édition Légendaire Ultime</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-black: #070709;
+      --gold-light: #fff0a5;
+      --gold-main: #d4af37;
+      --gold-dark: #996515;
+      --gold-rgb: 212, 175, 55;
+      --silver-light: #ffffff;
+      --silver-main: #c0c0c0;
+      --silver-dark: #7a7d85;
+      --danger-red: #ff4d4d;
+      --success-green: #2ecc71;
+      --anim-speed: 0.4s;
+      --font-scale: 1rem;
+      --cursor-url: auto;
+      --ui-scale: 1;
+      --app-zoom: 1;
+      --vignette-opacity: 0.4;
+      --glass-blur: 8px;
+    }
+
+    body { cursor: var(--cursor-url); }
+    body.cursor-gold { --cursor-url: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'><polygon points='0,0 0,20 6,14 14,22 17,19 9,11 16,11' fill='%23d4af37' stroke='%23fff0a5' stroke-width='1'/></svg>"), auto; }
+    body.cursor-neon { --cursor-url: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'><circle cx='13' cy='13' r='8' fill='none' stroke='%233498db' stroke-width='2'/><circle cx='13' cy='13' r='2' fill='%23ffffff'/></svg>") 13 13, auto; }
+    
+    /* Palette étendue de Thèmes Dynamiques */
+    body.theme-pink { --gold-light: #ffc2d1; --gold-main: #ff668a; --gold-dark: #b32d4a; --gold-rgb: 255, 102, 138; }
+    body.theme-green { --gold-light: #b3ffcc; --gold-main: #2ecc71; --gold-dark: #196f3d; --gold-rgb: 46, 204, 113; }
+    body.theme-blue { --gold-light: #b3d9ff; --gold-main: #3498db; --gold-dark: #1b4f72; --gold-rgb: 52, 152, 219; }
+    body.theme-red { --gold-light: #ffb3b3; --gold-main: #e74c3c; --gold-dark: #922b21; --gold-rgb: 231, 76, 60; }
+    body.theme-bronze { --gold-light: #ffd1a5; --gold-main: #cd7f32; --gold-dark: #8c531e; --gold-rgb: 205, 127, 50; }
+    body.theme-emerald { --gold-light: #a5ffd6; --gold-main: #00a86b; --gold-dark: #004d2c; --gold-rgb: 0, 168, 107; }
+    body.theme-amethyst { --gold-light: #e3a5ff; --gold-main: #9966cc; --gold-dark: #5c3a8c; --gold-rgb: 153, 102, 204; }
+    body.theme-carbon { --gold-light: #dcdce0; --gold-main: #7f8c8d; --gold-dark: #2c3e50; --gold-rgb: 127, 140, 141; }
+    body.theme-cyberpunk { --gold-light: #f3e600; --gold-main: #00f0ff; --gold-dark: #7209b7; --gold-rgb: 0, 240, 255; }
+    body.theme-sunset { --gold-light: #ffadad; --gold-main: #ff70a6; --gold-dark: #9b2226; --gold-rgb: 255, 112, 166; }
+    body.theme-obsidian { --gold-light: #b5b5b5; --gold-main: #4a4e69; --gold-dark: #22223b; --gold-rgb: 74, 78, 105; }
+    body.theme-neonpurple { --gold-light: #f72585; --gold-main: #7209b7; --gold-dark: #3a0ca3; --gold-rgb: 114, 9, 183; }
+
+    /* Mode Tactile élargi */
+    body.touch-large .game-btn,
+    body.touch-large .opt-btn,
+    body.touch-large .settings-tab-btn {
+      padding-top: 15px !important;
+      padding-bottom: 15px !important;
+      font-size: 0.9rem !important;
+    }
+
+    * { scrollbar-width: thin; scrollbar-color: var(--gold-main) rgba(15, 15, 20, 0.9); }
+    *::-webkit-scrollbar { width: 8px; height: 8px; }
+    *::-webkit-scrollbar-track { background: rgba(10, 10, 14, 0.95); }
+    *::-webkit-scrollbar-thumb { background-color: var(--gold-main); border-radius: 4px; border: 2px solid rgba(10, 10, 14, 0.95); }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body, html {
+      width: 100%; height: 100%; background-color: var(--bg-black);
+      font-family: 'Montserrat', sans-serif; overflow: hidden; color: #ffffff; font-size: var(--font-scale);
+    }
+
+    #app-viewport {
+      width: 100%; height: 100%; position: relative; overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+      transform: scale(var(--app-zoom)); transform-origin: center center;
+      transition: transform 0.25s ease;
+    }
+
+    #cinematic-vignette {
+      position: fixed; inset: 0; pointer-events: none; z-index: 50;
+      background: radial-gradient(circle at 50% 50%, transparent 40%, rgba(0,0,0,var(--vignette-opacity)) 100%);
+      transition: opacity 0.3s ease;
+    }
+
+    .gold-frame-top, .gold-frame-bottom {
+      position: fixed; left: 0; width: 100%; height: 4px;
+      background: linear-gradient(90deg, var(--gold-dark), var(--gold-light), var(--gold-main), var(--gold-light), var(--gold-dark));
+      box-shadow: 0 0 18px rgba(var(--gold-rgb), 0.75); z-index: 100; pointer-events: none;
+    }
+    .gold-frame-top { top: 0; }
+    .gold-frame-bottom { bottom: 0; }
+
+    #fps-counter {
+      position: fixed; top: 14px; right: 20px; z-index: 950;
+      background: rgba(10, 10, 15, 0.85); border: 1px solid rgba(var(--gold-rgb), 0.5);
+      color: var(--gold-light); padding: 4px 10px; border-radius: 8px;
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 1px;
+      display: none; pointer-events: none; box-shadow: 0 4px 12px rgba(0,0,0,0.6);
+    }
+    #top-hud-info {
+      position: fixed; top: 14px; right: 95px; z-index: 950;
+      display: flex; gap: 12px; pointer-events: none; font-size: 0.72rem; font-weight: 700;
+      color: var(--silver-main);
+    }
+    .hud-badge {
+      background: rgba(10, 10, 15, 0.85); border: 1px solid rgba(var(--gold-rgb), 0.3);
+      padding: 4px 8px; border-radius: 8px; display: none;
+    }
+
+    .mouse-sparkle {
+      position: fixed; pointer-events: none; border-radius: 50%;
+      background: radial-gradient(circle, #fff 0%, var(--gold-light) 40%, var(--gold-main) 100%);
+      box-shadow: 0 0 10px var(--gold-main);
+      z-index: 9998;
+      animation: mouseSparkleFade 0.6s linear forwards;
+    }
+    @keyframes mouseSparkleFade {
+      0% { transform: scale(1); opacity: 1; }
+      100% { transform: scale(0.2) translateY(15px); opacity: 0; }
+    }
+
+    .animated-bg {
+      position: fixed; inset: 0; z-index: 1;
+      background: radial-gradient(circle at 50% 50%, #141419 0%, #050507 100%);
+      overflow: hidden; pointer-events: none;
+      transition: opacity 0.4s ease;
+    }
+    .animated-bg.paused-fx .light-orb,
+    .animated-bg.paused-fx .sparkle-particle { display: none; }
+
+    .light-orb {
+      position: absolute; border-radius: 50%; filter: blur(90px); opacity: 0.35;
+      animation: floatOrb 12s infinite alternate ease-in-out; pointer-events: none;
+    }
+    .orb-gold { width: 45vw; height: 45vw; background: radial-gradient(circle, var(--gold-main), transparent 70%); top: -10%; left: -10%; }
+    .orb-silver { width: 40vw; height: 40vw; background: radial-gradient(circle, var(--silver-main), transparent 70%); bottom: -10%; right: -10%; animation-delay: -6s; }
+    @keyframes floatOrb { 0% { transform: translate(0, 0) scale(1); } 100% { transform: translate(8vw, 6vh) scale(1.15); } }
+
+    .sparkle-particle {
+      position: absolute; border-radius: 50%;
+      background: radial-gradient(circle, #ffffff 0%, var(--gold-light) 45%, transparent 100%);
+      box-shadow: 0 0 10px var(--gold-main), 0 0 20px var(--gold-light);
+      pointer-events: none;
+      animation: sparkleFloat linear infinite;
+    }
+    @keyframes sparkleFloat {
+      0% { transform: translateY(105vh) scale(0.4); opacity: 0; }
+      20% { opacity: 0.9; }
+      80% { opacity: 0.8; }
+      100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+    }
+
+    #splash-screen {
+      position: fixed; inset: 0; z-index: 500; background: var(--bg-black);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px;
+      transition: opacity var(--anim-speed) ease, transform var(--anim-speed) ease;
+    }
+    #splash-screen.hidden { opacity: 0; transform: scale(1.08); pointer-events: none; }
+
+    .logo-emblem {
+      width: 80px; height: 80px; margin-bottom: 20px; border-radius: 50%; border: 2px solid var(--gold-main);
+      display: flex; align-items: center; justify-content: center; box-shadow: 0 0 25px rgba(var(--gold-rgb), 0.45);
+    }
+    .logo-emblem svg { width: 42px; height: 42px; fill: var(--gold-light); }
+
+    .metallic-title {
+      font-family: 'Cinzel', serif; font-weight: 800; text-align: center; text-transform: uppercase; letter-spacing: 3px;
+      background: linear-gradient(135deg, var(--silver-light) 0%, var(--silver-main) 25%, var(--gold-light) 50%, var(--gold-main) 75%, var(--silver-light) 100%);
+      background-size: 200% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      animation: shineText 4s linear infinite;
+    }
+    #splash-screen .metallic-title { font-size: clamp(1.8rem, 5vw, 3.5rem); margin-bottom: 35px; }
+    @keyframes shineText { to { background-position: 200% center; } }
+
+    .loader-container { width: min(380px, 80vw); height: 8px; background: rgba(255, 255, 255, 0.08); border-radius: 20px; overflow: hidden; }
+    .loader-bar { width: 0%; height: 100%; border-radius: 20px; background: linear-gradient(90deg, var(--silver-main), var(--gold-light), var(--gold-main)); animation: loadLiquid 1.6s cubic-bezier(0.4, 0, 0.2, 1) forwards; }
+    @keyframes loadLiquid { 100% { width: 100%; } }
+
+    .game-btn {
+      background: #e8dcc4; color: #1a1814; border: 2px solid rgba(255, 255, 255, 0.45);
+      border-radius: 14px; font-family: 'Montserrat', sans-serif; font-weight: 700; text-transform: uppercase; letter-spacing: 1.8px;
+      cursor: var(--cursor-url); box-shadow: 0 8px 25px rgba(0, 0, 0, 0.6); transition: all 0.25s ease;
+    }
+    .game-btn:hover:not(:disabled), .game-btn.selected-gamepad {
+      background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold-main) 50%, var(--gold-dark) 100%);
+      color: #09090b; border-color: var(--gold-light); transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 10px 28px rgba(var(--gold-rgb), 0.45);
+    }
+    .game-btn:disabled { opacity: 0.42; cursor: not-allowed; filter: grayscale(75%); }
+
+    #main-menu {
+      position: relative; z-index: 10; width: 100%; height: 100%;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px;
+      transition: filter 0.45s ease, opacity 0.45s ease, transform 0.45s ease;
+    }
+    body.modal-open #main-menu,
+    body.modal-open .sidebar {
+      filter: blur(14px) brightness(0.45);
+      opacity: 0.25;
+      pointer-events: none;
+    }
+
+    .hero-block {
+      display: flex; flex-direction: column; align-items: center; text-align: center; justify-content: center;
+      transition: transform 0.65s cubic-bezier(0.25, 1, 0.5, 1), opacity var(--anim-speed) ease; gap: 14px;
+    }
+    .hero-block.shifted { transform: translateX(180px); }
+    .hero-title { font-size: clamp(2rem, 5.5vw, 4.2rem); margin-bottom: 6px; }
+    .hero-subtitle { font-size: clamp(0.85rem, 2vw, 1.1rem); letter-spacing: 5px; text-transform: uppercase; color: var(--silver-main); margin-bottom: 24px; font-weight: 600; }
+    
+    .start-actions-group {
+      display: flex; flex-direction: column; align-items: center; gap: 14px;
+      transition: all 0.4s ease;
+    }
+    .start-actions-group.hidden-element {
+      opacity: 0; transform: scale(0.9); pointer-events: none; height: 0; overflow: hidden; margin: 0;
+    }
+    .btn-start { padding: 17px 52px; font-size: clamp(0.95rem, 2vw, 1.15rem); }
+    .btn-auth-secondary {
+      background: rgba(255, 255, 255, 0.06); color: var(--gold-light);
+      border: 1px solid rgba(var(--gold-rgb), 0.55); padding: 12px 32px; font-size: 0.82rem;
+    }
+
+    .sidebar {
+      position: fixed; top: 4px; bottom: 4px; left: 0; width: 295px;
+      background: rgba(12, 12, 18, 0.96); border-right: 1px solid rgba(var(--gold-rgb), 0.4);
+      box-shadow: 10px 0 40px rgba(0, 0, 0, 0.88); z-index: 30;
+      display: flex; flex-direction: column; justify-content: space-between;
+      padding: 24px 20px;
+      transform: translateX(-105%); 
+      transition: transform 0.65s cubic-bezier(0.25, 1, 0.5, 1), filter 0.45s ease, opacity 0.45s ease;
+    }
+    .sidebar.open { transform: translateX(0); }
+
+    .sidebar-header {
+      border-bottom: 1px solid rgba(var(--gold-rgb), 0.35); padding-bottom: 14px;
+      display: flex; align-items: center; gap: 12px; flex-shrink: 0;
+    }
+    .user-profile-mini {
+      width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--gold-main);
+      background: #111; display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 0 12px rgba(var(--gold-rgb), 0.35); font-weight: 800; color: var(--gold-light);
+    }
+    .sidebar-brand { font-family: 'Cinzel', serif; font-size: 1.05rem; font-weight: 800; background: linear-gradient(90deg, var(--silver-light), var(--gold-main)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .sidebar-username { font-size: 0.78rem; color: var(--silver-main); font-weight: 600; }
+
+    .sidebar-nav {
+      display: flex; flex-direction: column; gap: 11px; margin: auto 0; width: 100%;
+    }
+    .sidebar-btn { width: 100%; padding: 13px 18px; font-size: 0.82rem; text-align: left; display: flex; align-items: center; justify-content: space-between; }
+    .sidebar-footer { flex-shrink: 0; }
+
+    #dynamic-tooltip {
+      position: fixed; z-index: 9999; background: #0d0d14; border: 1px solid var(--gold-main);
+      color: #fff; padding: 10px 14px; border-radius: 10px; font-size: 0.76rem; max-width: 270px; pointer-events: none;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.85), 0 0 12px rgba(var(--gold-rgb), 0.3); opacity: 0; transition: opacity 0.15s ease;
+    }
+    #dynamic-tooltip.visible { opacity: 1; }
+
+    .game-modal {
+      position: fixed; inset: 0; z-index: 400; background: rgba(5, 5, 8, 0.75);
+      backdrop-filter: blur(var(--glass-blur));
+      display: flex; align-items: center; justify-content: center; padding: 20px;
+      opacity: 0; pointer-events: none; transition: opacity 0.35s ease;
+    }
+    .game-modal.active { opacity: 1; pointer-events: auto; }
+
+    .modal-box-xxl {
+      width: 94vw; height: 90vh; background: rgba(14, 14, 22, 0.96);
+      border: 2px solid var(--gold-main);
+      border-radius: 26px; padding: 28px 34px; display: flex; flex-direction: column; gap: 18px;
+      position: relative; overflow: hidden;
+      box-shadow: 0 0 40px rgba(var(--gold-rgb), 0.35), inset 0 0 25px rgba(var(--gold-rgb), 0.12);
+      animation: borderGlowPulse var(--anim-speed) infinite alternate ease-in-out;
+      transform: scale(var(--ui-scale));
+    }
+
+    @keyframes borderGlowPulse {
+      0% { box-shadow: 0 0 22px rgba(var(--gold-rgb), 0.2), inset 0 0 12px rgba(var(--gold-rgb), 0.06); border-color: var(--gold-main); }
+      100% { box-shadow: 0 0 50px rgba(var(--gold-rgb), 0.55), inset 0 0 25px rgba(var(--gold-rgb), 0.2); border-color: var(--gold-light); }
+    }
+
+    /* FENÊTRE EXTÉRIEURE VIOLETTE AGRANDIE (98vw / 94vh) & FIX DU BOUTON BAS */
+    .modal-box-play-cards {
+      width: min(1360px, 98vw); height: 94vh; background: rgba(10, 10, 16, 0.96);
+      border: 2px solid var(--gold-main); border-radius: 30px; padding: 28px 34px;
+      display: flex; flex-direction: column; gap: 18px; position: relative; overflow: hidden;
+      box-shadow: 0 0 75px rgba(var(--gold-rgb), 0.5);
+    }
+    
+    .play-cards-container {
+      display: flex; gap: 20px; flex: 1; width: 100%; height: 100%;
+      align-items: stretch; position: relative; transition: all 0.4s ease;
+    }
+
+    .game-mode-card {
+      flex: 1; background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(var(--gold-rgb), 0.3); border-radius: 22px;
+      padding: 22px 20px; display: flex; flex-direction: column; align-items: center;
+      text-align: center; cursor: var(--cursor-url); position: relative; overflow: hidden;
+      transition: all 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+      backdrop-filter: blur(6px);
+      transform-origin: center center;
+    }
+
+    .play-cards-container:hover .game-mode-card:not(:hover) {
+      flex: 0.55; filter: blur(6px) brightness(0.35); opacity: 0.3; transform: scale(0.96);
+    }
+    .play-cards-container .game-mode-card:hover {
+      flex: 2.5; background: rgba(22, 22, 34, 0.97); border-color: var(--gold-light);
+      box-shadow: 0 0 45px rgba(var(--gold-rgb), 0.5); transform: scale(1.02);
+      filter: blur(0px) brightness(1); opacity: 1; z-index: 10;
+    }
+
+    .mode-card-avatar {
+      width: 70px; height: 70px; border-radius: 50%; border: 2px solid var(--gold-main);
+      background: linear-gradient(135deg, #151520, #0a0a0f); display: flex; align-items: center;
+      justify-content: center; margin-bottom: 12px; box-shadow: 0 0 22px rgba(var(--gold-rgb), 0.35);
+      transition: transform 0.4s ease, width 0.4s ease, height 0.4s ease; flex-shrink: 0;
+    }
+    .game-mode-card:hover .mode-card-avatar {
+      width: 100px; height: 100px; transform: scale(1.08); box-shadow: 0 0 35px rgba(var(--gold-rgb), 0.65);
+    }
+    .mode-card-avatar svg { width: 36px; height: 36px; fill: var(--gold-light); transition: width 0.4s ease, height 0.4s ease; }
+    .game-mode-card:hover .mode-card-avatar svg { width: 50px; height: 50px; }
+
+    .mode-card-title {
+      font-family: 'Cinzel', serif; font-size: 1.15rem; font-weight: 800; color: var(--gold-light);
+      margin-bottom: 8px; transition: font-size 0.3s ease;
+    }
+    .game-mode-card:hover .mode-card-title { font-size: 1.45rem; }
+
+    .mode-card-preview {
+      font-size: 0.82rem; color: var(--silver-main); line-height: 1.4; margin-bottom: 12px;
+      display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+      transition: opacity 0.3s ease;
+    }
+    .game-mode-card:hover .mode-card-preview { -webkit-line-clamp: unset; overflow: visible; font-size: 0.9rem; }
+
+    /* ÉNORME BIO / DÉTAILS TRÈS RICHES AVEC HAUTEUR CONTRÔLÉE POUR ÉVITER QUE LE BOUTON NE DÉPASSE */
+    .mode-card-bio {
+      max-height: 0; opacity: 0; overflow: hidden; width: 100%; text-align: left;
+      transition: max-height 0.5s ease, opacity 0.4s ease, margin-top 0.4s ease;
+      font-size: 0.81rem; color: var(--silver-light); line-height: 1.55; border-top: 1px solid rgba(var(--gold-rgb), 0.3);
+      margin-top: 0; padding-top: 0;
+    }
+    .game-mode-card:hover .mode-card-bio {
+      max-height: 330px; opacity: 1; margin-top: 10px; padding-top: 10px; overflow-y: auto;
+    }
+
+    .mode-card-footer {
+      margin-top: auto; width: 100%; display: flex; flex-direction: column; align-items: center; gap: 10px; padding-top: 12px; flex-shrink: 0;
+    }
+    .mode-badge {
+      font-size: 0.72rem; font-weight: 700; padding: 5px 12px; border-radius: 8px; letter-spacing: 0.5px;
+    }
+    .badge-free { background: rgba(46, 204, 113, 0.2); color: var(--success-green); border: 1px solid var(--success-green); }
+    .badge-vip { background: rgba(255, 77, 77, 0.2); color: var(--danger-red); border: 1px solid var(--danger-red); }
+
+    .btn-launch-mode {
+      width: 100%; padding: 11px; font-size: 0.8rem; opacity: 0; transform: translateY(10px);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+    .game-mode-card:hover .btn-launch-mode { opacity: 1; transform: translateY(0); }
+
+    .modal-box-auth {
+      width: min(440px, 94vw); background: #ffffff; color: #202124;
+      border-radius: 28px; padding: 40px 36px;
+      display: flex; flex-direction: column; align-items: center; text-align: center;
+      box-shadow: 0 15px 45px rgba(0, 0, 0, 0.5);
+      position: relative;
+    }
+    .google-logo-svg { width: 40px; height: 40px; margin-bottom: 16px; }
+    .google-auth-title { font-family: 'Montserrat', sans-serif; font-size: 1.5rem; font-weight: 600; color: #202124; margin-bottom: 8px; }
+    .google-auth-subtitle { font-size: 0.9rem; color: #5f6368; margin-bottom: 28px; }
+    
+    .google-input-box {
+      width: 100%; border: 1px solid #dadce0; border-radius: 8px; padding: 14px 16px;
+      font-size: 0.95rem; outline: none; margin-bottom: 16px; transition: border 0.2s;
+    }
+    .google-input-box:focus { border-color: #1a73e8; box-shadow: inset 0 0 0 1px #1a73e8; }
+    
+    .google-btn-primary {
+      width: 100%; background: #1a73e8; color: #ffffff; border: none; border-radius: 24px;
+      padding: 12px 24px; font-weight: 600; font-size: 0.9rem; cursor: pointer; transition: background 0.2s;
+      margin-top: 10px;
+    }
+    .google-btn-primary:hover { background: #1557b0; }
+    .google-btn-secondary {
+      background: transparent; color: #1a73e8; border: none; font-weight: 600; font-size: 0.85rem;
+      cursor: pointer; margin-top: 16px;
+    }
+    .google-btn-secondary:hover { background: rgba(26,115,232,0.04); border-radius: 12px; }
+
+    .modal-box-alert {
+      width: min(420px, 92vw); background: rgba(14, 14, 22, 0.98);
+      border: 2px solid var(--gold-main); border-radius: 24px; padding: 32px;
+      display: flex; flex-direction: column; align-items: center; text-align: center; gap: 18px;
+      box-shadow: 0 0 50px rgba(var(--gold-rgb), 0.5);
+    }
+    .alert-title { font-family: 'Cinzel', serif; font-size: 1.2rem; color: var(--gold-light); font-weight: 800; }
+    .alert-desc { font-size: 0.88rem; color: var(--silver-main); line-height: 1.6; }
+
+    .modal-header {
+      display: flex; justify-content: space-between; align-items: center;
+      border-bottom: 1px solid rgba(var(--gold-rgb), 0.3); padding-bottom: 12px;
+    }
+    .modal-title {
+      font-family: 'Cinzel', serif; font-size: 1.35rem; font-weight: 800;
+      background: linear-gradient(90deg, var(--silver-light), var(--gold-light), var(--gold-main));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .modal-close {
+      width: 36px; height: 36px; border-radius: 50%; background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(var(--gold-rgb), 0.4); color: var(--silver-light); font-size: 1rem;
+      display: flex; align-items: center; justify-content: center; cursor: var(--cursor-url); transition: 0.2s;
+    }
+    .modal-close:hover { background: var(--danger-red); border-color: var(--danger-red); color: #fff; transform: rotate(90deg); }
+
+    .settings-layout { display: flex; flex: 1; overflow: hidden; gap: 28px; margin-top: 6px; }
+    .settings-sidebar {
+      width: 290px; display: flex; flex-direction: column; gap: 12px;
+      border-right: 1px solid rgba(var(--gold-rgb), 0.25); padding-right: 20px; flex-shrink: 0;
+    }
+    .settings-tab-btn {
+      width: 100%; padding: 16px 20px; background: rgba(255, 255, 255, 0.03);
+      border: 1px solid transparent; border-radius: 14px; color: var(--silver-main);
+      font-weight: 600; text-align: left; cursor: var(--cursor-url); font-size: 0.9rem;
+      font-family: 'Montserrat', sans-serif; transition: all 0.2s;
+    }
+    .settings-tab-btn:hover { background: rgba(var(--gold-rgb), 0.12); color: #fff; border-color: rgba(var(--gold-rgb), 0.3); }
+    .settings-tab-btn.active {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold-main));
+      color: #09090b; font-weight: 800; box-shadow: 0 4px 18px rgba(var(--gold-rgb), 0.4);
+    }
+    .settings-content-pane { flex: 1; overflow-y: auto; display: none; flex-direction: column; gap: 14px; padding-right: 12px; }
+    .settings-content-pane.active { display: flex; }
+
+    .settings-row {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 15px 18px; background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(255, 255, 255, 0.06); border-radius: 14px; gap: 20px;
+      transition: border-color 0.2s;
+    }
+    .settings-row:hover { border-color: rgba(var(--gold-rgb), 0.4); }
+    .settings-label { font-size: 0.94rem; color: var(--silver-light); font-weight: 600; }
+    .settings-desc { font-size: 0.75rem; color: var(--silver-dark); margin-top: 3px; }
+    .settings-select-group { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; align-items: center; }
+    
+    .opt-btn {
+      padding: 8px 14px; background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 9px;
+      color: var(--silver-main); font-size: 0.77rem; font-weight: 600; cursor: var(--cursor-url); transition: 0.2s;
+    }
+    .opt-btn:hover { border-color: var(--gold-light); color: #fff; }
+    .opt-btn.selected {
+      background: var(--gold-main); color: #09090b; font-weight: 800;
+      border-color: var(--gold-light); box-shadow: 0 0 12px rgba(var(--gold-rgb), 0.4);
+    }
+
+    input[type="range"].elite-slider {
+      -webkit-appearance: none; width: 150px; height: 6px; background: rgba(255, 255, 255, 0.18); border-radius: 6px; outline: none;
+    }
+    input[type="range"].elite-slider::-webkit-slider-thumb {
+      -webkit-appearance: none; width: 16px; height: 16px; border-radius: 50%;
+      background: var(--gold-main); cursor: var(--cursor-url); border: 2px solid #fff;
+      box-shadow: 0 0 10px rgba(var(--gold-rgb), 0.8);
+    }
+
+    .xxl-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; flex: 1; overflow-y: auto; padding-top: 10px; }
+    .sub-card {
+      background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(var(--gold-rgb), 0.3);
+      border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 12px;
+    }
+    .sub-card h3 { font-family: 'Cinzel', serif; color: var(--gold-light); font-size: 1.05rem; }
+  
+    /* ===== MERCATO ROYAL (couleurs UI = variables du thème) ===== */
+    .mm-box{width:min(720px,94vw);max-height:88vh;background:rgba(14,14,22,.99);border:2px solid var(--gold-light);border-radius:26px;padding:26px;display:flex;flex-direction:column;gap:14px;overflow-y:auto;box-shadow:0 0 70px rgba(var(--gold-rgb),.55)}
+    .mm-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+    .mm-tile{background:rgba(255,255,255,.04);border:1px solid rgba(var(--gold-rgb),.35);border-radius:18px;padding:20px 14px;color:#fff;font-family:inherit;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;cursor:pointer;transition:.3s}
+    .mm-tile:hover,.mm-tile.selected-gamepad{border-color:var(--gold-light);box-shadow:0 0 30px rgba(var(--gold-rgb),.45);transform:translateY(-4px)}
+    .mm-tile.soon{opacity:.45}
+    .mm-tile .ic{width:60px;height:60px;border-radius:50%;border:2px solid var(--gold-main);background:#111;display:flex;align-items:center;justify-content:center;font-size:1.6rem}
+    .mm-tile h3{font-family:'Cinzel',serif;color:var(--gold-light);font-size:1.05rem}
+    .mm-tile p{font-size:.8rem;color:var(--silver-main);line-height:1.4}
+    .mm-grid{display:grid;grid-template-columns:240px 1fr 230px;gap:14px;flex:1;overflow:auto;min-height:0}
+    .mm-pan{background:rgba(255,255,255,.03);border:1px solid rgba(var(--gold-rgb),.3);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:10px;overflow:auto}
+    .mm-c{align-items:center;text-align:center}
+    .mm-h{font-family:'Cinzel',serif;color:var(--gold-light);font-weight:800;font-size:.95rem}
+    .mm-tag{font-size:.78rem;font-weight:700;color:var(--gold-light);background:rgba(var(--gold-rgb),.15);border:1px solid var(--gold-main);padding:4px 12px;border-radius:8px}
+    .mm-slots{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+    .mm-sl{display:flex;flex-direction:column;gap:4px;align-items:center}
+    .mm-sb{display:flex;gap:4px}
+    .mm-sb .game-btn{padding:4px 8px;font-size:.6rem;letter-spacing:.5px;border-radius:8px}
+    .mm-empty{width:84px;aspect-ratio:2/3;border:2px dashed rgba(var(--gold-rgb),.3);border-radius:12px}
+    .mm-stage{position:relative;display:flex;justify-content:center;padding:6px 0}
+    .mm-price{font-weight:800;color:var(--gold-light)}
+    .mm-act{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+    .mm-act .game-btn,#mm-view{padding:10px 14px;font-size:.75rem}
+    .mm-log{width:100%;height:80px;overflow:auto;text-align:left;font-size:.76rem;color:var(--silver-main);background:rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:8px}
+    .mm-det{display:flex;gap:18px;align-items:center;flex-wrap:wrap;justify-content:center}
+    .mm-bar{height:8px;background:rgba(255,255,255,.1);border-radius:6px;overflow:hidden}
+    .mm-bar i{display:block;height:100%;background:var(--gold-main)}
+    .mm-ai{flex-direction:column;align-items:flex-start;gap:2px;padding:8px 10px;font-size:.78rem}
+    .mm-burst{position:absolute;left:50%;top:50%;width:160px;height:160px;margin:-80px;border-radius:50%;box-shadow:0 0 50px 10px var(--rc);animation:mmB 1s forwards;pointer-events:none}
+    @keyframes mmB{from{transform:scale(.3);opacity:1}to{transform:scale(2.6);opacity:0}}
+    /* Cartes : la couleur de rareté (--rc) est volontairement fixe */
+    .mm-card{--cw:150px;width:var(--cw);aspect-ratio:2/3;perspective:900px;font-size:max(8px,calc(var(--cw)*.08));flex-shrink:0}
+    .mm-card.sm{--cw:84px}.mm-card.sm .sts,.mm-card.sm .rn{display:none}.mm-card.big{--cw:230px}
+    .mm-card .in{position:relative;width:100%;height:100%;transition:transform .9s cubic-bezier(.2,1,.3,1);transform-style:preserve-3d}
+    .mm-card.down .in{transform:rotateY(180deg)}
+    .mm-card .fr,.mm-card .bk{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:1em;overflow:hidden}
+    .mm-card .bk{transform:rotateY(180deg);display:flex;align-items:center;justify-content:center;font:800 3em 'Cinzel',serif;color:var(--gold-light);background:repeating-linear-gradient(45deg,#14141c,#14141c 8px,#1b1b26 8px,#1b1b26 16px);border:.2em solid var(--gold-main)}
+    .mm-card .fr{display:flex;flex-direction:column;padding:.7em;gap:.35em;border:.2em solid var(--rc);background:linear-gradient(160deg,rgba(255,255,255,.12),transparent 40%),#10101a;box-shadow:0 0 1.4em var(--rc)}
+    .mm-card .top{display:flex;justify-content:space-between;align-items:baseline;font-weight:800}
+    .mm-card .top b{font-size:2em;color:var(--rc)}
+    .mm-card .ph{flex:1;position:relative;border-radius:.6em;background:radial-gradient(circle at 50% 30%,rgba(255,255,255,.18),rgba(0,0,0,.35));display:flex;align-items:center;justify-content:center;overflow:hidden}
+    .mm-card .ph svg{width:70%;fill:var(--rc);opacity:.45}
+    .mm-card .ph em{position:absolute;bottom:.2em;right:.4em;font:800 1.4em 'Cinzel',serif;font-style:normal;color:#fff;opacity:.8}
+    .mm-card .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+    .mm-card .nm{font:800 1.05em 'Cinzel',serif;text-align:center}
+    .mm-card .rn{text-align:center;color:var(--rc);font-size:.75em;letter-spacing:.15em;text-transform:uppercase;font-weight:700}
+    .mm-card .sts{display:grid;grid-template-columns:1fr 1fr;gap:.15em .6em;font-size:.8em;color:var(--silver-main)}
+    .mm-card.r-L .fr:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);background-size:250% 100%;animation:mmSh 3s infinite}
+    @keyframes mmSh{from{background-position:150% 0}to{background-position:-100% 0}}
+    @media(max-width:900px) and (orientation:portrait){.mm-grid{grid-template-columns:1fr}.mm-c{order:-1}}
+    @media(max-height:520px){.mm-main{padding:10px 14px!important;height:96vh!important;gap:8px!important}.mm-grid{grid-template-columns:190px 1fr 170px;gap:8px}.mm-card{--cw:100px}.mm-card.sm{--cw:62px}.mm-card.big{--cw:150px}.mm-empty{width:62px}.mm-log{height:38px}.mm-pan{padding:8px;gap:6px}}
+  </style>
+</head>
+<body>
+
+  <div id="app-viewport">
+    <div id="cinematic-vignette"></div>
+    <div id="dynamic-tooltip"></div>
+    <div id="fps-counter">60 IPS</div>
+    <div id="top-hud-info">
+      <div class="hud-badge" id="hud-clock">12:00</div>
+      <div class="hud-badge" id="hud-ping">Ping: 14ms</div>
+    </div>
+
+    <div class="gold-frame-top"></div>
+    <div class="gold-frame-bottom"></div>
+
+    <div class="animated-bg" id="animated-bg">
+      <div class="light-orb orb-gold"></div>
+      <div class="light-orb orb-silver"></div>
+      <div id="sparkles-container"></div>
+    </div>
+
+    <div id="splash-screen">
+      <div class="logo-emblem">
+        <svg viewBox="0 0 24 24"><path d="M14.7 3.3a1 1 0 0 1 1.4 0l4.6 4.6a1 1 0 0 1 0 1.4l-2.1 2.1-6-6 2.1-2.1zm-3.5 3.5l6 6-4.2 4.2-6-6 4.2-4.2zM3 19h10v2H3v-2zm5.6-6.2l2.6 2.6-5.3 5.3a1.5 1.5 0 0 1-2.1 0l-.5-.5a1.5 1.5 0 0 1 0-2.1l5.3-5.3z"/></svg>
+      </div>
+      <h1 class="metallic-title">L'Élite des Enchères</h1>
+      <div class="loader-container"><div class="loader-bar"></div></div>
+    </div>
+
+    <!-- MODALE AUTHENTIFICATION GOOGLE SIMULÉE -->
+    <div class="game-modal" id="auth-modal">
+      <div class="modal-box-auth">
+        <svg class="google-logo-svg" viewBox="0 0 24 24">
+          <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.66-5.17 3.66-9.17z"/>
+          <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.13 0-5.78-2.11-6.73-4.96H1.2v3.15C3.18 21.34 7.22 24 12 24z"/>
+          <path fill="#FBBC05" d="M5.27 14.24c-.25-.72-.38-1.49-.38-2.24s.13-1.52.38-2.24V6.6H1.2C.43 8.15 0 9.9 0 12s.43 3.85 1.2 5.4l4.07-3.16z"/>
+          <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.22 0 3.18 2.66 1.2 6.6l4.07 3.15c.95-2.85 3.6-4.96 6.73-4.96z"/>
+        </svg>
+        <h2 class="google-auth-title" id="g-auth-heading">Connexion à L'Élite</h2>
+        <p class="google-auth-subtitle" id="g-auth-sub">Utilisez votre compte Google pour continuer</p>
+
+        <div id="g-step-email" style="width:100%;">
+          <input type="text" id="g-input-email" class="google-input-box" placeholder="Adresse e-mail ou téléphone" />
+          <button class="google-btn-primary" onclick="googleNextStep()">Suivant</button>
+          <button class="google-btn-secondary" onclick="closeModal('auth-modal')">Annuler</button>
+        </div>
+
+        <div id="g-step-password" style="width:100%; display:none;">
+          <div id="g-display-email" style="font-size:0.85rem; font-weight:600; color:#202124; margin-bottom:14px; border:1px solid #dadce0; padding:6px 12px; border-radius:20px; display:inline-block;"></div>
+          <input type="password" id="g-input-password" class="google-input-box" placeholder="Entrez votre mot de passe" />
+          <button class="google-btn-primary" onclick="googleCompleteAuth()">Se connecter</button>
+          <button class="google-btn-secondary" onclick="googleBackToEmail()">Retour</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODALE MESSAGE THÉMATIQUE INVITÉ -->
+    <div class="game-modal" id="modal-guest-alert">
+      <div class="modal-box-alert">
+        <h3 class="alert-title">Accès Restreint — Salon Protégé</h3>
+        <p class="alert-desc">Veuillez vous connecter à un compte pour accéder à cette section exclusive de L'Élite.</p>
+        <div style="display:flex; gap:10px; width:100%; margin-top:10px;">
+          <button class="game-btn" style="flex:1; padding:12px; font-size:0.8rem;" onclick="openAuthFromAlert()">S'identifier</button>
+          <button class="game-btn" style="flex:1; padding:12px; font-size:0.8rem; background:rgba(255,255,255,0.08); color:#fff; border-color:var(--gold-main);" onclick="closeModal('modal-guest-alert')">Fermer</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- INTERFACE DE SÉLECTION DU MODE DE JEU AGRANDIE ET CORRIGÉE -->
+    <div class="game-modal" id="modal-play-modes">
+      <div class="modal-box-play-cards">
+        <div class="modal-header" style="width:100%;">
+          <h2 class="modal-title">Sélection du Mode de Jeu — L'Élite</h2>
+          <button class="modal-close" onclick="closeModal('modal-play-modes')">✕</button>
+        </div>
+
+        <div class="play-cards-container">
+          
+          <!-- CARTE 1 : SOLO CONTRE L'IA -->
+          <div class="game-mode-card" id="mode-card-ai" onclick="selectGameMode('ai')" data-tooltip="Affrontez l'intelligence artificielle.">
+            <div class="mode-card-avatar">
+              <svg viewBox="0 0 24 24"><path d="M12 2a2 2 0 0 1 2 2c0 .74-.4 1.39-1 1.73V7h1a7 7 0 0 1 7 7h1a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-1v1a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1H2a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1h1a7 7 0 0 1 7-7h1V5.73c-.6-.34-1-.99-1-1.73a2 2 0 0 1 2-2M7.5 13a1.5 1.5 0 0 0-1.5 1.5 1.5 1.5 0 0 0 1.5 1.5 1.5 1.5 0 0 0 1.5-1.5A1.5 1.5 0 0 0 7.5 13m9 0a1.5 1.5 0 0 0-1.5 1.5 1.5 1.5 0 0 0 1.5 1.5 1.5 1.5 0 0 0 1.5-1.5 1.5 1.5 0 0 0-1.5-1.5M12 10a4 4 0 0 0-4 4h8a4 4 0 0 0-4-4z"/></svg>
+            </div>
+            <h3 class="mode-card-title">Solo contre l'IA</h3>
+            <p class="mode-card-preview">Entraînez-vous et perfectionnez vos stratégies d'enchères en affrontant l'intelligence artificielle à tout moment.</p>
+            
+            <div class="mode-card-bio">
+              <strong>📖 Biographie & Détails Approfondis du Mode Solo :</strong><br>
+              • <strong>Types de parties disponibles :</strong> Enchères rapides chronométrées, tournois d'entraînement progressifs, duels tactiques de bluff et campagnes solo scénarisées.<br>
+              • <strong>Intelligence Artificielle adaptative :</strong> S'ajuste dynamiquement à votre niveau de jeu, simule des profils d'adversaires variés (agressif, prudent, calculateur) et offre un défi constant pour progresser sans pression.<br>
+              • <strong>Avantages & Récompenses :</strong> Idéal pour tester de nouvelles stratégies d'enchères, gagner de l'expérience et débloquer des succès exclusifs.<br>
+              • <strong>Accès :</strong> Entièrement libre, gratuit et accessible à tout moment, que vous soyez en mode invité ou connecté.
+            </div>
+
+            <div class="mode-card-footer">
+              <span class="mode-badge badge-free">Libre (Invité)</span>
+              <button class="game-btn btn-launch-mode">Jouer en Solo</button>
+            </div>
+          </div>
+
+          <!-- CARTE 2 : MULTIJOUEUR EN LOCAL -->
+          <div class="game-mode-card" id="mode-card-local" onclick="selectGameMode('local')" data-tooltip="Affrontez vos amis en local.">
+            <div class="mode-card-avatar">
+              <svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+            </div>
+            <h3 class="mode-card-title">Multijoueur en Local</h3>
+            <p class="mode-card-preview">Partagez des parties conviviales entre amis connectés sur le même réseau local du salon.</p>
+            
+            <div class="mode-card-bio">
+              <strong>📖 Biographie & Détails Approfondis du Mode Local :</strong><br>
+              • <strong>Types de parties disponibles :</strong> Salons privés sur réseau local Wi-Fi/LAN, parties personnalisées multi-joueurs sur le même espace de salon, tournois entre proches.<br>
+              • <strong>Immersion & Convivialité :</strong> Conçu spécifiquement pour jouer en groupe dans la même pièce avec une latence quasi nulle et un contrôle total sur les règles de salon.<br>
+              • <strong>Personnalisation :</strong> Modification des temps d'enchères, des mises minimales et des conditions de victoire pour des soirées sur mesure entre amis.<br>
+              • <strong>Accès :</strong> Réservé aux membres connectés via un compte sécurisé pour garantir l'intégrité du salon.
+            </div>
+
+            <div class="mode-card-footer">
+              <span class="mode-badge badge-vip" id="badge-local-status">Compte Requis</span>
+              <button class="game-btn btn-launch-mode">Lancer le Local</button>
+            </div>
+          </div>
+
+          <!-- CARTE 3 : MULTIJOUEUR EN LIGNE -->
+          <div class="game-mode-card" id="mode-card-online" onclick="selectGameMode('online')" data-tooltip="Affrontez le monde entier en ligne.">
+            <div class="mode-card-avatar">
+              <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+            </div>
+            <h3 class="mode-card-title">Multijoueur en Ligne</h3>
+            <p class="mode-card-preview">Rejoignez des salons compétitifs classés et participez aux tournois mondiaux de L'Élite.</p>
+            
+            <div class="mode-card-bio">
+              <strong>📖 Biographie & Détails Approfondis du Mode En Ligne :</strong><br>
+              • <strong>Types de parties disponibles :</strong> Matchs classés compétitifs (Ranked), tournois mondiaux internationaux à élimination directe, salons publics ouverts.<br>
+              • <strong>Compétition & Leaderboards :</strong> Gravissez les échelons des différents rangs de L'Élite, affrontez les meilleurs enchérisseurs de la planète et marquez votre nom au sommet.<br>
+              • <strong>Sécurité & Équilibre :</strong> Matchmaking optimisé, anti-triche et serveurs dédiés haut débit pour des parties fluides et intenses.<br>
+              • <strong>Accès :</strong> Réservé aux membres connectés via un compte Google vérifié.
+            </div>
+
+            <div class="mode-card-footer">
+              <span class="mode-badge badge-vip" id="badge-online-status">Compte Requis</span>
+              <button class="game-btn btn-launch-mode">Jouer en Ligne</button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <main id="main-menu">
+      <div class="hero-block" id="hero-block">
+        <h1 class="metallic-title hero-title" id="hero-title">L'Élite des Enchères</h1>
+        <p class="hero-subtitle" id="txt-subtitle">Savoir • Stratégie • Prestige</p>
+        
+        <div class="start-actions-group" id="start-actions-group">
+          <button class="game-btn btn-start" id="btn-start" style="background:#ffffff; color:#070709; border-color:#ffffff;" data-tooltip="Entrer immédiatement en tant qu'Invité (Fonctionnalités restreintes).">Commencer en tant qu'Invité</button>
+          <button class="game-btn btn-auth-secondary" id="btn-open-auth">S'identifier / S'inscrire (Google)</button>
+        </div>
+      </div>
+    </main>
+
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="user-profile-mini" id="sidebar-avatar">i</div>
+        <div>
+          <div class="sidebar-brand">L'ÉLITE</div>
+          <div class="sidebar-username" id="sidebar-pseudo">Invité</div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button class="game-btn sidebar-btn" id="nav-btn-play" data-tooltip="Accéder aux modes de jeu (Solo ou Multijoueur).">
+          <span id="lbl-play">🎮 Jouer</span>
+          <span style="font-size:0.65rem; opacity:0.8;" id="badge-guest-play">Modes</span>
+        </button>
+        <button class="game-btn sidebar-btn" id="nav-btn-friends" data-tooltip="Ouvre votre espace social. (Restreint si Invité)">
+          <span id="lbl-friends">👥 Amis</span>
+          <span style="font-size:0.65rem; opacity:0.8;" id="badge-guest-friends">Restreint</span>
+        </button>
+        <button class="game-btn sidebar-btn" id="nav-btn-account" data-tooltip="Affiche les détails de votre profil.">
+          <span id="lbl-account">👤 Mon Compte</span>
+        </button>
+        <button class="game-btn sidebar-btn" id="nav-btn-settings" data-tooltip="Ouvre le panneau de configuration Triple A.">
+          <span id="lbl-settings">⚙️ Paramètres</span>
+        </button>
+        <button class="game-btn sidebar-btn" id="nav-btn-credits" data-tooltip="Affiche les crédits.">
+          <span id="lbl-credits">📜 Crédits</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="game-btn sidebar-btn" id="nav-btn-logout" style="background:rgba(255,77,77,0.18); color:#ff8080; border-color:rgba(255,77,77,0.5);" data-tooltip="Ferme votre session.">
+          <span id="lbl-logout">🚪 Déconnexion</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- GRANDE TUILE XXL : PARAMÈTRES TRIPLE A -->
+    <div class="game-modal" id="modal-settings">
+      <div class="modal-box-xxl">
+        <div class="modal-header">
+          <h2 class="modal-title">Paramètres Avancés — Édition Légendaire Ultime</h2>
+          <button class="modal-close" onclick="closeModal('modal-settings')">✕</button>
+        </div>
+
+        <div class="settings-layout">
+          <div class="settings-sidebar">
+            <button class="settings-tab-btn active" onclick="switchSettingsTab(event, 'pane-general')">Général</button>
+            <button class="settings-tab-btn" onclick="switchSettingsTab(event, 'pane-graphics')">Graphismes & Thèmes</button>
+            <button class="settings-tab-btn" onclick="switchSettingsTab(event, 'pane-audio')">Audio & Musique Chill</button>
+            <button class="settings-tab-btn" onclick="switchSettingsTab(event, 'pane-peripherals')">Souris, Manette & Tactile</button>
+            <button class="settings-tab-btn" onclick="switchSettingsTab(event, 'pane-credits')">Crédits & À propos</button>
+          </div>
+
+          <!-- ONGLET 1 : GÉNÉRAL -->
+          <div class="settings-content-pane active" id="pane-general">
+            <div class="settings-row">
+              <div>
+                <div class="settings-label">Langue de l'Interface</div>
+                <div class="settings-desc">Sélectionnez la langue d'affichage des menus.</div>
+              </div>
+              <div class="settings-select-group">
+                <button class="opt-btn selected" id="lang-fr" onclick="setLanguage('fr')" data-tooltip="Interface en Français.">Français</button>
+                <button class="opt-btn" id="lang-en" onclick="setLanguage('en')" data-tooltip="Interface en Anglais.">English</button>
+              </div>
+            </div>
+
+            <div class="settings-row">
+              <div>
+                <div class="settings-label">Mode Plein Écran</div>
+                <div class="settings-desc">Basculez l'affichage en plein écran immersif sur votre moniteur.</div>
+              </div>
+              <div class="settings-select-group">
+                <button class="opt-btn" onclick="toggleFullscreen(true)" data-tooltip="Active le mode plein écran complet.">Plein Écran</button>
+                <button class="opt-btn selected" onclick="toggleFullscreen(false)" data-tooltip="Revient au mode fenêtré.">Fenêtré</button>
+              </div>
+            </div>
+
+            <div class="settings-row">
+              <div>
+                <div class="settings-label">Compteur d'Images par Seconde (IPS / FPS)</div>
+                <div class="settings-desc">Affiche un compteur de fluidité en temps réel en haut à droite.</div>
+              </div>
+              <div class="settings-select-group">
+                <button class="opt-btn" id="btn-fps-on" onclick="toggleFpsCounter(true)" data-tooltip="Affiche les IPS en direct.">Afficher</button>
+                <button class="opt-btn selected" id="btn-fps-off" onclick="toggleFpsCounter(false)" data-tooltip="Masque le compteur d'IPS.">Masquer</button>
+              </div>
+            </div>
+
+            <div class="settings-row">
+              <div>
+                <div class="settings-label">Horloge de Salon & Ping Réseau</div>
+                <div class="settings-desc">Affiche discrètement l'heure actuelle et la latence réseau en haut de l'écran.</div>
+              </div>
+              <div class="settings-select-group">
+                <button class="opt-btn selected" id="hud-info-on" onclick="toggleHudInfo(true)" data-tooltip="Affiche l'horloge et le ping.">Afficher</button>
+                <button class="opt-btn" id="hud-info-off" onclick="toggleHudInfo(false)" data-tooltip="Masque ces informations.">Masquer</button>
+              </div>
+            </div>
+
+            <div class="settings-row">
+              <div>
+                <div class="settings-label">Confirmation avant Déconnexion</div>
+                <div class="settings-desc">Demande une confirmation pour éviter de quitter le salon par erreur.</div>
+              </div>
+              <div class="settings-select-group">
+                <button class="opt-btn selected" id="conf-out-on" onclick="setPref('elite_conf_out', 'on', 'conf-out-on', 'conf-out-off')" data-tooltip="Sécurité active à la déconnexion.">Activée</button>
+                <button class="opt-btn" id="conf-out-off" onclick="setPref('elite_conf_out', 'off', 'conf-out-off', 'conf-out-on')" data-tooltip="Déconnexion instantanée sans confirmation.">Désactivée</button>
+              </div>
+            </div>
+
+            <div class="settings-row">
+              <div>
+                <div class="settings-label">Mode Streamer / Confidentialité</div>
+                <div class="settings-desc">Masque votre adresse Google et vos infos sensibles dans les menus.</div>
+              </div>
+              <div class="settings-select-group">
+                <button class="opt-btn" id="btn-stream-on" onclick="toggleStreamerMode(true)" data-tooltip="Floute ou masque vos informations privées.">Activé</button>
+                <button class="opt-btn selected" id="btn-stream-off" onclick="toggleStreamerMode(false)" data-tooltip="Affiche normalement votre profil.">Désactivé</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- ONGLET 2 : GRAPHISMES & THÈMES -->
+          <div class="settings-content-pane" id="pane-graphics">
+            <div class="settings-row">
+              <div>
+                <div class="settings-label">Thème Visuel & Couleur des Bordures</div>
+                <div class="settings-desc">Change instantanément la couleur des tuiles, reflets et lueurs. (Carbone par défaut).</div>
+              </div>
+              <div class="settings-select-group" id="theme-buttons-group">
+                <button class="opt-btn" data-theme="default" onclick="setTheme('default')" data-tooltip="Or Prestige">Or</button>
+                <button class="opt-btn" data-theme="blue" onclick="setTheme('blue')" data-tooltip="Bleu Saphir">Bleu</button>
+                <button class="opt-btn" data-theme="pink" onclick="setTheme('pink')" data-tooltip="Rose Diamant">Rose</button>
+                <button class="opt-btn" data-theme="green" onclick="setTheme('green')" data-tooltip="Vert Émeraude">Vert</button>
+                <button class="opt-btn" data-theme="bronze" onclick="setTheme('bronze')" data-tooltip="Bronze Impérial">Bronze</button>
+                <button class="opt-btn" data-theme="emerald" onclick="setTheme('emerald')" data-tooltip="Émeraude Profond">Émeraude</button>
+                <button class="opt-btn" data-theme="amethyst" onclick="setTheme('amethyst')" data-tooltip="Améthyste Royal">Améthyste</button>
+                <button class="opt-btn selected" data-theme="carbon" onclick="setTheme('carbon')" data-tooltip="Carbone Titane sombre (Votre favori)">Carbone</button>
+                <button class="opt-btn" data-theme="cyberpunk" onclick="setTheme('cyberpunk')" data-tooltip="Cyberpunk Néon Fluide">Cyberpunk</button>
+                <button class="opt-btn" data-theme="sunset" onclick="setTheme('sunset')" data-tooltip="Coucher de Soleil Ambré">Sunset</button>
+                <button class="opt-btn" data-theme="obsidian" onclick="setTheme('obsidian')" data-tooltip="Obsidienne Sombre">Obsidian</button>
+                <button class="opt-btn" data-theme="neonpurple" onclick="setTheme('neonpurple')" data-tooltip="Violet Néon Électrique">Néons</button>
+              </div>
+            </div>
+
+            <div class="settings-row">
+              <div>
+                <div class="settings-label">Résolution du Rendu Graphique (Échelle Interne)</div>
+                <div class="settings-desc">Ajuste la définition interne sans altérer la taille de la fenêtre.</div>
+              </div>
+              <div class="settings-select-group">
+                <button class="opt-btn" onclick="setInternalRes(0.5, this)" data-tooltip="SD 480p (854x480) - Performance extrême">480p SD</button>
+                <button class="opt-btn" onclick="setInternalRes(0.75, this)" data-tooltip="HD 720p (1280x720) - Léger">720p HD</button>
+                <button class="opt-btn selected" onclick="setInternalRes(1, this)" data-tooltip="Full HD (1920x1080) - Standard natif">1080p FHD</button>
+                <button class="opt-btn" onclick="setInternalRes(1.33, this)" data-tooltip="QHD (2560x1440) - Haute fidélité">1440p QHD</button>
+                <button class="opt-btn" onclick="setInternalRes(2, this)" data-tooltip="Ultra 4K (3840x2160) - Détails extrêmes">4K UHD</button>
+              </div>
+            </div>
+
+            <div class="settings-row">
+              <div>
+                <div class="settings-label">Échelle Globale de l'Interface (UI Zoom)</div>
+                <div class="settings-desc">Agrandit ou réduit la taille des boutons et des textes des menus.</div>
+              </div>
+              <div class="settings-select-group">
+                <button class="opt-btn" onclick="setUiScaleSize(0.85, this)" data-tooltip="Interface compacte (85%).">Compact</button>
+                <button class="opt-btn selected" onclick="setUiScaleSize(1, this)" data-tooltip="Interface standard (100%).">Standard</button>
+                <button class="opt-btn" onclick="setUiScaleSize(1.15, this)" data-tooltip="Interface agrandie (115%).">Large</button>
+                <button class="opt-btn" onclick="setUiScaleSize(1.3, this)" data-tooltip="Interface XXL (130%).">XXL</button>
+              </div>
+            </div>
+
+            <div class="settings-row">
+              <div>
+                <div class="settings-label">Intensité du Vignettage Cinématique</div>
+                <div class="settings-desc">Assombrit subtilement les bords de l'écran pour un rendu cinéma immersif.</div>
+              </div>
+              <div class="settings-select-group">
+                <button class="opt-btn" onclick="setVignette(0, this)" data-tooltip="Désactive le cadre cinéma.">Désactivé</button>
+                <button class="opt-btn selected" onclick="setVignette(0.4, this)" data-tooltip="Vignettage équilibré standard.">Normal</button>
+                <button class="opt-btn" onclick="setVignette(0.75, this)" data-tooltip="Vignettage sombre prononcé.">Intense</button>
+              </div>
+            </div>
+
+            <div class="settings-row">
+              <div>
+                <div class="settings-label">Force du Flou d'Arrière-Plan (Glassmorphism)</div>
+                <div class="settings-desc">Définit le niveau de givrage/transparence derrière les grandes tuiles.</div>
+              </div>
+              <div class="settings-select-group">
+                <button class="opt-btn" onclick="setGlassBlur('4px', this)" data-tooltip="Verre transparent léger.">Léger</button>
+                <button class="opt-btn selected" onclick="setGlassBlur('8px', this)" data-tooltip="Flou standard équilibré.">Standard</button>
+                <button class="opt-btn" onclick="setGlassBlur('16px', this)" data-tooltip="Flou givré profond.">Profond</button>
+              </div>
+            </div>
+
+            <div class="settings-row">
+              <div>
+                <div class="settings-label">Animations & Mouvement Flou d'Arrière-Plan</div>
+                <div class="settings-desc">Gère la complexité visuelle des orbes lumineux et des animations de fond.</div>
+              </div>
+              <div class="settings-select-group">
+                <button class="opt-btn" onclick="setBgQuality('eco', this)" data-tooltip="Pas d'animations lourdes (Idéal pour PC faible).">Économique</button>
+                <button class="opt-btn" onclick="setBgQuality('low', this)" data-tooltip="Orbes statiques sans particules.">Faible</button>
+                <button class="opt-btn selected" onclick="setBgQuality('high', this)" data-tooltip="Orbes fluides et particules équilibrées.">Élevé</button>
+                <button class="opt-btn" onclick="setBgQuality('ultra', this)" data-tooltip="Effets de flou profonds et pluie d'étoiles dense.">Ultra</button>
+              </div>
+            </div>
+
+            <div class="settings-row">
+              <div>
+                <div class="settings-label">Qualité des Ombres & Vitesse des Bordures</div>
+                <div class="settings-desc">Intensité de la pulsation lumineuse et des reflets scintillants sur les tuiles.</div>
+              </div>
+              <div class="settings-select-group">
+                <button class="opt-btn" onclick="setGlowQuality('eco', this)" data-tooltip="Animation lente.">Économique</button>
+                <button class="opt-btn" onclick="setGlowQuality('low', this)" data-tooltip="Pulsation discrète.">Faible</button>
+                <button class="opt-btn selected" onclick="setGlowQuality('high', this)" data-tooltip="Pulsation lumineuse standard.">Élevé</button>
+                <button class="opt-btn" onclick="setGlowQuality('ultra', this)" data-tooltip="Effets néon rapides et intensifs.">Ultra</button>
+              </div>
+            </div>
+
+            <div class="settings-row">
+              <div>
+                <div class="settings-label">Densité des Paillettes Flottantes</div>
+                <div class="settings-desc">Nombre d'étoiles scintillantes animées en arrière-plan.</div>
+              </div>
+              <div class="settings-select-group">
+                <button class="opt-btn" onclick="setSparkleDensity(10, this)" data-tooltip="Discret">Léger</button>
+                <button class="opt-btn selected" onclick="setSparkleDensity(28, this)" data-tooltip="Équilibré">Normal</button>
+                <button class="opt-btn" onclick="setSparkleDensity(60, this)" data-tooltip="Pluie dense">Intense</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- ONGLET 3 : AUDIO & MUSIQUE CHILL -->
+          <div class="settings-content-pane" id="pane-audio">
+            <div class="settings-row">
+              <div>
+                <div class="settings-label">Sélection de la Piste Musicale</div>
+                <div class="settings-desc">Choisissez l'ambiance musicale active pour les menus de L'Élite.</div>
+              </div>
+              <div class="settings-select-group">
+                <button class="opt-btn selected" id="track-1" onclick="setMusicTrack(1, this)" data-tooltip="Mélodie originale douce et relaxante.">Mélodie Chill</button>
+                <button class="opt-btn" id="track-2" onclick="setMusicTrack(2, this)" data-tooltip="Ambiance lounge mystérieuse et feutrée.">Lounge Saphir</button>
+                <button class="opt-btn" id="track-3" onclick="setMusicTrack(3, this)" data-tooltip="Rythme harmonique élégant et prestigieux.">Prestige Doré</button>
+              </div>
+            </div>
+
+            <div class="settings-row">
+              <div>
+                <div class="settings-label">État de la Musique d'Ambiance</div>
+                <div class="settings-desc">Activer ou couper entièrement la lecture musicale en cours.</div>
+              </div>
+              <div class="settings-select-group">
+                <button class="opt-btn selected" id="btn-music-on" onclick="toggleMusic(true)" data-tooltip="Joue la musique sélectionnée.">Activée</button>
+                <button class="opt-btn" id="btn-music-off" onclick="toggleMusic(false)" data-tooltip="Coupe la musique d'ambiance.">Coupée</button>
+              </div>
+            </div>
+
+            <div class="settings-row">
+              <div>
+                <div class="settings-label">Volume Général de la Musique</div>
+                <div class="settings-desc">Ajuste l'intensité sonore globale des mélodies de fond.</div>
+              </div>
+              <input type="range" min="0" max="100" value="35" class="elite-slider" id="music-volume-slider" oninput="updateMusicVolume(this.value)" data-tooltip="Règle le volume musical." />
+            </div>
+
+            <div class="settings-row">
+              <div>
+                <div class="settings-label">Effets Sonores des Boutons (SFX)</div>
+                <div class="settings-desc">Retours audio feutrés à chaque interaction dans les menus.</div>
+              </div>
+              <div class="settings-select-group">
+                <button class="opt-btn selected" id="btn-sfx-on" onclick="setSfx(true)" data-tooltip="Active les clics sonores.">Activés</button>
+                <button class="opt-btn" id="btn-sfx-off" onclick="setSfx(false)" data-tooltip="Désactive les clics sonores.">Coupés</button>
+              </div>
+            </div>
+
+            <div class="settings-row">
+              <div>
+                <div class="settings-label">Volume des Effets Sonores (SFX)</div>
+                <div class="settings-desc">Règle le volume des bruitages de clics et de validation.</div>
+              </div>
+              <input type="range" min="0" max="100" value="50" class="elite-slider" id="sfx-volume-slider" oninput="updateSfxVolume(this.value)" data-tooltip="Règle le volume des clics." />
+            </div>
+
+            <div class="settings-row">
+              <div>
+                <div class="settings-label">Sons d'Ambiance Spéciaux (UI Chimes)</div>
+                <div class="settings-desc">Joue un accord harmonique discret lors de l'ouverture des grandes tuiles.</div>
+              </div>
+              <div class="settings-select-group">
+                <button class="opt-btn selected" id="chime-on" onclick="setChimes(true)" data-tooltip="Activer les notes d'ouverture.">Activés</button>
+                <button class="opt-btn" id="chime-off" onclick="setChimes(false)" data-tooltip="Désactiver ces notes.">Coupés</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- ONGLET 4 : SOURIS, MANETTE & TACTILE -->
+          <div class="settings-content-pane" id="pane-peripherals">
+            <div class="settings-row">
+              <div>
+                <div class="settings-label">Style du Pointeur de Souris</div>
+                <div class="settings-desc">Personnalisez l'apparence de votre curseur dans les menus.</div>
+              </div>
+              <div class="settings-select-group">
+                <button class="opt-btn selected" id="btn-cur-default" onclick="setCursorStyle('default')" data-tooltip="Curseur standard.">Classique</button>
+                <button class="opt-btn" id="btn-cur-gold" onclick="setCursorStyle('gold')" data-tooltip="Curseur doré exclusif.">Or Prestige</button>
+                <button class="opt-btn" id="btn-cur-neon" onclick="setCursorStyle('neon')" data-tooltip="Viseur circulaire lumineux.">Viseur Néon</button>
+              </div>
+            </div>
+
+            <div class="settings-row">
+              <div>
+                <div class="settings-label">Traînée de Paillettes au Curseur</div>
+                <div class="settings-desc">Laisse un sillage d'étoiles scintillantes de la couleur de votre thème lors des mouvements.</div>
+              </div>
+              <div class="settings-select-group">
+                <button class="opt-btn" id="trail-off" onclick="setMouseTrail('off')" data-tooltip="Pas de traînée.">Désactivée</button>
+                <button class="opt-btn selected" id="trail-on" onclick="setMouseTrail('on')" data-tooltip="Traînée scintillante active.">Activée</button>
+              </div>
+            </div>
+
+            <div class="settings-row">
+              <div>
+                <div class="settings-label">Support Manette (Gamepad / Xbox / PS)</div>
+                <div class="settings-desc">Détection automatique des manettes connectées en USB ou Bluetooth. Navigation par tuiles synchronisée.</div>
+              </div>
+              <div class="settings-select-group">
+                <button class="opt-btn selected" id="btn-pad-on" onclick="setPref('elite_pad', 'on', 'btn-pad-on', 'btn-pad-off')" data-tooltip="Permet de naviguer à la manette.">Activé</button>
+                <button class="opt-btn" id="btn-pad-off" onclick="setPref('elite_pad', 'off', 'btn-pad-off', 'btn-pad-on')" data-tooltip="Ignore la manette.">Désactivé</button>
+              </div>
+            </div>
+
+            <div class="settings-row">
+              <div>
+                <div class="settings-label">Mode Tactile & Zones Élargies</div>
+                <div class="settings-desc">Agrandit la hauteur des boutons pour une utilisation confortable au doigt.</div>
+              </div>
+              <div class="settings-select-group">
+                <button class="opt-btn" id="btn-touch-on" onclick="toggleTouchMode(true)" data-tooltip="Agrandit les boutons pour le tactile.">Activé</button>
+                <button class="opt-btn selected" id="btn-touch-off" onclick="toggleTouchMode(false)" data-tooltip="Taille optimisée pour la souris.">Désactivé</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- ONGLET 5 : CRÉDITS & À PROPOS -->
+          <div class="settings-content-pane" id="pane-credits">
+            <div class="xxl-grid">
+              <div class="sub-card">
+                <h3>🎮 L'Élite des Enchères — Édition Légendaire Ultime</h3>
+                <p style="font-size:0.85rem; color:var(--silver-main); line-height:1.7;">
+                  Ce projet est né de la collaboration exclusive entre <strong>Luderick Fardini</strong> (Directeur de Création, concepteur de l'architecture et des mécaniques de jeu) et son partenaire IA (Lead Developer & System Architect). Conçu comme un véritable jeu Triple A sur navigateur, il repousse les limites de l'immersion visuelle et sonore.
+                </p>
+              </div>
+              <div class="sub-card">
+                <h3>💎 L'Épopée du Développement</h3>
+                <p style="font-size:0.85rem; color:var(--silver-main); line-height:1.7;">
+                  De la première esquisse des tuiles en verre poli (Glassmorphism) jusqu'au moteur audio multi-pistes Web Audio API, chaque ligne de code a été pensée pour offrir une fluidité absolue. Les thèmes dynamiques (comme le Carbone favori de Luderick) et les systèmes de particules incarnent la vision d'un écosystème web haut de gamme.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- GRANDE TUILE XXL : AMIS -->
+    <div class="game-modal" id="modal-friends">
+      <div class="modal-box-xxl">
+        <div class="modal-header">
+          <h2 class="modal-title">Amis & Salon Social</h2>
+          <button class="modal-close" onclick="closeModal('modal-friends')">✕</button>
+        </div>
+        <div class="xxl-grid">
+          <div class="sub-card">
+            <h3>🟢 En ligne (Salon Local)</h3>
+            <p style="font-size:0.84rem; color:var(--silver-main);">• <strong id="friend-me-name">Luderick</strong> (Hôte du salon • Oise 60)</p>
+            <p style="font-size:0.82rem; color:var(--silver-dark);" id="guest-warning-friends">Statut : Mode Invité (Accès restreint aux listes d'amis en ligne).</p>
+          </div>
+          <div class="sub-card">
+            <h3>📨 Invitations & Réseau</h3>
+            <p style="font-size:0.84rem; color:var(--silver-dark);">Connectez un compte Google pour débloquer le chat et l'ajout d'amis.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- GRANDE TUILE XXL : MON COMPTE -->
+    <div class="game-modal" id="modal-account">
+      <div class="modal-box-xxl">
+        <div class="modal-header">
+          <h2 class="modal-title">Mon Compte & Identité L'Élite</h2>
+          <button class="modal-close" onclick="closeModal('modal-account')">✕</button>
+        </div>
+        <div class="xxl-grid">
+          <div class="sub-card">
+            <h3>👤 Informations du Profil</h3>
+            <div style="display:flex; flex-direction:column; gap:10px; font-size:0.85rem;">
+              <div><strong>Nom complet / Compte :</strong> <span id="acc-fullname">Invité Local</span></div>
+              <div><strong>Pseudo en jeu :</strong> <span id="acc-pseudo" style="color:var(--gold-light);">Invité</span></div>
+              <div><strong>Compte Google lié :</strong> <span id="acc-email">non renseigné (Mode Restreint Actif)</span></div>
+              <div><strong>Statut :</strong> <span id="acc-status-badge" style="color:var(--danger-red);">Invité (Fonctionnalités bridées)</span></div>
+            </div>
+          </div>
+          <div class="sub-card">
+            <h3>🏆 Prestige & Statistiques</h3>
+            <p style="font-size:0.84rem; color:var(--silver-main);">• Niveau d'accréditation : <strong id="acc-role-tier">Visiteur / Invité</strong></p>
+            <p style="font-size:0.84rem; color:var(--silver-main);">• Thème favori sauvegardé : <strong id="acc-theme-name">Carbone</strong></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- GRANDE TUILE XXL : CRÉDITS -->
+    <div class="game-modal" id="modal-credits">
+      <div class="modal-box-xxl">
+        <div class="modal-header">
+          <h2 class="modal-title">Crédits & Mentions Légales</h2>
+          <button class="modal-close" onclick="closeModal('modal-credits')">✕</button>
+        </div>
+        <div class="xxl-grid">
+          <div class="sub-card">
+            <h3>🎮 L'Élite des Enchères — Édition Légendaire Ultime</h3>
+            <p style="font-size:0.86rem; color:var(--silver-main); line-height:1.7;">
+              Projet magistral conçu par <strong>Luderick Fardini</strong>.<br>
+              Une expérience interactive Triple A combinant design métallique, moteurs audio multi-pistes et personnalisation totale.
+            </p>
+          </div>
+          <div class="sub-card">
+            <h3>💎 Philosophie & Vision</h3>
+            <p style="font-size:0.86rem; color:var(--silver-main); line-height:1.7;">
+              Créé pour repousser les limites du web, alliant performance, esthétique soignée et passion du jeu vidéo.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+
+  <!-- ===== MERCATO ROYAL : modales ===== -->
+  <div class="game-modal" id="modal-solo-games"><div class="mm-box">
+    <div class="modal-header"><h2 class="modal-title">Solo contre l'IA — Choisis ton jeu</h2><button class="modal-close" onclick="closeModal('modal-solo-games')">✕</button></div>
+    <div class="mm-tiles">
+      <button class="mm-tile" onclick="closeModal('modal-solo-games');mmOpenCfg()"><div class="ic">⚽</div><h3>Mercato Royal</h3><p>Enchérissez sur des cartes de joueurs et composez la meilleure équipe de 5.</p></button>
+      <button class="mm-tile soon" onclick="alert('Bientôt disponible')"><div class="ic">⚡</div><h3>Enchères Rapides</h3><p>Duel chronométré classique. Bientôt.</p></button>
+    </div></div></div>
+
+  <div class="game-modal" id="modal-mm-config"><div class="mm-box">
+    <div class="modal-header"><h2 class="modal-title">Mercato Royal — Configuration</h2><button class="modal-close" onclick="closeModal('modal-mm-config')">✕</button></div>
+    <div id="mm-cfg-body" style="display:flex;flex-direction:column;gap:12px"></div>
+    <button class="game-btn" style="width:100%;padding:14px" onclick="mmStart()">Lancer le Mercato 🚀</button></div></div>
+
+  <div class="game-modal" id="modal-mm"><div class="modal-box-xxl mm-main">
+    <div class="modal-header"><h2 class="modal-title">Mercato Royal</h2><span id="mm-rnd" class="mm-tag"></span><button class="modal-close" onclick="mmQuit()">✕</button></div>
+    <div class="mm-grid">
+      <div class="mm-pan"><div style="display:flex;justify-content:space-between;align-items:center"><span class="mm-h">Votre équipe</span><b id="mm-cap" style="color:var(--success-green);font-size:1.15rem"></b></div><div id="mm-slots" class="mm-slots"></div></div>
+      <div class="mm-pan mm-c"><div id="mm-card" class="mm-stage"></div><button class="game-btn" id="mm-view" style="display:none">🔍 Voir le joueur</button><div id="mm-price" class="mm-price"></div><div id="mm-act" class="mm-act"></div><div id="mm-log" class="mm-log"></div></div>
+      <div class="mm-pan"><span class="mm-h">Adversaires IA</span><div id="mm-ais" style="display:flex;flex-direction:column;gap:8px"></div></div>
+    </div></div></div>
+
+  <div class="game-modal" id="modal-mm-detail"><div class="mm-box" style="width:min(640px,94vw)">
+    <div class="modal-header"><h2 class="modal-title">Fiche du joueur</h2><button class="modal-close" onclick="closeModal('modal-mm-detail')">✕</button></div>
+    <div id="mm-det" class="mm-det"></div></div></div>
+
+  <div class="game-modal" id="modal-mm-end"><div class="mm-box">
+    <div class="modal-header"><h2 class="modal-title">Fin du Mercato</h2></div>
+    <div id="mm-end" style="display:flex;flex-direction:column;gap:10px"></div>
+    <div style="display:flex;gap:10px"><button class="game-btn" style="flex:1;padding:12px" onclick="closeModal('modal-mm-end');mmOpenCfg()">Rejouer</button><button class="game-btn" style="flex:1;padding:12px" onclick="closeModal('modal-mm-end')">Fermer</button></div></div></div>
+
+  <script>
+    const i18n = {
+      fr: {
+        title: "L'Élite des Enchères",
+        subtitle: "Savoir • Stratégie • Prestige",
+        startBtn: "Commencer en tant qu'Invité",
+        authBtn: "S'identifier / S'inscrire (Google)",
+        playBtn: "🎮 Jouer",
+        friendsBtn: "👥 Amis",
+        accountBtn: "👤 Mon Compte",
+        settingsBtn: "⚙️ Paramètres",
+        creditsBtn: "📜 Crédits",
+        logoutBtn: "🚪 Déconnexion"
+      },
+      en: {
+        title: "The Auction Elite",
+        subtitle: "Knowledge • Strategy • Prestige",
+        startBtn: "Start as Guest",
+        authBtn: "Sign In / Register (Google)",
+        playBtn: "🎮 Play",
+        friendsBtn: "👥 Friends",
+        accountBtn: "👤 My Account",
+        settingsBtn: "⚙️ Settings",
+        creditsBtn: "📜 Credits",
+        logoutBtn: "🚪 Logout"
+      }
+    };
+    let currentLang = 'fr';
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      localStorage.setItem('elite_lang', lang);
+      document.getElementById('lang-fr').classList.toggle('selected', lang === 'fr');
+      document.getElementById('lang-en').classList.toggle('selected', lang === 'en');
+      
+      const t = i18n[lang];
+      document.querySelectorAll('.metallic-title').forEach(el => { if(el.id === 'hero-title') el.textContent = t.title; });
+      document.getElementById('txt-subtitle').textContent = t.subtitle;
+      document.getElementById('btn-start').textContent = t.startBtn;
+      document.getElementById('btn-open-auth').textContent = t.authBtn;
+      
+      document.getElementById('lbl-play').innerHTML = t.playBtn;
+      document.getElementById('lbl-friends').innerHTML = t.friendsBtn;
+      document.getElementById('lbl-account').innerHTML = t.accountBtn;
+      document.getElementById('lbl-settings').innerHTML = t.settingsBtn;
+      document.getElementById('lbl-credits').innerHTML = t.creditsBtn;
+      document.getElementById('lbl-logout').innerHTML = t.logoutBtn;
+    }
+
+    let audioCtx = null;
+    let musicInterval = null;
+    let musicPlaying = false;
+    let musicVol = 0.035;
+    let sfxVol = 0.05;
+    let sfxEnabled = true;
+    let chimesEnabled = true;
+    let currentTrack = 1;
+
+    function initAudio() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+    }
+
+    function playSfx() {
+      if (!sfxEnabled) return;
+      try {
+        initAudio();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(580, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(220, audioCtx.currentTime + 0.045);
+        gain.gain.setValueAtTime(sfxVol, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.045);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.045);
+      } catch(e) {}
+    }
+
+    function playOpenChime() {
+      if (!chimesEnabled || !sfxEnabled) return;
+      try {
+        initAudio();
+        [440, 554.37, 659.25].forEach((f, i) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(f, audioCtx.currentTime + (i * 0.08));
+          gain.gain.setValueAtTime(0, audioCtx.currentTime + (i * 0.08));
+          gain.gain.linearRampToValueAtTime(sfxVol * 0.8, audioCtx.currentTime + (i * 0.08) + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + (i * 0.08) + 0.45);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(audioCtx.currentTime + (i * 0.08));
+          osc.stop(audioCtx.currentTime + (i * 0.08) + 0.5);
+        });
+      } catch(e) {}
+    }
+
+    function startChillMusic() {
+      if (musicPlaying) return;
+      initAudio();
+      musicPlaying = true;
+      
+      const tracks = {
+        1: [[261.63, 329.63, 392.00], [220.00, 261.63, 329.63], [174.61, 220.00, 261.63], [196.00, 246.94, 293.66]],
+        2: [[293.66, 369.99, 440.00], [246.94, 329.63, 392.00], [220.00, 277.18, 329.63], [196.00, 246.94, 329.63]],
+        3: [[329.63, 415.30, 493.88], [293.66, 369.99, 440.00], [261.63, 329.63, 392.00], [246.94, 329.63, 392.00]]
+      };
+
+      let idx = 0;
+      const playChord = () => {
+        if (!musicPlaying || !audioCtx) return;
+        const currentChordSet = tracks[currentTrack] || tracks[1];
+        const chord = currentChordSet[idx];
+        idx = (idx + 1) % currentChordSet.length;
+        
+        chord.forEach(freq => {
+          try {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+            gain.gain.setValueAtTime(0, audioCtx.currentTime);
+            gain.gain.linearRampToValueAtTime(musicVol, audioCtx.currentTime + 1.6);
+            gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 5.6);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start();
+            osc.stop(audioCtx.currentTime + 6);
+          } catch(e) {}
+        });
+      };
+      playChord();
+      musicInterval = setInterval(playChord, 5200);
+    }
+
+    function stopChillMusic() {
+      musicPlaying = false;
+      if (musicInterval) clearInterval(musicInterval);
+    }
+
+    function setMusicTrack(trackNum, btn) {
+      currentTrack = trackNum;
+      localStorage.setItem('elite_track', trackNum);
+      btn.parentElement.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      if (musicPlaying) {
+        stopChillMusic();
+        startChillMusic();
+      }
+    }
+
+    function toggleMusic(enable) {
+      const btnOn = document.getElementById('btn-music-on');
+      const btnOff = document.getElementById('btn-music-off');
+      if (enable) {
+        btnOn.classList.add('selected');
+        btnOff.classList.remove('selected');
+        startChillMusic();
+        localStorage.setItem('elite_music', 'on');
+      } else {
+        btnOff.classList.add('selected');
+        btnOn.classList.remove('selected');
+        stopChillMusic();
+        localStorage.setItem('elite_music', 'off');
+      }
+    }
+
+    function updateMusicVolume(val) {
+      musicVol = (val / 100) * 0.08;
+      localStorage.setItem('elite_vol', val);
+    }
+
+    function updateSfxVolume(val) {
+      sfxVol = (val / 100) * 0.1;
+      localStorage.setItem('elite_sfx_vol', val);
+    }
+
+    function setSfx(active) {
+      sfxEnabled = active;
+      document.getElementById('btn-sfx-on').classList.toggle('selected', active);
+      document.getElementById('btn-sfx-off').classList.toggle('selected', !active);
+      localStorage.setItem('elite_sfx', active ? 'on' : 'off');
+    }
+
+    function setChimes(active) {
+      chimesEnabled = active;
+      document.getElementById('chime-on').classList.toggle('selected', active);
+      document.getElementById('chime-off').classList.toggle('selected', !active);
+      localStorage.setItem('elite_chimes', active ? 'on' : 'off');
+    }
+
+    let mouseTrailActive = true;
+    function setMouseTrail(mode) {
+      mouseTrailActive = (mode === 'on');
+      document.getElementById('trail-on').classList.toggle('selected', mouseTrailActive);
+      document.getElementById('trail-off').classList.toggle('selected', !mouseTrailActive);
+      localStorage.setItem('elite_trail', mode);
+    }
+
+    document.addEventListener('mousemove', e => {
+      if (!mouseTrailActive) return;
+      if (Math.random() > 0.35) {
+        const sparkle = document.createElement('div');
+        sparkle.className = 'mouse-sparkle';
+        const size = (Math.random() * 6 + 3) + 'px';
+        sparkle.style.width = size;
+        sparkle.style.height = size;
+        sparkle.style.left = (e.clientX + (Math.random() * 10 - 5)) + 'px';
+        sparkle.style.top = (e.clientY + (Math.random() * 10 - 5)) + 'px';
+        document.body.appendChild(sparkle);
+        setTimeout(() => sparkle.remove(), 600);
+      }
+    });
+
+    let gamepadIndex = null;
+    let focusableElements = [];
+    let currentFocusIndex = 0;
+    let lastGamepadState = {};
+
+    function updateFocusableElements() {
+      const activeModal = Array.from(document.querySelectorAll('.game-modal.active')).pop();
+      if (activeModal) {
+        focusableElements = Array.from(activeModal.querySelectorAll('button, input[type="range"], .game-mode-card, .settings-tab-btn'))
+          .filter(el => !el.disabled && el.offsetParent !== null);
+      } else if (document.getElementById('sidebar').classList.contains('open')) {
+        focusableElements = Array.from(document.querySelectorAll('.sidebar button'))
+          .filter(el => !el.disabled && el.offsetParent !== null);
+      } else {
+        focusableElements = Array.from(document.querySelectorAll('#start-actions-group button'))
+          .filter(el => !el.disabled && el.offsetParent !== null);
+      }
+      if (currentFocusIndex >= focusableElements.length) currentFocusIndex = 0;
+      updateGamepadFocusUI();
+    }
+
+    function updateGamepadFocusUI() {
+      focusableElements.forEach((el, idx) => {
+        if (idx === currentFocusIndex) {
+          el.classList.add('selected-gamepad');
+          el.focus();
+        } else {
+          el.classList.remove('selected-gamepad');
+        }
+      });
+    }
+
+    window.addEventListener('gamepadconnected', (e) => {
+      gamepadIndex = e.gamepad.index;
+    });
+
+    window.addEventListener('gamepaddisconnected', () => {
+      gamepadIndex = null;
+    });
+
+    function pollGamepad() {
+      if (gamepadIndex !== null && localStorage.getItem('elite_pad') !== 'off') {
+        const gamepads = navigator.getGamepads();
+        const gp = gamepads[gamepadIndex];
+        if (gp) {
+          const now = Date.now();
+          if (!window.lastGamepadNavTime) window.lastGamepadNavTime = 0;
+
+          if (now - window.lastGamepadNavTime > 200) {
+            updateFocusableElements();
+            if (focusableElements.length > 0) {
+              if (gp.axes[1] < -0.5 || gp.buttons[12]?.pressed) {
+                currentFocusIndex = (currentFocusIndex - 1 + focusableElements.length) % focusableElements.length;
+                updateGamepadFocusUI();
+                window.lastGamepadNavTime = now;
+              } else if (gp.axes[1] > 0.5 || gp.buttons[13]?.pressed) {
+                currentFocusIndex = (currentFocusIndex + 1) % focusableElements.length;
+                updateGamepadFocusUI();
+                window.lastGamepadNavTime = now;
+              }
+            }
+          }
+
+          const aButtonPressed = gp.buttons[0]?.pressed;
+          if (aButtonPressed && !lastGamepadState.aButton) {
+            updateFocusableElements();
+            if (focusableElements[currentFocusIndex]) {
+              focusableElements[currentFocusIndex].click();
+            }
+          }
+          lastGamepadState.aButton = aButtonPressed;
+        }
+      }
+      requestAnimationFrame(pollGamepad);
+    }
+    requestAnimationFrame(pollGamepad);
+
+    function generateSparkles(count) {
+      const container = document.getElementById('sparkles-container');
+      container.innerHTML = '';
+      for (let i = 0; i < count; i++) {
+        const sp = document.createElement('div');
+        sp.className = 'sparkle-particle';
+        const size = (Math.random() * 4 + 2) + 'px';
+        sp.style.width = size;
+        sp.style.height = size;
+        sp.style.left = (Math.random() * 100) + 'vw';
+        sp.style.animationDuration = (Math.random() * 8 + 6) + 's';
+        sp.style.animationDelay = (-Math.random() * 12) + 's';
+        container.appendChild(sp);
+      }
+    }
+
+    function setSparkleDensity(count, btn) {
+      generateSparkles(count);
+      localStorage.setItem('elite_sparkle_density', count);
+      if(btn) {
+        btn.parentElement.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+      }
+    }
+
+    function setBgQuality(quality, btn) {
+      const bg = document.getElementById('animated-bg');
+      btn.parentElement.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      localStorage.setItem('elite_bg_quality', quality);
+
+      if (quality === 'eco') {
+        bg.classList.add('paused-fx');
+        generateSparkles(0);
+      } else if (quality === 'low') {
+        bg.classList.remove('paused-fx');
+        generateSparkles(0);
+      } else if (quality === 'high') {
+        bg.classList.remove('paused-fx');
+        generateSparkles(25);
+      } else if (quality === 'ultra') {
+        bg.classList.remove('paused-fx');
+        generateSparkles(55);
+      }
+    }
+
+    function setGlowQuality(quality, btn) {
+      btn.parentElement.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      localStorage.setItem('elite_glow_quality', quality);
+      const root = document.documentElement;
+      if (quality === 'eco') root.style.setProperty('--anim-speed', '0.8s');
+      else if (quality === 'low') root.style.setProperty('--anim-speed', '0.6s');
+      else if (quality === 'high') root.style.setProperty('--anim-speed', '0.4s');
+      else if (quality === 'ultra') root.style.setProperty('--anim-speed', '0.25s');
+    }
+
+    function setVignette(val, btn) {
+      document.documentElement.style.setProperty('--vignette-opacity', val);
+      localStorage.setItem('elite_vignette', val);
+      if(btn) {
+        btn.parentElement.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+      }
+    }
+
+    function setGlassBlur(blurVal, btn) {
+      document.documentElement.style.setProperty('--glass-blur', blurVal);
+      localStorage.setItem('elite_glass_blur', blurVal);
+      if(btn) {
+        btn.parentElement.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+      }
+    }
+
+    function setInternalRes(resScale, btn) {
+      localStorage.setItem('elite_internal_res', resScale);
+      btn.parentElement.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+    }
+
+    function setUiScaleSize(scale, btn) {
+      document.documentElement.style.setProperty('--ui-scale', scale);
+      localStorage.setItem('elite_uiscale_size', scale);
+      if (btn) {
+        btn.parentElement.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+      }
+    }
+
+    let fpsActive = false;
+    let lastFrameTime = performance.now();
+    let frameCount = 0;
+    function updateFpsLoop(now) {
+      if (fpsActive) {
+        frameCount++;
+        if (now - lastFrameTime >= 500) {
+          const fps = Math.round((frameCount * 1000) / (now - lastFrameTime));
+          document.getElementById('fps-counter').textContent = fps + ' IPS';
+          frameCount = 0;
+          lastFrameTime = now;
+        }
+        requestAnimationFrame(updateFpsLoop);
+      }
+    }
+
+    function toggleFpsCounter(show) {
+      fpsActive = show;
+      const el = document.getElementById('fps-counter');
+      el.style.display = show ? 'block' : 'none';
+      document.getElementById('btn-fps-on').classList.toggle('selected', show);
+      document.getElementById('btn-fps-off').classList.toggle('selected', !show);
+      localStorage.setItem('elite_fps', show ? 'on' : 'off');
+      if (show) {
+        lastFrameTime = performance.now();
+        frameCount = 0;
+        requestAnimationFrame(updateFpsLoop);
+      }
+    }
+
+    function toggleHudInfo(show) {
+      document.getElementById('hud-clock').style.display = show ? 'block' : 'none';
+      document.getElementById('hud-ping').style.display = show ? 'block' : 'none';
+      document.getElementById('hud-info-on').classList.toggle('selected', show);
+      document.getElementById('hud-info-off').classList.toggle('selected', !show);
+      localStorage.setItem('elite_hud_info', show ? 'on' : 'off');
+    }
+
+    setInterval(() => {
+      const d = new Date();
+      const timeStr = d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      document.getElementById('hud-clock').textContent = timeStr;
+    }, 1000);
+
+    function toggleFullscreen(enable) {
+      if (enable) {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen().catch(() => {});
+        }
+      } else {
+        if (document.fullscreenElement) {
+          document.exitFullscreen().catch(() => {});
+        }
+      }
+    }
+
+    let streamerMode = false;
+    function toggleStreamerMode(active) {
+      streamerMode = active;
+      document.getElementById('btn-stream-on').classList.toggle('selected', active);
+      document.getElementById('btn-stream-off').classList.toggle('selected', !active);
+      localStorage.setItem('elite_streamer', active ? 'on' : 'off');
+      refreshProfileUI();
+    }
+
+    function setCursorStyle(style) {
+      document.body.classList.remove('cursor-gold', 'cursor-neon');
+      if (style === 'gold') document.body.classList.add('cursor-gold');
+      if (style === 'neon') document.body.classList.add('cursor-neon');
+      document.getElementById('btn-cur-default').classList.toggle('selected', style === 'default');
+      document.getElementById('btn-cur-gold').classList.toggle('selected', style === 'gold');
+      document.getElementById('btn-cur-neon').classList.toggle('selected', style === 'neon');
+      localStorage.setItem('elite_cursor_style', style);
+    }
+
+    function toggleTouchMode(active) {
+      document.body.classList.toggle('touch-large', active);
+      document.getElementById('btn-touch-on').classList.toggle('selected', active);
+      document.getElementById('btn-touch-off').classList.toggle('selected', !active);
+      localStorage.setItem('elite_touch', active ? 'on' : 'off');
+    }
+
+    function setPref(key, val, activeBtnId, inactiveBtnId) {
+      localStorage.setItem(key, val);
+      document.getElementById(activeBtnId).classList.add('selected');
+      document.getElementById(inactiveBtnId).classList.remove('selected');
+    }
+
+    function setTheme(name) {
+      const hasGoldCursor = document.body.classList.contains('cursor-gold');
+      const hasNeonCursor = document.body.classList.contains('cursor-neon');
+      const hasTouch = document.body.classList.contains('touch-large');
+      const isModalOpen = document.body.classList.contains('modal-open');
+
+      document.body.className = '';
+      if (name !== 'default') document.body.classList.add('theme-' + name);
+      if (hasGoldCursor) document.body.classList.add('cursor-gold');
+      if (hasNeonCursor) document.body.classList.add('cursor-neon');
+      if (hasTouch) document.body.classList.add('touch-large');
+      if (isModalOpen) document.body.classList.add('modal-open');
+
+      document.querySelectorAll('#theme-buttons-group .opt-btn').forEach(b => {
+        b.classList.toggle('selected', b.getAttribute('data-theme') === name);
+      });
+
+      const namesMap = { 
+        default: 'Or', blue: 'Bleu', pink: 'Rose', green: 'Vert', bronze: 'Bronze', 
+        emerald: 'Émeraude', amethyst: 'Améthyste', carbon: 'Carbone', 
+        cyberpunk: 'Cyberpunk', sunset: 'Sunset', obsidian: 'Obsidian', neonpurple: 'Néons' 
+      };
+      document.getElementById('acc-theme-name').textContent = namesMap[name] || 'Carbone';
+      localStorage.setItem('elite_theme', name);
+    }
+
+    const tooltip = document.getElementById('dynamic-tooltip');
+    document.addEventListener('mouseover', e => {
+      const target = e.target.closest('[data-tooltip]');
+      if (target) {
+        tooltip.textContent = target.getAttribute('data-tooltip');
+        tooltip.classList.add('visible');
+      }
+    });
+    document.addEventListener('mousemove', e => {
+      if (tooltip.classList.contains('visible')) {
+        tooltip.style.left = Math.min(window.innerWidth - 290, e.clientX + 14) + 'px';
+        tooltip.style.top = Math.min(window.innerHeight - 60, e.clientY + 14) + 'px';
+      }
+    });
+    document.addEventListener('mouseout', e => {
+      if (e.target.closest('[data-tooltip]')) tooltip.classList.remove('visible');
+    });
+
+    function openModal(id) {
+      playOpenChime();
+      document.getElementById(id).classList.add('active');
+      if (id !== 'auth-modal') {
+        document.body.classList.add('modal-open');
+      }
+      updateFocusableElements();
+    }
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('active');
+      if (!document.querySelector('.game-modal.active')) document.body.classList.remove('modal-open');
+      updateFocusableElements();
+    }
+
+    function openAuthFromAlert() {
+      closeModal('modal-guest-alert');
+      openModal('auth-modal');
+    }
+
+    function switchSettingsTab(evt, paneId) {
+      document.querySelectorAll('.settings-tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.settings-content-pane').forEach(p => p.classList.remove('active'));
+      evt.currentTarget.classList.add('active');
+      document.getElementById(paneId).classList.add('active');
+      updateFocusableElements();
+    }
+
+    function selectGameMode(mode) {
+      const data = JSON.parse(localStorage.getItem('elite_account_data') || 'null');
+      const isGuest = !data || data.isGuest;
+
+      if (mode === 'ai') {
+        closeModal('modal-play-modes');
+        openModal('modal-solo-games');
+      } else {
+        if (isGuest) {
+          closeModal('modal-play-modes');
+          openModal('modal-guest-alert');
+        } else {
+          closeModal('modal-play-modes');
+          alert(`Lancement du mode ${mode === 'online' ? 'Multijoueur en Ligne' : 'Multijoueur en Local'}...`);
+        }
+      }
+    }
+
+    let tempGoogleEmail = '';
+
+    function googleNextStep() {
+      const emailInput = document.getElementById('g-input-email').value.trim();
+      if (!emailInput || !emailInput.includes('@')) {
+        alert("Veuillez entrer une adresse e-mail valide.");
+        return;
+      }
+      tempGoogleEmail = emailInput;
+      document.getElementById('g-display-email').textContent = tempGoogleEmail;
+      document.getElementById('g-step-email').style.display = 'none';
+      document.getElementById('g-step-password').style.display = 'block';
+      document.getElementById('g-auth-heading').textContent = "Bienvenue";
+      document.getElementById('g-auth-sub').textContent = "Entrez votre mot de passe Google";
+      updateFocusableElements();
+    }
+
+    function googleBackToEmail() {
+      document.getElementById('g-step-password').style.display = 'none';
+      document.getElementById('g-step-email').style.display = 'block';
+      document.getElementById('g-auth-heading').textContent = "Connexion à L'Élite";
+      document.getElementById('g-auth-sub').textContent = "Utilisez votre compte Google pour continuer";
+      updateFocusableElements();
+    }
+
+    function googleCompleteAuth() {
+      const passInput = document.getElementById('g-input-password').value.trim();
+      if (!passInput) {
+        alert("Veuillez entrer votre mot de passe.");
+        return;
+      }
+      const pseudoFromMail = tempGoogleEmail.split('@')[0];
+      const accountData = {
+        email: tempGoogleEmail,
+        pseudo: pseudoFromMail,
+        firstName: pseudoFromMail,
+        lastName: 'Google User',
+        isGuest: false
+      };
+      localStorage.setItem('elite_account_data', JSON.stringify(accountData));
+      refreshProfileUI();
+      closeModal('auth-modal');
+      googleBackToEmail();
+      document.getElementById('g-input-email').value = '';
+      document.getElementById('g-input-password').value = '';
+      enterMainLobby();
+    }
+
+    function refreshProfileUI() {
+      const userData = JSON.parse(localStorage.getItem('elite_account_data') || 'null');
+      const isGuest = !userData || userData.isGuest;
+      const pseudo = userData ? userData.pseudo : 'Invité';
+      const initial = pseudo.charAt(0).toUpperCase();
+      
+      document.getElementById('sidebar-avatar').textContent = initial;
+      document.getElementById('sidebar-pseudo').textContent = streamerMode ? 'Compte Masqué' : pseudo;
+      document.getElementById('friend-me-name').textContent = streamerMode ? 'Joueur Anonyme' : pseudo;
+      document.getElementById('acc-pseudo').textContent = streamerMode ? '••••••' : pseudo;
+      document.getElementById('acc-fullname').textContent = userData ? (streamerMode ? '•••••• ••••••' : `${userData.firstName} (${userData.email || 'Mode Invité'})`) : 'Invité Local';
+      document.getElementById('acc-email').textContent = userData ? (streamerMode ? '••••@gmail.com' : (userData.email || 'Non requis (Invité)')) : 'Non connecté';
+      
+      const statusBadge = document.getElementById('acc-status-badge');
+      const roleTier = document.getElementById('acc-role-tier');
+      const badgePlay = document.getElementById('badge-guest-play');
+      const badgeFriends = document.getElementById('badge-guest-friends');
+      const badgeOnlineStatus = document.getElementById('badge-online-status');
+      const badgeLocalStatus = document.getElementById('badge-local-status');
+
+      if (isGuest) {
+        statusBadge.textContent = "Invité (Fonctionnalités bridées)";
+        statusBadge.style.color = "var(--danger-red)";
+        roleTier.textContent = "Visiteur / Invité (Accès limité)";
+        if(badgePlay) badgePlay.style.display = "inline";
+        if(badgeFriends) badgeFriends.style.display = "inline";
+        if(badgeOnlineStatus) { badgeOnlineStatus.textContent = "Compte Requis"; badgeOnlineStatus.className = "mode-badge badge-vip"; }
+        if(badgeLocalStatus) { badgeLocalStatus.textContent = "Compte Requis"; badgeLocalStatus.className = "mode-badge badge-vip"; }
+      } else {
+        statusBadge.textContent = "Connecté & Vérifié (Accès Total)";
+        statusBadge.style.color = "var(--success-green)";
+        roleTier.textContent = "Membre VIP / Administrateur";
+        if(badgePlay) badgePlay.style.display = "none";
+        if(badgeFriends) badgeFriends.style.display = "none";
+        if(badgeOnlineStatus) { badgeOnlineStatus.textContent = "Débloqué"; badgeOnlineStatus.className = "mode-badge badge-free"; }
+        if(badgeLocalStatus) { badgeLocalStatus.textContent = "Débloqué"; badgeLocalStatus.className = "mode-badge badge-free"; }
+      }
+    }
+
+    function enterMainLobby() {
+      document.getElementById('sidebar').classList.add('open');
+      document.getElementById('hero-block').classList.add('shifted');
+      document.getElementById('start-actions-group').classList.add('hidden-element');
+      if (localStorage.getItem('elite_music') !== 'off') {
+        startChillMusic();
+      }
+      updateFocusableElements();
+    }
+
+    document.addEventListener('click', () => {
+      playSfx();
+      if (!musicPlaying && localStorage.getItem('elite_music') !== 'off') {
+        startChillMusic();
+      }
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+      setTimeout(() => {
+        document.getElementById('splash-screen').classList.add('hidden');
+      }, 1500);
+
+      const savedLang = localStorage.getItem('elite_lang') || 'fr';
+      setLanguage(savedLang);
+
+      const savedTheme = localStorage.getItem('elite_theme') || 'carbon';
+      setTheme(savedTheme);
+
+      const savedBgQuality = localStorage.getItem('elite_bg_quality') || 'high';
+      if(savedBgQuality === 'eco') setBgQuality('eco', document.querySelector('[onclick*="eco"]'));
+      else generateSparkles(savedBgQuality === 'ultra' ? 55 : 25);
+
+      const savedVignette = localStorage.getItem('elite_vignette');
+      if(savedVignette !== null) setVignette(parseFloat(savedVignette));
+
+      const savedGlassBlur = localStorage.getItem('elite_glass_blur');
+      if(savedGlassBlur) setGlassBlur(savedGlassBlur);
+
+      const savedCursor = localStorage.getItem('elite_cursor_style') || 'default';
+      setCursorStyle(savedCursor);
+
+      if (localStorage.getItem('elite_fps') === 'on') toggleFpsCounter(true);
+      if (localStorage.getItem('elite_hud_info') === 'off') toggleHudInfo(false);
+      if (localStorage.getItem('elite_streamer') === 'on') toggleStreamerMode(true);
+      if (localStorage.getItem('elite_touch') === 'on') toggleTouchMode(true);
+      if (localStorage.getItem('elite_sfx') === 'off') setSfx(false);
+      if (localStorage.getItem('elite_trail') === 'off') setMouseTrail('off');
+
+      const savedUiScale = localStorage.getItem('elite_uiscale_size');
+      if (savedUiScale) setUiScaleSize(savedUiScale);
+
+      const savedTrack = localStorage.getItem('elite_track') || '1';
+      currentTrack = parseInt(savedTrack, 10);
+
+      const savedVol = localStorage.getItem('elite_vol');
+      if (savedVol) {
+        document.getElementById('music-volume-slider').value = savedVol;
+        updateMusicVolume(savedVol);
+      }
+      const savedSfxVol = localStorage.getItem('elite_sfx_vol');
+      if (savedSfxVol) {
+        document.getElementById('sfx-volume-slider').value = savedSfxVol;
+        updateSfxVolume(savedSfxVol);
+      }
+      if (localStorage.getItem('elite_music') === 'off') {
+        document.getElementById('btn-music-off').classList.add('selected');
+        document.getElementById('btn-music-on').classList.remove('selected');
+      }
+
+      refreshProfileUI();
+      updateFocusableElements();
+
+      document.getElementById('btn-start').addEventListener('click', () => {
+        localStorage.setItem('elite_account_data', JSON.stringify({
+          isGuest: true,
+          pseudo: 'Invité',
+          firstName: 'Visiteur',
+          email: ''
+        }));
+        refreshProfileUI();
+        enterMainLobby();
+      });
+
+      document.getElementById('btn-open-auth').addEventListener('click', () => {
+        openModal('auth-modal');
+      });
+
+      document.getElementById('nav-btn-play').addEventListener('click', () => {
+        openModal('modal-play-modes');
+      });
+
+      document.getElementById('nav-btn-friends').addEventListener('click', () => {
+        const data = JSON.parse(localStorage.getItem('elite_account_data') || 'null');
+        if (data && data.isGuest) {
+          openModal('modal-guest-alert');
+        } else {
+          openModal('modal-friends');
+        }
+      });
+
+      document.getElementById('nav-btn-account').addEventListener('click', () => openModal('modal-account'));
+      document.getElementById('nav-btn-settings').addEventListener('click', () => openModal('modal-settings'));
+      document.getElementById('nav-btn-credits').addEventListener('click', () => openModal('modal-credits'));
+
+      document.getElementById('nav-btn-logout').addEventListener('click', () => {
+        const needConf = localStorage.getItem('elite_conf_out') !== 'off';
+        if (!needConf || confirm("Voulez-vous vraiment vous déconnecter du salon ?")) {
+          localStorage.removeItem('elite_account_data');
+          document.getElementById('sidebar').classList.remove('open');
+          document.getElementById('hero-block').classList.remove('shifted');
+          document.getElementById('start-actions-group').classList.remove('hidden-element');
+          updateFocusableElements();
+        }
+      });
+    });
+  
+    /* ===== MERCATO ROYAL ===== */
+    // Photos facultatives : MM_PHOTOS["Lionel Messi"]="https://lien-de-ton-image.jpg"
+    const MM_PHOTOS = {};
+    // Base de joueurs (texte seulement, notes estimées) : "Nom|Poste (G/D/M/A)|Note"
+    const MM_DB = ("Lionel Messi|A|93;Cristiano Ronaldo|A|91;Kylian Mbappé|A|91;Erling Haaland|A|91;Kevin De Bruyne|M|90;Thibaut Courtois|G|89;Rodri|M|89;Mohamed Salah|A|89;Vinícius Júnior|A|89;Jude Bellingham|M|89;"
+    + "Harry Kane|A|88;Virgil van Dijk|D|88;Alisson Becker|G|88;Robert Lewandowski|A|87;Luka Modrić|M|87;Rúben Dias|D|87;Bernardo Silva|M|87;Phil Foden|M|87;Martin Ødegaard|M|87;Marc-André ter Stegen|G|87;Gianluigi Donnarumma|G|87;Antoine Griezmann|A|86;Pedri|M|86;Bukayo Saka|A|86;Declan Rice|M|86;Jamal Musiala|M|86;Joshua Kimmich|M|86;Lautaro Martínez|A|86;Federico Valverde|M|86;Mike Maignan|G|86;Achraf Hakimi|D|85;Marquinhos|D|85;William Saliba|D|85;Trent Alexander-Arnold|D|85;Theo Hernández|D|85;Rafael Leão|A|85;Victor Osimhen|A|85;"
+    + "Ousmane Dembélé|A|84;Rodrygo|A|84;Alexander Isak|A|84;Khvicha Kvaratskhelia|A|84;Gabriel Magalhães|D|84;Eduardo Camavinga|M|83;Aurélien Tchouaméni|M|83;Kingsley Coman|A|83;Jules Koundé|D|83;Dominik Szoboszlai|M|83;Nico Williams|A|83;Dayot Upamecano|D|82;Ibrahima Konaté|D|82;Ferland Mendy|D|82;Brahim Díaz|A|82;Bradley Barcola|A|82;Ryan Gravenberch|M|82;Mikel Merino|M|82;Warren Zaïre-Emery|M|80;"
+    + "Raphaël Varane|D|79;Adrien Rabiot|M|79;Olivier Giroud|A|79;Hugo Lloris|G|79;Benjamin Pavard|D|79;Matheus Cunha|A|79;Édouard Mendy|G|78;Florian Thauvin|A|78;Kurt Zouma|D|78;Nabil Fekir|M|78;Alexandre Lacazette|A|78;Mattéo Guendouzi|M|78;Clément Lenglet|D|77;Corentin Tolisso|M|77;Wissam Ben Yedder|A|77;Jordan Veretout|M|77;Lucas Digne|D|77;Thomas Lemar|M|77;Anthony Martial|A|77;Jonathan Clauss|D|77;Brice Samba|G|77;Steve Mandanda|G|76;Layvin Kurzawa|D|76;Nicolas Pépé|A|76;Moussa Sissoko|M|74")
+      .split(";").map(x => { const p = x.split("|"); return { n: p[0], p: p[1], o: +p[2] }; });
+    const MM_R = { C: { n: "Commun", c: "#cd7f32", min: 0, max: 79 }, R: { n: "Rare", c: "#5dade2", min: 80, max: 84 }, E: { n: "Épique", c: "#a569bd", min: 85, max: 88 }, L: { n: "Légendaire", c: "#f1c40f", min: 89, max: 99 } };
+    const MM_ST = { radin: { n: "Le Radin", i: "🧮", f: .85, r: 5 }, fou: { n: "Le Fou", i: "🤪", f: 1.3, r: 10 }, bluff: { n: "Le Bluffeur", i: "🎭", f: 1.05, r: 10 }, coll: { n: "Le Collectionneur", i: "👑", f: 1, r: 5 } };
+    const MM_PL = { G: "GAR", D: "DÉF", M: "MIL", A: "ATT" }, MM_SL = ["ATT", "DÉF", "VIT", "PAS"];
+    const MM_OFF = { G: [-35, 2, -20, -12], D: [-18, 3, -3, -8], M: [-6, -8, -3, 4], A: [3, -30, 2, -8] }, MM_F = { G: 1, D: 1, M: 2, A: 1 };
+    const MM_CFG = [
+      ["Adversaires IA", "ai", [["1", 1], ["2", 2], ["3", 3], ["4", 4]]],
+      ["Style des IA", "style", [["Aléatoire", "rand"], ["Radin", "radin"], ["Fou", "fou"], ["Bluffeur", "bluff"], ["Collectionneur", "coll"]]],
+      ["Budget (M€)", "budget", [["150", 150], ["300", 300], ["500", 500]]],
+      ["Cartes mises en vente", "rounds", [["6", 6], ["10", 10], ["14", 14]]],
+      ["Raretés", "rar", [["Normales", "n"], ["Généreuses", "g"], ["Élite", "e"]]],
+      ["Postes", "pos", [["Libres", "free"], ["Imposés (1 GAR, 1 DÉF, 2 MIL, 1 ATT)", "fix"]]],
+      ["Transferts (revente à 80 %)", "tr", [["Oui", true], ["Non", false]]]
+    ];
+    let MC = { ai: 3, style: "rand", budget: 300, rounds: 10, rar: "n", pos: "free", tr: true }, M = null;
+    const MMR = [];
+    const mmq = id => document.getElementById(id);
+    const mmE = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    const mmReg = c => { MMR.push(c); return MMR.length - 1; };
+    const live = m => m === M && !m.dead;
+    const mmCan = (t, c) => t.length < 5 && (MC.pos === "free" || t.filter(x => x.p === c.p).length < MM_F[c.p]);
+
+    function mmCfgBuild() {
+      mmq("mm-cfg-body").innerHTML = MM_CFG.map(r => `<div class="settings-row"><div class="settings-label">${r[0]}</div><div class="settings-select-group">${r[2].map(o => `<button class="opt-btn ${MC[r[1]] === o[1] ? "selected" : ""}" onclick='mmSet(${JSON.stringify(r[1])},${JSON.stringify(o[1])},this)'>${o[0]}</button>`).join("")}</div></div>`).join("");
+    }
+    function mmOpenCfg() { mmCfgBuild(); openModal("modal-mm-config"); }
+    function mmSet(k, v, b) { MC[k] = v; b.parentElement.querySelectorAll(".opt-btn").forEach(x => x.classList.remove("selected")); b.classList.add("selected"); }
+
+    function mmCard(p, r) {
+      let h = 0; for (const ch of p.n) h = (h * 31 + ch.charCodeAt(0)) % 97;
+      const st = MM_OFF[p.p].map((o, i) => Math.max(30, Math.min(99, p.o + o + ((h * (i + 3)) % 7) - 3)));
+      return { n: p.n, p: p.p, o: p.o, r, st, v: Math.max(5, Math.round(Math.pow(p.o - 65, 1.7) / 4)) };
+    }
+    function mmDeck() {
+      const w = { n: [60, 25, 11, 4], g: [35, 35, 20, 10], e: [15, 30, 35, 20] }[MC.rar], ks = ["C", "R", "E", "L"], used = new Set(), d = [];
+      for (let i = 0; i < MC.rounds; i++) {
+        let x = Math.random() * 100, k = 0;
+        while (k < 3 && x >= w[k]) { x -= w[k]; k++; }
+        const r = ks[k], pool = MM_DB.filter(p => p.o >= MM_R[r].min && p.o <= MM_R[r].max && !used.has(p.n)), src = pool.length ? pool : MM_DB, p = src[Math.floor(Math.random() * src.length)];
+        used.add(p.n); d.push(mmCard(p, r));
+      }
+      return d;
+    }
+    function mmCardHTML(c, down, cls) {
+      const R = MM_R[c.r], ph = MM_PHOTOS[c.n], ini = c.n.split(" ").map(x => x[0]).slice(0, 2).join("");
+      const img = ph ? `<img src="${mmE(ph)}" alt="" onerror="this.remove()">` : "";
+      return `<div class="mm-card r-${c.r} ${down ? "down" : ""} ${cls || ""}" style="--rc:${R.c}"><div class="in"><div class="bk">?</div><div class="fr"><div class="top"><b>${c.o}</b><span>${MM_PL[c.p]}</span></div><div class="ph"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 22c0-5 4-8 8-8s8 3 8 8z"/></svg><em>${mmE(ini)}</em>${img}</div><div class="nm">${mmE(c.n)}</div><div class="rn">${R.n}</div><div class="sts">${c.st.map((v, i) => `<span>${MM_SL[i]} <b>${v}</b></span>`).join("")}</div></div></div></div>`;
+    }
+
+    function mmStart() {
+      closeModal("modal-mm-config");
+      const keys = Object.keys(MM_ST);
+      M = { deck: mmDeck(), i: -1, pb: MC.budget, pt: [], ai: [], busy: false, dead: false, rev: false, cur: null, price: 0, lead: null };
+      for (let k = 0; k < MC.ai; k++) {
+        const s = MC.style === "rand" ? keys[Math.floor(Math.random() * keys.length)] : MC.style;
+        M.ai.push({ n: MM_ST[s].n + (MC.ai > 1 ? " " + (k + 1) : ""), s, b: MC.budget, t: [] });
+      }
+      mmq("mm-log").innerHTML = "";
+      openModal("modal-mm");
+      mmLog("🔔 Le Mercato commence !");
+      mmNext();
+    }
+    function mmLog(m) { const l = mmq("mm-log"); l.innerHTML += m + "<br>"; l.scrollTop = l.scrollHeight; }
+    function mmNext() {
+      M.i++; M.busy = false; M.lead = null; M.rev = false;
+      if (M.i >= M.deck.length || (M.pt.length >= 5 && M.ai.every(a => a.t.length >= 5))) { mmEnd(); return; }
+      M.cur = M.deck[M.i];
+      M.price = Math.max(5, Math.round(M.cur.v / 2 / 5) * 5);
+      mmq("mm-card").innerHTML = mmCardHTML(M.cur, true, "");
+      mmq("mm-view").style.display = "none";
+      mmAct(); mmRender();
+    }
+    function mmAct() {
+      const a = mmq("mm-act");
+      if (!M.rev) a.innerHTML = '<button class="game-btn" onclick="mmFlip()">🃏 Retourner la carte</button>';
+      else a.innerHTML = [5, 10, 20].map(n => `<button class="game-btn" ${M.busy ? "disabled" : ""} onclick="mmBid(${n})">+${n} M€</button>`).join("") + `<button class="game-btn" ${M.busy ? "disabled" : ""} onclick="mmPass()">Passer</button>`;
+      updateFocusableElements();
+    }
+    function mmRender() {
+      if (!M) return;
+      mmq("mm-rnd").textContent = "Carte " + Math.min(M.i + 1, M.deck.length) + " / " + M.deck.length;
+      mmq("mm-cap").textContent = M.pb + " M€";
+      mmq("mm-price").textContent = (M.rev ? "Prix actuel : " : "Prix de départ : ") + M.price + " M€" + (M.rev && M.lead ? " — " + (M.lead === "you" ? "Vous" : M.lead.n) : "");
+      mmq("mm-slots").innerHTML = M.pt.map((c, i) => `<div class="mm-sl">${mmCardHTML(c, false, "sm")}<div class="mm-sb"><button class="game-btn" onclick="mmDetail(${mmReg(c)})">Voir</button>${MC.tr ? `<button class="game-btn" ${M.busy ? "disabled" : ""} onclick="mmSell(${i})">Vendre ${Math.floor(c.paid * .8)}</button>` : ""}</div></div>`).join("") + '<div class="mm-empty"></div>'.repeat(5 - M.pt.length);
+      mmq("mm-ais").innerHTML = M.ai.map(a => `<div class="settings-row mm-ai"><span>${MM_ST[a.s].i} ${a.n}</span><b>${a.b} M€ · ${a.t.length}/5</b></div>`).join("");
+    }
+    function mmFlip() {
+      if (M.rev) return;
+      M.rev = true;
+      const c = M.cur, w = mmq("mm-card"), el = w.firstChild;
+      el.classList.remove("down");
+      if (c.r === "E" || c.r === "L") { const b = document.createElement("div"); b.className = "mm-burst"; b.style.setProperty("--rc", MM_R[c.r].c); w.appendChild(b); setTimeout(() => b.remove(), 1200); }
+      playOpenChime(); if (c.r === "L") setTimeout(playOpenChime, 250);
+      const v = mmq("mm-view"); v.style.display = ""; v.onclick = () => mmDetail(mmReg(c));
+      mmLog("🃏 " + c.n + " (" + MM_R[c.r].n + ", " + c.o + ") — départ " + M.price + " M€.");
+      mmAct(); mmRender();
+      if (!mmCan(M.pt, c)) { mmLog("ℹ️ Pas de place pour ce joueur dans votre équipe."); const m = M; setTimeout(() => { if (live(m)) mmPass(); }, 900); }
+    }
+    function mmAV(a, c) {
+      if (!mmCan(a.t, c)) return 0;
+      let v = c.v * MM_ST[a.s].f * (.9 + Math.random() * .25);
+      if (a.s === "coll" && (c.r === "E" || c.r === "L")) v *= 1.3;
+      if (a.s === "bluff" && Math.random() < .25) v += 20;
+      return Math.min(v, a.b);
+    }
+    function mmBid(n) {
+      if (M.busy || !M.rev || M.dead) return;
+      const nb = M.price + n;
+      if (nb > M.pb) { mmLog("⚠️ Pas assez de budget."); return; }
+      if (!mmCan(M.pt, M.cur)) { mmLog("⚠️ Équipe complète ou poste indisponible."); return; }
+      M.price = nb; M.lead = "you"; M.busy = true;
+      mmLog("👤 Vous : " + nb + " M€."); mmAct(); mmRender();
+      const m = M; setTimeout(() => { if (live(m)) mmAIRound(); }, 800);
+    }
+    function mmAIRound() {
+      const c = M.cur, order = [...M.ai].sort(() => Math.random() - .5);
+      for (const a of order) {
+        const r = MM_ST[a.s].r;
+        if (M.price + r <= a.b && mmAV(a, c) >= M.price + r) {
+          M.price += r; M.lead = a; M.busy = false;
+          mmLog("🤖 " + a.n + " surenchérit : " + M.price + " M€.");
+          mmAct(); mmRender(); return;
+        }
+      }
+      mmSold(M.lead);
+    }
+    function mmPass() {
+      if (M.busy || !M.rev || M.dead) return;
+      M.busy = true; mmLog("👤 Vous passez.");
+      if (M.lead && M.lead !== "you") { mmSold(M.lead); return; }
+      let best = null, bv = 0, sv = 0;
+      M.ai.forEach(a => { const v = mmAV(a, M.cur); if (v > bv) { sv = bv; bv = v; best = a; } else if (v > sv) sv = v; });
+      if (best && bv >= M.price) { M.price = Math.max(M.price, Math.min(Math.round(bv), Math.round(sv) + 5)); mmSold(best); }
+      else mmSold(null);
+    }
+    function mmSold(w) {
+      M.busy = true;
+      const c = M.cur, p = M.price;
+      if (w === "you") { M.pb -= p; M.pt.push(Object.assign({}, c, { paid: p })); mmLog("✅ Vous remportez " + c.n + " pour " + p + " M€ !"); }
+      else if (w) { w.b -= p; w.t.push(Object.assign({}, c, { paid: p })); mmLog("🤖 " + w.n + " remporte " + c.n + " pour " + p + " M€."); }
+      else mmLog("❌ " + c.n + " reste invendu.");
+      mmAct(); mmRender();
+      const m = M; setTimeout(() => { if (live(m)) mmNext(); }, 1600);
+    }
+    function mmSell(i) {
+      if (M.busy || M.dead) return;
+      const c = M.pt.splice(i, 1)[0], g = Math.floor(c.paid * .8);
+      M.pb += g; mmLog("💸 Vous vendez " + c.n + " pour " + g + " M€."); mmRender();
+    }
+    function mmScore(t) {
+      if (!t.length) return 0;
+      const b = { C: 0, R: .5, E: 1, L: 2 };
+      let s = t.reduce((x, c) => x + c.o + b[c.r], 0) / 5;
+      if (["G", "D", "M", "A"].every(p => t.some(c => c.p === p))) s += 3;
+      return Math.round(s * 10) / 10;
+    }
+    function mmEnd() {
+      M.dead = true;
+      const rows = [{ n: "Vous", t: M.pt, me: 1 }].concat(M.ai.map(a => ({ n: MM_ST[a.s].i + " " + a.n, t: a.t }))).map(r => Object.assign({ s: mmScore(r.t) }, r)).sort((a, b) => b.s - a.s);
+      const won = !!rows[0].me;
+      let st = {}; try { st = JSON.parse(localStorage.getItem("elite_mm_stats")) || {}; } catch (e) {}
+      st.p = (st.p || 0) + 1; if (won) st.w = (st.w || 0) + 1; st.b = Math.max(st.b || 0, rows.find(r => r.me).s);
+      localStorage.setItem("elite_mm_stats", JSON.stringify(st));
+      mmq("mm-end").innerHTML = `<div style="text-align:center;font-size:1.05rem;font-weight:800;color:${won ? "var(--success-green)" : "var(--danger-red)"}">${won ? "🎉 Victoire ! Votre équipe est la meilleure." : "💡 Défaite : une IA a composé une meilleure équipe."}</div>`
+        + rows.map((r, i) => `<div class="settings-row"><div><div class="settings-label">${["🥇", "🥈", "🥉"][i] || (i + 1) + "."} ${mmE(r.n)}</div><div class="settings-desc">${r.t.map(c => mmE(c.n)).join(", ") || "Aucun joueur"}</div></div><b style="color:var(--gold-light);font-size:1.1rem">${r.s}</b></div>`).join("")
+        + `<div class="settings-desc" style="text-align:center">Parties : ${st.p} · Victoires : ${st.w || 0} · Meilleur score : ${st.b}</div>`;
+      closeModal("modal-mm"); openModal("modal-mm-end");
+    }
+    function mmDetail(i) {
+      const c = MMR[i];
+      mmq("mm-det").innerHTML = mmCardHTML(c, false, "big") + `<div style="flex:1;min-width:190px;display:flex;flex-direction:column;gap:8px">`
+        + c.st.map((v, k) => `<div><small>${MM_SL[k]} ${v}</small><div class="mm-bar"><i style="width:${v}%"></i></div></div>`).join("")
+        + `<div class="settings-desc">Rareté : ${MM_R[c.r].n} · Poste : ${MM_PL[c.p]} · Note : ${c.o}</div><div class="settings-desc">Valeur estimée : ${c.v} M€${c.paid ? " · Payé : " + c.paid + " M€" : ""}</div></div>`;
+      openModal("modal-mm-detail");
+    }
+    function mmQuit() { if (M) M.dead = true; closeModal("modal-mm"); }
+  </script>
+</body>
+</html>
