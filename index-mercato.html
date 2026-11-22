@@ -522,6 +522,37 @@
     @keyframes mmSh{from{background-position:150% 0}to{background-position:-100% 0}}
     @media(max-width:900px) and (orientation:portrait){.mm-grid{grid-template-columns:1fr}.mm-c{order:-1}}
     @media(max-height:520px){.mm-main{padding:10px 14px!important;height:96vh!important;gap:8px!important}.mm-grid{grid-template-columns:190px 1fr 170px;gap:8px}.mm-card{--cw:100px}.mm-card.sm{--cw:62px}.mm-card.big{--cw:150px}.mm-empty{width:62px}.mm-log{height:38px}.mm-pan{padding:8px;gap:6px}}
+    /* ===== MULTIJOUEUR LOCAL ===== */
+    .lp-in{width:100%;padding:12px 14px;border-radius:10px;border:1px solid rgba(var(--gold-rgb),.5);background:#111;color:#fff;font:inherit;outline:none}
+    .lp-in:focus{border-color:var(--gold-light)}
+    .uc-word{font:800 1.8rem 'Cinzel',serif;color:var(--gold-light);text-align:center;padding:22px;border:2px dashed var(--gold-main);border-radius:16px;background:rgba(var(--gold-rgb),.08)}
+    .uc-word small{font:500 .85rem Montserrat,sans-serif;color:var(--silver-main)}
+    .uc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+    .lp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+    .pimg{opacity:0;transition:opacity .5s}
+    .mm-grid.loc{grid-template-columns:1fr 1.15fr 1fr}
+    .mm-tb{border:1px solid rgba(var(--gold-rgb),.25);border-radius:14px;padding:8px;display:flex;flex-direction:column;gap:6px;transition:.3s}
+    .mm-tb.on{border-color:var(--gold-light);box-shadow:0 0 18px rgba(var(--gold-rgb),.45)}
+    .mm-th{display:flex;justify-content:space-between;gap:6px;font-size:.78rem;flex-wrap:wrap}
+    .mm-th b{color:var(--gold-light)}
+    @media(max-width:900px) and (orientation:portrait){.mm-grid.loc{grid-template-columns:1fr}}
+    @media(max-height:520px){.mm-grid.loc{grid-template-columns:1fr 1.2fr 1fr}}
+      /* ===== COMPTES / PROFIL / AVATAR ===== */
+    #sidebar-avatar svg{width:100%;height:100%;border-radius:50%}
+    .pf-msg{color:var(--danger-red);font-size:.8rem;min-height:1em;text-align:center}
+    .pf-head{display:flex;gap:16px;align-items:center;padding:12px;background:rgba(255,255,255,.03);border:1px solid rgba(var(--gold-rgb),.3);border-radius:16px}
+    .pf-big{width:96px;height:96px;flex-shrink:0}.pf-big svg{width:100%;height:100%;border-radius:50%}
+    .pf-av{display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start}
+    .pf-m{margin-top:8px;font-weight:700}
+    .pf-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+    .pf-it{border:1px solid rgba(255,255,255,.15);border-radius:12px;padding:8px 4px;text-align:center;font:600 .72rem Montserrat,sans-serif;cursor:pointer;background:rgba(255,255,255,.04);color:#fff}
+    .pf-it.on{border-color:var(--gold-light);box-shadow:0 0 14px rgba(var(--gold-rgb),.45)}
+    .pf-it.lk{opacity:.55}.pf-it small{color:var(--silver-main)}
+    .pf-sw{width:26px;height:26px;border-radius:50%;margin:0 auto 4px;border:2px solid rgba(255,255,255,.4)}
+    .pf-bar{height:8px;background:rgba(255,255,255,.1);border-radius:6px;overflow:hidden;margin-top:4px}
+    .pf-bar i{display:block;height:100%;background:var(--gold-main);transition:width .4s}
+    #pf-tt{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9999;background:#0d0d14;border:1px solid var(--gold-main);padding:10px 16px;border-radius:10px;font-size:.82rem;opacity:0;pointer-events:none;transition:.3s;max-width:90vw;text-align:center}
+    #pf-tt.on{opacity:1}
   </style>
 </head>
 <body>
@@ -553,32 +584,6 @@
     </div>
 
     <!-- MODALE AUTHENTIFICATION GOOGLE SIMULÉE -->
-    <div class="game-modal" id="auth-modal">
-      <div class="modal-box-auth">
-        <svg class="google-logo-svg" viewBox="0 0 24 24">
-          <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.66-5.17 3.66-9.17z"/>
-          <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.13 0-5.78-2.11-6.73-4.96H1.2v3.15C3.18 21.34 7.22 24 12 24z"/>
-          <path fill="#FBBC05" d="M5.27 14.24c-.25-.72-.38-1.49-.38-2.24s.13-1.52.38-2.24V6.6H1.2C.43 8.15 0 9.9 0 12s.43 3.85 1.2 5.4l4.07-3.16z"/>
-          <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.22 0 3.18 2.66 1.2 6.6l4.07 3.15c.95-2.85 3.6-4.96 6.73-4.96z"/>
-        </svg>
-        <h2 class="google-auth-title" id="g-auth-heading">Connexion à L'Élite</h2>
-        <p class="google-auth-subtitle" id="g-auth-sub">Utilisez votre compte Google pour continuer</p>
-
-        <div id="g-step-email" style="width:100%;">
-          <input type="text" id="g-input-email" class="google-input-box" placeholder="Adresse e-mail ou téléphone" />
-          <button class="google-btn-primary" onclick="googleNextStep()">Suivant</button>
-          <button class="google-btn-secondary" onclick="closeModal('auth-modal')">Annuler</button>
-        </div>
-
-        <div id="g-step-password" style="width:100%; display:none;">
-          <div id="g-display-email" style="font-size:0.85rem; font-weight:600; color:#202124; margin-bottom:14px; border:1px solid #dadce0; padding:6px 12px; border-radius:20px; display:inline-block;"></div>
-          <input type="password" id="g-input-password" class="google-input-box" placeholder="Entrez votre mot de passe" />
-          <button class="google-btn-primary" onclick="googleCompleteAuth()">Se connecter</button>
-          <button class="google-btn-secondary" onclick="googleBackToEmail()">Retour</button>
-        </div>
-      </div>
-    </div>
-
     <!-- MODALE MESSAGE THÉMATIQUE INVITÉ -->
     <div class="game-modal" id="modal-guest-alert">
       <div class="modal-box-alert">
@@ -658,7 +663,7 @@
               • <strong>Types de parties disponibles :</strong> Matchs classés compétitifs (Ranked), tournois mondiaux internationaux à élimination directe, salons publics ouverts.<br>
               • <strong>Compétition & Leaderboards :</strong> Gravissez les échelons des différents rangs de L'Élite, affrontez les meilleurs enchérisseurs de la planète et marquez votre nom au sommet.<br>
               • <strong>Sécurité & Équilibre :</strong> Matchmaking optimisé, anti-triche et serveurs dédiés haut débit pour des parties fluides et intenses.<br>
-              • <strong>Accès :</strong> Réservé aux membres connectés via un compte Google vérifié.
+              • <strong>Accès :</strong> Réservé aux membres connectés via un compte L'Élite vérifié.
             </div>
 
             <div class="mode-card-footer">
@@ -678,17 +683,19 @@
         
         <div class="start-actions-group" id="start-actions-group">
           <button class="game-btn btn-start" id="btn-start" style="background:#ffffff; color:#070709; border-color:#ffffff;" data-tooltip="Entrer immédiatement en tant qu'Invité (Fonctionnalités restreintes).">Commencer en tant qu'Invité</button>
-          <button class="game-btn btn-auth-secondary" id="btn-open-auth">S'identifier / S'inscrire (Google)</button>
+          <button class="game-btn btn-auth-secondary" id="btn-open-auth">S'identifier / S'inscrire</button>
         </div>
       </div>
     </main>
 
     <aside class="sidebar" id="sidebar">
-      <div class="sidebar-header">
+      <div class="sidebar-header" id="sidebar-profile-click" onclick="pfHub()" style="cursor:pointer">
         <div class="user-profile-mini" id="sidebar-avatar">i</div>
         <div>
           <div class="sidebar-brand">L'ÉLITE</div>
           <div class="sidebar-username" id="sidebar-pseudo">Invité</div>
+          <div class="sidebar-username" id="sb-coins" style="color:var(--gold-light)"></div>
+          <div style="height:5px;background:rgba(255,255,255,.1);border-radius:5px;margin-top:4px;overflow:hidden"><i id="sb-xp" style="display:block;height:100%;width:0;background:var(--gold-main);transition:width .4s"></i></div>
         </div>
       </div>
 
@@ -1066,7 +1073,7 @@
           </div>
           <div class="sub-card">
             <h3>📨 Invitations & Réseau</h3>
-            <p style="font-size:0.84rem; color:var(--silver-dark);">Connectez un compte Google pour débloquer le chat et l'ajout d'amis.</p>
+            <p style="font-size:0.84rem; color:var(--silver-dark);">Connectez un compte L'Élite pour débloquer le chat et l'ajout d'amis.</p>
           </div>
         </div>
       </div>
@@ -1085,7 +1092,7 @@
             <div style="display:flex; flex-direction:column; gap:10px; font-size:0.85rem;">
               <div><strong>Nom complet / Compte :</strong> <span id="acc-fullname">Invité Local</span></div>
               <div><strong>Pseudo en jeu :</strong> <span id="acc-pseudo" style="color:var(--gold-light);">Invité</span></div>
-              <div><strong>Compte Google lié :</strong> <span id="acc-email">non renseigné (Mode Restreint Actif)</span></div>
+              <div><strong>E-mail du compte :</strong> <span id="acc-email">non renseigné (Mode Restreint Actif)</span></div>
               <div><strong>Statut :</strong> <span id="acc-status-badge" style="color:var(--danger-red);">Invité (Fonctionnalités bridées)</span></div>
             </div>
           </div>
@@ -1141,10 +1148,10 @@
 
   <div class="game-modal" id="modal-mm"><div class="modal-box-xxl mm-main">
     <div class="modal-header"><h2 class="modal-title">Mercato Royal</h2><span id="mm-rnd" class="mm-tag"></span><button class="modal-close" onclick="mmQuit()">✕</button></div>
-    <div class="mm-grid">
-      <div class="mm-pan"><div style="display:flex;justify-content:space-between;align-items:center"><span class="mm-h">Votre équipe</span><b id="mm-cap" style="color:var(--success-green);font-size:1.15rem"></b></div><div id="mm-slots" class="mm-slots"></div></div>
+    <div class="mm-grid" id="mm-grid">
+      <div class="mm-pan"><div style="display:flex;justify-content:space-between;align-items:center"><span class="mm-h" id="mm-lt">Votre équipe</span><b id="mm-cap" style="color:var(--success-green);font-size:1.15rem"></b></div><div id="mm-slots" class="mm-slots"></div></div>
       <div class="mm-pan mm-c"><div id="mm-card" class="mm-stage"></div><button class="game-btn" id="mm-view" style="display:none">🔍 Voir le joueur</button><div id="mm-price" class="mm-price"></div><div id="mm-act" class="mm-act"></div><div id="mm-log" class="mm-log"></div></div>
-      <div class="mm-pan"><span class="mm-h">Adversaires IA</span><div id="mm-ais" style="display:flex;flex-direction:column;gap:8px"></div></div>
+      <div class="mm-pan"><span class="mm-h" id="mm-rt">Adversaires IA</span><div id="mm-ais" style="display:flex;flex-direction:column;gap:8px"></div></div>
     </div></div></div>
 
   <div class="game-modal" id="modal-mm-detail"><div class="mm-box" style="width:min(640px,94vw)">
@@ -1154,7 +1161,34 @@
   <div class="game-modal" id="modal-mm-end"><div class="mm-box">
     <div class="modal-header"><h2 class="modal-title">Fin du Mercato</h2></div>
     <div id="mm-end" style="display:flex;flex-direction:column;gap:10px"></div>
-    <div style="display:flex;gap:10px"><button class="game-btn" style="flex:1;padding:12px" onclick="closeModal('modal-mm-end');mmOpenCfg()">Rejouer</button><button class="game-btn" style="flex:1;padding:12px" onclick="closeModal('modal-mm-end')">Fermer</button></div></div></div>
+    <div style="display:flex;gap:10px"><button class="game-btn" style="flex:1;padding:12px" onclick="mmReplay()">Rejouer</button><button class="game-btn" style="flex:1;padding:12px" onclick="closeModal('modal-mm-end')">Fermer</button></div></div></div>
+
+  <div class="game-modal" id="modal-local"><div class="mm-box">
+    <div class="modal-header"><h2 class="modal-title">Multijoueur local — Choisis ton jeu</h2><button class="modal-close" onclick="closeModal('modal-local')">✕</button></div>
+    <div class="mm-tiles">
+      <button class="mm-tile" onclick="lpOpen('uc')"><div class="ic">🕵️</div><h3>Undercover</h3><p>Trouvez l'intrus parmi vous : Mr White, Ange, Joker… 3 à 12 joueurs.</p></button>
+      <button class="mm-tile" onclick="lpOpen('mm')"><div class="ic">⚽</div><h3>Mercato Royal</h3><p>Enchères entre amis, équipes 5 vs 5 ou 11 vs 11, entièrement paramétrable. 2 à 4 joueurs.</p></button>
+    </div></div></div>
+
+  <div class="game-modal" id="modal-lp"><div class="mm-box">
+    <div class="modal-header"><h2 class="modal-title" id="lp-title"></h2><button class="modal-close" onclick="closeModal('modal-lp')">✕</button></div>
+    <div id="lp-body" style="display:flex;flex-direction:column;gap:12px"></div></div></div>
+
+  <div class="game-modal" id="modal-uc"><div class="mm-box">
+    <div class="modal-header"><h2 class="modal-title">Undercover</h2><button class="modal-close" onclick="ucQuit()">✕</button></div>
+    <div id="uc-body" style="display:flex;flex-direction:column;gap:12px"></div></div></div>
+
+
+  <!-- ===== COMPTE : connexion / inscription (remplace la fausse page Google) ===== -->
+  <div class="game-modal" id="auth-modal"><div class="mm-box" style="width:min(480px,94vw)">
+    <div class="modal-header"><h2 class="modal-title" id="au-title">Connexion</h2><button class="modal-close" onclick="closeModal('auth-modal')">✕</button></div>
+    <div id="au-body" style="display:flex;flex-direction:column;gap:10px"></div></div></div>
+
+  <!-- ===== HUB DU PROFIL (clic sur la photo de profil) ===== -->
+  <div class="game-modal" id="modal-pf"><div class="mm-box" style="width:min(780px,96vw)">
+    <div class="modal-header"><h2 class="modal-title" id="pf-title"></h2><button class="modal-close" onclick="closeModal('modal-pf')">✕</button></div>
+    <div id="pf-body" style="display:flex;flex-direction:column;gap:12px"></div></div></div>
+  <div id="pf-tt"></div>
 
   <script>
     const i18n = {
@@ -1162,7 +1196,7 @@
         title: "L'Élite des Enchères",
         subtitle: "Savoir • Stratégie • Prestige",
         startBtn: "Commencer en tant qu'Invité",
-        authBtn: "S'identifier / S'inscrire (Google)",
+        authBtn: "S'identifier / S'inscrire",
         playBtn: "🎮 Jouer",
         friendsBtn: "👥 Amis",
         accountBtn: "👤 Mon Compte",
@@ -1174,7 +1208,7 @@
         title: "The Auction Elite",
         subtitle: "Knowledge • Strategy • Prestige",
         startBtn: "Start as Guest",
-        authBtn: "Sign In / Register (Google)",
+        authBtn: "Sign In / Register",
         playBtn: "🎮 Play",
         friendsBtn: "👥 Friends",
         accountBtn: "👤 My Account",
@@ -1632,6 +1666,7 @@
     }
 
     function setTheme(name) {
+      if (!pfThemeOk(name)) { pfToast("🔒 Thème verrouillé : débloque-le dans la Boutique ou le Passe de Combat."); return; }
       const hasGoldCursor = document.body.classList.contains('cursor-gold');
       const hasNeonCursor = document.body.classList.contains('cursor-neon');
       const hasTouch = document.body.classList.contains('touch-large');
@@ -1706,7 +1741,10 @@
       const data = JSON.parse(localStorage.getItem('elite_account_data') || 'null');
       const isGuest = !data || data.isGuest;
 
-      if (mode === 'ai') {
+      if (mode === 'local' && !isGuest) {
+        closeModal('modal-play-modes');
+        openModal('modal-local');
+      } else if (mode === 'ai') {
         closeModal('modal-play-modes');
         openModal('modal-solo-games');
       } else {
@@ -1741,7 +1779,7 @@
       document.getElementById('g-step-password').style.display = 'none';
       document.getElementById('g-step-email').style.display = 'block';
       document.getElementById('g-auth-heading').textContent = "Connexion à L'Élite";
-      document.getElementById('g-auth-sub').textContent = "Utilisez votre compte Google pour continuer";
+      document.getElementById('g-auth-sub').textContent = "Utilisez votre compte L'Élite pour continuer";
       updateFocusableElements();
     }
 
@@ -1914,7 +1952,7 @@
       document.getElementById('nav-btn-logout').addEventListener('click', () => {
         const needConf = localStorage.getItem('elite_conf_out') !== 'off';
         if (!needConf || confirm("Voulez-vous vraiment vous déconnecter du salon ?")) {
-          localStorage.removeItem('elite_account_data');
+          localStorage.removeItem('elite_account_data'); localStorage.removeItem('elite_session');
           document.getElementById('sidebar').classList.remove('open');
           document.getElementById('hero-block').classList.remove('shifted');
           document.getElementById('start-actions-group').classList.remove('hidden-element');
@@ -1927,34 +1965,49 @@
     // Photos facultatives : MM_PHOTOS["Lionel Messi"]="https://lien-de-ton-image.jpg"
     const MM_PHOTOS = {};
     // Base de joueurs (texte seulement, notes estimées) : "Nom|Poste (G/D/M/A)|Note"
-    const MM_DB = ("Lionel Messi|A|93;Cristiano Ronaldo|A|91;Kylian Mbappé|A|91;Erling Haaland|A|91;Kevin De Bruyne|M|90;Thibaut Courtois|G|89;Rodri|M|89;Mohamed Salah|A|89;Vinícius Júnior|A|89;Jude Bellingham|M|89;"
-    + "Harry Kane|A|88;Virgil van Dijk|D|88;Alisson Becker|G|88;Robert Lewandowski|A|87;Luka Modrić|M|87;Rúben Dias|D|87;Bernardo Silva|M|87;Phil Foden|M|87;Martin Ødegaard|M|87;Marc-André ter Stegen|G|87;Gianluigi Donnarumma|G|87;Antoine Griezmann|A|86;Pedri|M|86;Bukayo Saka|A|86;Declan Rice|M|86;Jamal Musiala|M|86;Joshua Kimmich|M|86;Lautaro Martínez|A|86;Federico Valverde|M|86;Mike Maignan|G|86;Achraf Hakimi|D|85;Marquinhos|D|85;William Saliba|D|85;Trent Alexander-Arnold|D|85;Theo Hernández|D|85;Rafael Leão|A|85;Victor Osimhen|A|85;"
-    + "Ousmane Dembélé|A|84;Rodrygo|A|84;Alexander Isak|A|84;Khvicha Kvaratskhelia|A|84;Gabriel Magalhães|D|84;Eduardo Camavinga|M|83;Aurélien Tchouaméni|M|83;Kingsley Coman|A|83;Jules Koundé|D|83;Dominik Szoboszlai|M|83;Nico Williams|A|83;Dayot Upamecano|D|82;Ibrahima Konaté|D|82;Ferland Mendy|D|82;Brahim Díaz|A|82;Bradley Barcola|A|82;Ryan Gravenberch|M|82;Mikel Merino|M|82;Warren Zaïre-Emery|M|80;"
-    + "Raphaël Varane|D|79;Adrien Rabiot|M|79;Olivier Giroud|A|79;Hugo Lloris|G|79;Benjamin Pavard|D|79;Matheus Cunha|A|79;Édouard Mendy|G|78;Florian Thauvin|A|78;Kurt Zouma|D|78;Nabil Fekir|M|78;Alexandre Lacazette|A|78;Mattéo Guendouzi|M|78;Clément Lenglet|D|77;Corentin Tolisso|M|77;Wissam Ben Yedder|A|77;Jordan Veretout|M|77;Lucas Digne|D|77;Thomas Lemar|M|77;Anthony Martial|A|77;Jonathan Clauss|D|77;Brice Samba|G|77;Steve Mandanda|G|76;Layvin Kurzawa|D|76;Nicolas Pépé|A|76;Moussa Sissoko|M|74")
-      .split(";").map(x => { const p = x.split("|"); return { n: p[0], p: p[1], o: +p[2] }; });
-    const MM_R = { C: { n: "Commun", c: "#cd7f32", min: 0, max: 79 }, R: { n: "Rare", c: "#5dade2", min: 80, max: 84 }, E: { n: "Épique", c: "#a569bd", min: 85, max: 88 }, L: { n: "Légendaire", c: "#f1c40f", min: 89, max: 99 } };
+    const NAT = { AR: ["🇦🇷", "Argentine"], PT: ["🇵🇹", "Portugal"], FR: ["🇫🇷", "France"], NO: ["🇳🇴", "Norvège"], BE: ["🇧🇪", "Belgique"], ES: ["🇪🇸", "Espagne"], EG: ["🇪🇬", "Égypte"], BR: ["🇧🇷", "Brésil"], EN: ["🇬🇧", "Angleterre"], NL: ["🇳🇱", "Pays-Bas"], PL: ["🇵🇱", "Pologne"], HR: ["🇭🇷", "Croatie"], DE: ["🇩🇪", "Allemagne"], IT: ["🇮🇹", "Italie"], UY: ["🇺🇾", "Uruguay"], MA: ["🇲🇦", "Maroc"], NG: ["🇳🇬", "Nigeria"], SE: ["🇸🇪", "Suède"], GE: ["🇬🇪", "Géorgie"], HU: ["🇭🇺", "Hongrie"], CH: ["🇨🇭", "Suisse"], SI: ["🇸🇮", "Slovénie"], KR: ["🇰🇷", "Corée du Sud"], CA: ["🇨🇦", "Canada"], JP: ["🇯🇵", "Japon"], SN: ["🇸🇳", "Sénégal"], DK: ["🇩🇰", "Danemark"], CI: ["🇨🇮", "Côte d'Ivoire"], CM: ["🇨🇲", "Cameroun"], LR: ["🇱🇷", "Libéria"], BG: ["🇧🇬", "Bulgarie"], FI: ["🇫🇮", "Finlande"] };
+    // Titres Wikipédia particuliers (pour retrouver la bonne photo) : "Nom du jeu": "Titre_de_la_page"
+    const MM_WIKI = { "Rodri": "Rodri_(footballeur,_1996)", "Marquinhos": "Marquinhos_(footballeur,_1994)", "Raúl": "Raúl_(footballeur)", "Xavi": "Xavi_Hernández", "Kaká": "Kaká", "Pedri": "Pedri" };
+    // Base de joueurs (texte seulement, notes estimées) : "Nom|Poste (G/D/M/A)|Note|Nation[|L si légende]"
+    const MM_DB = ("Lionel Messi|A|93|AR;Cristiano Ronaldo|A|91|PT;Kylian Mbappé|A|91|FR;Erling Haaland|A|91|NO;Kevin De Bruyne|M|90|BE;Thibaut Courtois|G|89|BE;Rodri|M|89|ES;Mohamed Salah|A|89|EG;Vinícius Júnior|A|89|BR;Jude Bellingham|M|89|EN;Lamine Yamal|A|89|ES;"
+    + "Harry Kane|A|88|EN;Neymar|A|88|BR;Karim Benzema|A|88|FR;Virgil van Dijk|D|88|NL;Alisson Becker|G|88|BR;Robert Lewandowski|A|87|PL;Luka Modrić|M|87|HR;Rúben Dias|D|87|PT;Bernardo Silva|M|87|PT;Phil Foden|M|87|EN;Martin Ødegaard|M|87|NO;Marc-André ter Stegen|G|87|DE;Gianluigi Donnarumma|G|87|IT;Jan Oblak|G|87|SI;Antoine Griezmann|A|86|FR;Pedri|M|86|ES;Bukayo Saka|A|86|EN;Declan Rice|M|86|EN;Jamal Musiala|M|86|DE;Florian Wirtz|M|86|DE;Joshua Kimmich|M|86|DE;Lautaro Martínez|A|86|AR;Federico Valverde|M|86|UY;Mike Maignan|G|86|FR;Manuel Neuer|G|86|DE;Bruno Fernandes|M|86|PT;Son Heung-min|A|86|KR;Achraf Hakimi|D|85|MA;Marquinhos|D|85|BR;William Saliba|D|85|FR;Trent Alexander-Arnold|D|85|EN;Theo Hernández|D|85|FR;Rafael Leão|A|85|PT;Victor Osimhen|A|85|NG;Antonio Rüdiger|D|85|DE;Alessandro Bastoni|D|85|IT;Nicolò Barella|M|85|IT;Emiliano Martínez|G|85|AR;Gregor Kobel|G|85|CH;"
+    + "Ousmane Dembélé|A|84|FR;Rodrygo|A|84|BR;Alexander Isak|A|84|SE;Khvicha Kvaratskhelia|A|84|GE;Gabriel Magalhães|D|84|BR;Cole Palmer|A|84|EN;Michael Olise|A|84|FR;Joško Gvardiol|D|84|HR;Alexis Mac Allister|M|84|AR;Julián Álvarez|A|84|AR;David Raya|G|84|ES;Diogo Costa|G|84|PT;Eduardo Camavinga|M|83|FR;Aurélien Tchouaméni|M|83|FR;Kingsley Coman|A|83|FR;Jules Koundé|D|83|FR;Dominik Szoboszlai|M|83|HU;Nico Williams|A|83|ES;Marcus Thuram|A|83|FR;Alphonso Davies|D|83|CA;Enzo Fernández|M|83|AR;Dani Olmo|M|83|ES;Fabián Ruiz|M|83|ES;Dani Carvajal|D|83|ES;Unai Simón|G|83|ES;Dayot Upamecano|D|82|FR;Ibrahima Konaté|D|82|FR;Ferland Mendy|D|82|FR;Brahim Díaz|A|82|MA;Bradley Barcola|A|82|FR;Ryan Gravenberch|M|82|NL;Mikel Merino|M|82|ES;Kyle Walker|D|82|EN;Takefusa Kubo|A|82|JP;Mikel Oyarzabal|A|82|ES;Matthijs de Ligt|D|82|NL;Yann Sommer|G|82|CH;Khéphren Thuram|M|81|FR;Kaoru Mitoma|A|81|JP;Giovanni Di Lorenzo|D|81|IT;Jordan Pickford|G|81|EN;Bono|G|81|MA;Warren Zaïre-Emery|M|80|FR;Mathys Tel|A|80|FR;Rayan Cherki|M|80|FR;Ben White|D|80|EN;Kalidou Koulibaly|D|80|SN;Aymeric Laporte|D|80|ES;Pau Cubarsí|D|80|ES;"
+    + "Raphaël Varane|D|79|FR;Adrien Rabiot|M|79|FR;Olivier Giroud|A|79|FR;Hugo Lloris|G|79|FR;Benjamin Pavard|D|79|FR;Matheus Cunha|A|79|BR;Hugo Ekitiké|A|79|FR;Jonathan David|A|79|CA;Ismaïla Sarr|A|79|SN;Marcelo Brozović|M|79|HR;Álvaro Morata|A|79|ES;Édouard Mendy|G|78|SN;Florian Thauvin|A|78|FR;Kurt Zouma|D|78|FR;Nabil Fekir|M|78|FR;Alexandre Lacazette|A|78|FR;Mattéo Guendouzi|M|78|FR;Hakim Ziyech|A|78|MA;Sofyan Amrabat|M|78|MA;Ivan Perišić|A|78|HR;Aaron Ramsdale|G|78|EN;Clément Lenglet|D|77|FR;Corentin Tolisso|M|77|FR;Wissam Ben Yedder|A|77|FR;Jordan Veretout|M|77|FR;Lucas Digne|D|77|FR;Thomas Lemar|M|77|FR;Anthony Martial|A|77|FR;Jonathan Clauss|D|77|FR;Brice Samba|G|77|FR;Idrissa Gueye|M|77|SN;Kasper Schmeichel|G|77|DK;Steve Mandanda|G|76|FR;Layvin Kurzawa|D|76|FR;Nicolas Pépé|A|76|CI;Moussa Sissoko|M|74|FR;"
+    + "Pelé|A|95|BR|L;Diego Maradona|M|94|AR|L;Zinédine Zidane|M|94|FR|L;Ronaldo Nazário|A|93|BR|L;Johan Cruyff|M|93|NL|L;Franz Beckenbauer|D|92|DE|L;Ronaldinho|M|92|BR|L;Gianluigi Buffon|G|91|IT|L;Paolo Maldini|D|91|IT|L;Thierry Henry|A|91|FR|L;Michel Platini|M|91|FR|L;Andrés Iniesta|M|91|ES|L;Marco van Basten|A|91|NL|L;Eusébio|A|91|PT|L;Iker Casillas|G|90|ES|L;Xavi|M|90|ES|L;Kaká|M|90|BR|L;Lothar Matthäus|M|90|DE|L;Oliver Kahn|G|90|DE|L;Rivaldo|A|90|BR|L;Romário|A|90|BR|L;Roberto Baggio|A|90|IT|L;Ruud Gullit|M|90|NL|L;Sergio Ramos|D|89|ES|L;Roberto Carlos|D|89|BR|L;Zlatan Ibrahimović|A|89|SE|L;Andrea Pirlo|M|89|IT|L;Fabio Cannavaro|D|89|IT|L;Luís Figo|A|89|PT|L;Raúl|A|89|ES|L;"
+    + "Didier Drogba|A|88|CI|L;Franck Ribéry|A|88|FR|L;Samuel Eto'o|A|88|CM|L;Cafu|D|88|BR|L;Carles Puyol|D|88|ES|L;Steven Gerrard|M|88|EN|L;Wayne Rooney|A|88|EN|L;Francesco Totti|A|88|IT|L;Alessandro Del Piero|A|88|IT|L;Peter Schmeichel|G|88|DK|L;Dennis Bergkamp|A|88|NL|L;Gabriel Batistuta|A|88|AR|L;Hristo Stoichkov|A|88|BG|L;Patrick Vieira|M|87|FR|L;Lilian Thuram|D|87|FR|L;Frank Lampard|M|87|EN|L;Rio Ferdinand|D|87|EN|L;Arjen Robben|A|87|NL|L;Yaya Touré|M|87|CI|L;George Weah|A|87|LR|L;David Beckham|M|86|EN|L;Juan Román Riquelme|M|86|AR|L;Eric Cantona|A|85|FR|L;Claude Makélélé|M|85|FR|L;Fabien Barthez|G|84|FR|L")
+      .split(";").map(x => { const p = x.split("|"); return { n: p[0], p: p[1], o: +p[2], c: p[3], l: p[4] === "L" }; });
+    const MM_R = { C: { n: "Commun", c: "#cd7f32", min: 0, max: 79 }, R: { n: "Rare", c: "#5dade2", min: 80, max: 84 }, E: { n: "Épique", c: "#a569bd", min: 85, max: 88 }, L: { n: "Légendaire", c: "#f1c40f", min: 89, max: 99 }, M: { n: "Mystère", c: "#8a8f98", min: 0, max: 0 } };
     const MM_ST = { radin: { n: "Le Radin", i: "🧮", f: .85, r: 5 }, fou: { n: "Le Fou", i: "🤪", f: 1.3, r: 10 }, bluff: { n: "Le Bluffeur", i: "🎭", f: 1.05, r: 10 }, coll: { n: "Le Collectionneur", i: "👑", f: 1, r: 5 } };
-    const MM_PL = { G: "GAR", D: "DÉF", M: "MIL", A: "ATT" }, MM_SL = ["ATT", "DÉF", "VIT", "PAS"];
-    const MM_OFF = { G: [-35, 2, -20, -12], D: [-18, 3, -3, -8], M: [-6, -8, -3, 4], A: [3, -30, 2, -8] }, MM_F = { G: 1, D: 1, M: 2, A: 1 };
+    const MM_PL = { G: "GAR", D: "DÉF", M: "MIL", A: "ATT", "?": "?" }, MM_SL = ["ATT", "DÉF", "VIT", "PAS"];
+    const MM_OFF = { G: [-35, 2, -20, -12], D: [-18, 3, -3, -8], M: [-6, -8, -3, 4], A: [3, -30, 2, -8] };
+    const MMF = () => MC.size === 11 ? { G: 1, D: 4, M: 4, A: 2 } : { G: 1, D: 1, M: 2, A: 1 };
     const MM_CFG = [
-      ["Adversaires IA", "ai", [["1", 1], ["2", 2], ["3", 3], ["4", 4]]],
-      ["Style des IA", "style", [["Aléatoire", "rand"], ["Radin", "radin"], ["Fou", "fou"], ["Bluffeur", "bluff"], ["Collectionneur", "coll"]]],
-      ["Budget (M€)", "budget", [["150", 150], ["300", 300], ["500", 500]]],
-      ["Cartes mises en vente", "rounds", [["6", 6], ["10", 10], ["14", 14]]],
+      ["Adversaires IA", "ai", [["1", 1], ["2", 2], ["3", 3], ["4", 4]], "S"],
+      ["Style des IA", "style", [["Aléatoire", "rand"], ["Radin", "radin"], ["Fou", "fou"], ["Bluffeur", "bluff"], ["Collectionneur", "coll"]], "S"],
+      ["Format", "size", [["5 vs 5", 5], ["11 vs 11", 11]]],
+      ["Budget (M€)", "budget", [["150", 150], ["300", 300], ["500", 500], ["1000", 1000]]],
+      ["Cartes mises en vente", "rounds", [["8", 8], ["12", 12], ["16", 16], ["24", 24], ["32", 32]]],
+      ["Base de joueurs", "db", [["Tous", "all"], ["Actuels", "cur"], ["Légendes", "leg"]]],
       ["Raretés", "rar", [["Normales", "n"], ["Généreuses", "g"], ["Élite", "e"]]],
-      ["Postes", "pos", [["Libres", "free"], ["Imposés (1 GAR, 1 DÉF, 2 MIL, 1 ATT)", "fix"]]],
-      ["Transferts (revente à 80 %)", "tr", [["Oui", true], ["Non", false]]]
+      ["Postes", "pos", [["Libres", "free"], ["Imposés (formation)", "fix"]]],
+      ["Palier d'enchère", "inc", [["Petit (2/5/10)", "s"], ["Standard (5/10/20)", "m"], ["Gros (10/25/50)", "b"]]],
+      ["Prix de départ", "st", [["Bas", .25], ["Normal", .5], ["Élevé", .75]]],
+      ["Transferts (revente à 80 %)", "tr", [["Oui", true], ["Non", false]], "S"],
+      ["Mode de jeu", "mode", [["Normal", "n"], ["À l'aveugle (indices)", "b"]], "L"],
+      ["Indices par carte (aveugle)", "hints", [["1", 1], ["2", 2], ["4", 4]], "L"],
+      ["Chrono par tour", "timer", [["Aucun", 0], ["15 s", 15], ["30 s", 30]], "L"],
+      ["Revenu par carte vendue", "rev", [["0", 0], ["+5 M€", 5], ["+10 M€", 10]], "L"]
     ];
-    let MC = { ai: 3, style: "rand", budget: 300, rounds: 10, rar: "n", pos: "free", tr: true }, M = null;
+    let MC = { ai: 3, style: "rand", budget: 300, rounds: 12, rar: "n", pos: "free", tr: true, size: 5, db: "all", inc: "m", st: .5, mode: "n", hints: 2, timer: 0, rev: 0 }, M = null;
     const MMR = [];
     const mmq = id => document.getElementById(id);
     const mmE = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
     const mmReg = c => { MMR.push(c); return MMR.length - 1; };
     const live = m => m === M && !m.dead;
-    const mmCan = (t, c) => t.length < 5 && (MC.pos === "free" || t.filter(x => x.p === c.p).length < MM_F[c.p]);
+    const mmCan = (t, c) => t.length < MC.size && (MC.pos === "free" || t.filter(x => x.p === c.p).length < MMF()[c.p]);
 
     function mmCfgBuild() {
-      mmq("mm-cfg-body").innerHTML = MM_CFG.map(r => `<div class="settings-row"><div class="settings-label">${r[0]}</div><div class="settings-select-group">${r[2].map(o => `<button class="opt-btn ${MC[r[1]] === o[1] ? "selected" : ""}" onclick='mmSet(${JSON.stringify(r[1])},${JSON.stringify(o[1])},this)'>${o[0]}</button>`).join("")}</div></div>`).join("");
+      mmq("mm-cfg-body").innerHTML = MM_CFG.filter(r => r[3] !== "L").map(r => `<div class="settings-row"><div class="settings-label">${r[0]}</div><div class="settings-select-group">${r[2].map(o => `<button class="opt-btn ${MC[r[1]] === o[1] ? "selected" : ""}" onclick='mmSet(${JSON.stringify(r[1])},${JSON.stringify(o[1])},this)'>${o[0]}</button>`).join("")}</div></div>`).join("");
     }
     function mmOpenCfg() { mmCfgBuild(); openModal("modal-mm-config"); }
     function mmSet(k, v, b) { MC[k] = v; b.parentElement.querySelectorAll(".opt-btn").forEach(x => x.classList.remove("selected")); b.classList.add("selected"); }
@@ -1962,21 +2015,21 @@
     function mmCard(p, r) {
       let h = 0; for (const ch of p.n) h = (h * 31 + ch.charCodeAt(0)) % 97;
       const st = MM_OFF[p.p].map((o, i) => Math.max(30, Math.min(99, p.o + o + ((h * (i + 3)) % 7) - 3)));
-      return { n: p.n, p: p.p, o: p.o, r, st, v: Math.max(5, Math.round(Math.pow(p.o - 65, 1.7) / 4)) };
+      return { n: p.n, p: p.p, o: p.o, c: p.c, r, st, v: Math.max(5, Math.round(Math.pow(p.o - 65, 1.7) / 4)) };
     }
     function mmDeck() {
       const w = { n: [60, 25, 11, 4], g: [35, 35, 20, 10], e: [15, 30, 35, 20] }[MC.rar], ks = ["C", "R", "E", "L"], used = new Set(), d = [];
       for (let i = 0; i < MC.rounds; i++) {
         let x = Math.random() * 100, k = 0;
         while (k < 3 && x >= w[k]) { x -= w[k]; k++; }
-        const r = ks[k], pool = MM_DB.filter(p => p.o >= MM_R[r].min && p.o <= MM_R[r].max && !used.has(p.n)), src = pool.length ? pool : MM_DB, p = src[Math.floor(Math.random() * src.length)];
+        const r = ks[k], pool = MM_DB.filter(p => p.o >= MM_R[r].min && p.o <= MM_R[r].max && !used.has(p.n) && (MC.db === "all" || (MC.db === "leg") === !!p.l)), src = pool.length ? pool : MM_DB, p = src[Math.floor(Math.random() * src.length)];
         used.add(p.n); d.push(mmCard(p, r));
       }
       return d;
     }
     function mmCardHTML(c, down, cls) {
       const R = MM_R[c.r], ph = MM_PHOTOS[c.n], ini = c.n.split(" ").map(x => x[0]).slice(0, 2).join("");
-      const img = ph ? `<img src="${mmE(ph)}" alt="" onerror="this.remove()">` : "";
+      const img = c.n === "???" ? "" : `<img class="pimg" data-n="${mmE(c.n)}" alt="">`;
       return `<div class="mm-card r-${c.r} ${down ? "down" : ""} ${cls || ""}" style="--rc:${R.c}"><div class="in"><div class="bk">?</div><div class="fr"><div class="top"><b>${c.o}</b><span>${MM_PL[c.p]}</span></div><div class="ph"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 22c0-5 4-8 8-8s8 3 8 8z"/></svg><em>${mmE(ini)}</em>${img}</div><div class="nm">${mmE(c.n)}</div><div class="rn">${R.n}</div><div class="sts">${c.st.map((v, i) => `<span>${MM_SL[i]} <b>${v}</b></span>`).join("")}</div></div></div></div>`;
     }
 
@@ -1988,7 +2041,7 @@
         const s = MC.style === "rand" ? keys[Math.floor(Math.random() * keys.length)] : MC.style;
         M.ai.push({ n: MM_ST[s].n + (MC.ai > 1 ? " " + (k + 1) : ""), s, b: MC.budget, t: [] });
       }
-      mmq("mm-log").innerHTML = "";
+      mmq("mm-log").innerHTML = ""; mmq("mm-grid").classList.remove("loc"); mmq("mm-lt").textContent = "Votre équipe"; mmq("mm-rt").textContent = "Adversaires IA";
       openModal("modal-mm");
       mmLog("🔔 Le Mercato commence !");
       mmNext();
@@ -1996,9 +2049,9 @@
     function mmLog(m) { const l = mmq("mm-log"); l.innerHTML += m + "<br>"; l.scrollTop = l.scrollHeight; }
     function mmNext() {
       M.i++; M.busy = false; M.lead = null; M.rev = false;
-      if (M.i >= M.deck.length || (M.pt.length >= 5 && M.ai.every(a => a.t.length >= 5))) { mmEnd(); return; }
+      if (M.i >= M.deck.length || (M.pt.length >= MC.size && M.ai.every(a => a.t.length >= MC.size))) { mmEnd(); return; }
       M.cur = M.deck[M.i];
-      M.price = Math.max(5, Math.round(M.cur.v / 2 / 5) * 5);
+      M.price = Math.max(5, Math.round(M.cur.v * MC.st / 5) * 5);
       mmq("mm-card").innerHTML = mmCardHTML(M.cur, true, "");
       mmq("mm-view").style.display = "none";
       mmAct(); mmRender();
@@ -2006,7 +2059,7 @@
     function mmAct() {
       const a = mmq("mm-act");
       if (!M.rev) a.innerHTML = '<button class="game-btn" onclick="mmFlip()">🃏 Retourner la carte</button>';
-      else a.innerHTML = [5, 10, 20].map(n => `<button class="game-btn" ${M.busy ? "disabled" : ""} onclick="mmBid(${n})">+${n} M€</button>`).join("") + `<button class="game-btn" ${M.busy ? "disabled" : ""} onclick="mmPass()">Passer</button>`;
+      else a.innerHTML = INC[MC.inc].map(n => `<button class="game-btn" ${M.busy ? "disabled" : ""} onclick="mmBid(${n})">+${n} M€</button>`).join("") + `<button class="game-btn" ${M.busy ? "disabled" : ""} onclick="mmPass()">Passer</button>`;
       updateFocusableElements();
     }
     function mmRender() {
@@ -2014,8 +2067,8 @@
       mmq("mm-rnd").textContent = "Carte " + Math.min(M.i + 1, M.deck.length) + " / " + M.deck.length;
       mmq("mm-cap").textContent = M.pb + " M€";
       mmq("mm-price").textContent = (M.rev ? "Prix actuel : " : "Prix de départ : ") + M.price + " M€" + (M.rev && M.lead ? " — " + (M.lead === "you" ? "Vous" : M.lead.n) : "");
-      mmq("mm-slots").innerHTML = M.pt.map((c, i) => `<div class="mm-sl">${mmCardHTML(c, false, "sm")}<div class="mm-sb"><button class="game-btn" onclick="mmDetail(${mmReg(c)})">Voir</button>${MC.tr ? `<button class="game-btn" ${M.busy ? "disabled" : ""} onclick="mmSell(${i})">Vendre ${Math.floor(c.paid * .8)}</button>` : ""}</div></div>`).join("") + '<div class="mm-empty"></div>'.repeat(5 - M.pt.length);
-      mmq("mm-ais").innerHTML = M.ai.map(a => `<div class="settings-row mm-ai"><span>${MM_ST[a.s].i} ${a.n}</span><b>${a.b} M€ · ${a.t.length}/5</b></div>`).join("");
+      mmq("mm-slots").innerHTML = M.pt.map((c, i) => `<div class="mm-sl">${mmCardHTML(c, false, "sm")}<div class="mm-sb"><button class="game-btn" onclick="mmDetail(${mmReg(c)})">Voir</button>${MC.tr ? `<button class="game-btn" ${M.busy ? "disabled" : ""} onclick="mmSell(${i})">Vendre ${Math.floor(c.paid * .8)}</button>` : ""}</div></div>`).join("") + '<div class="mm-empty"></div>'.repeat(Math.max(0, MC.size - M.pt.length));
+      mmq("mm-ais").innerHTML = M.ai.map(a => `<div class="settings-row mm-ai"><span>${MM_ST[a.s].i} ${a.n}</span><b>${a.b} M€ · ${a.t.length}/${MC.size}</b></div>`).join("");
     }
     function mmFlip() {
       if (M.rev) return;
@@ -2069,7 +2122,7 @@
     function mmSold(w) {
       M.busy = true;
       const c = M.cur, p = M.price;
-      if (w === "you") { M.pb -= p; M.pt.push(Object.assign({}, c, { paid: p })); mmLog("✅ Vous remportez " + c.n + " pour " + p + " M€ !"); }
+      if (w === "you") { M.pb -= p; M.pt.push(Object.assign({}, c, { paid: p })); pfEv("buy"); if (c.r === "E" || c.r === "L") pfEv("epic"); mmLog("✅ Vous remportez " + c.n + " pour " + p + " M€ !"); }
       else if (w) { w.b -= p; w.t.push(Object.assign({}, c, { paid: p })); mmLog("🤖 " + w.n + " remporte " + c.n + " pour " + p + " M€."); }
       else mmLog("❌ " + c.n + " reste invendu.");
       mmAct(); mmRender();
@@ -2083,7 +2136,7 @@
     function mmScore(t) {
       if (!t.length) return 0;
       const b = { C: 0, R: .5, E: 1, L: 2 };
-      let s = t.reduce((x, c) => x + c.o + b[c.r], 0) / 5;
+      let s = t.reduce((x, c) => x + c.o + b[c.r], 0) / MC.size;
       if (["G", "D", "M", "A"].every(p => t.some(c => c.p === p))) s += 3;
       return Math.round(s * 10) / 10;
     }
@@ -2091,6 +2144,7 @@
       M.dead = true;
       const rows = [{ n: "Vous", t: M.pt, me: 1 }].concat(M.ai.map(a => ({ n: MM_ST[a.s].i + " " + a.n, t: a.t }))).map(r => Object.assign({ s: mmScore(r.t) }, r)).sort((a, b) => b.s - a.s);
       const won = !!rows[0].me;
+      pfGame("mm", won);
       let st = {}; try { st = JSON.parse(localStorage.getItem("elite_mm_stats")) || {}; } catch (e) {}
       st.p = (st.p || 0) + 1; if (won) st.w = (st.w || 0) + 1; st.b = Math.max(st.b || 0, rows.find(r => r.me).s);
       localStorage.setItem("elite_mm_stats", JSON.stringify(st));
@@ -2103,10 +2157,494 @@
       const c = MMR[i];
       mmq("mm-det").innerHTML = mmCardHTML(c, false, "big") + `<div style="flex:1;min-width:190px;display:flex;flex-direction:column;gap:8px">`
         + c.st.map((v, k) => `<div><small>${MM_SL[k]} ${v}</small><div class="mm-bar"><i style="width:${v}%"></i></div></div>`).join("")
-        + `<div class="settings-desc">Rareté : ${MM_R[c.r].n} · Poste : ${MM_PL[c.p]} · Note : ${c.o}</div><div class="settings-desc">Valeur estimée : ${c.v} M€${c.paid ? " · Payé : " + c.paid + " M€" : ""}</div></div>`;
+        + `<div class="settings-desc">Rareté : ${MM_R[c.r].n} · Poste : ${MM_PL[c.p]} · Note : ${c.o}${c.c && NAT[c.c] ? " · " + NAT[c.c][0] + " " + NAT[c.c][1] : ""}${c.l ? " · Légende ⭐" : ""}</div><div class="settings-desc">Valeur estimée : ${c.v} M€${c.paid ? " · Payé : " + c.paid + " M€" : ""}</div></div>`;
       openModal("modal-mm-detail");
     }
     function mmQuit() { if (M) M.dead = true; closeModal("modal-mm"); }
+
+    /* ===== MULTIJOUEUR LOCAL : assistant (nombre de joueurs -> pseudos -> configuration) ===== */
+    const LPG = { uc: { t: "Undercover", min: 3, max: 12 }, mm: { t: "Mercato Royal — Local", min: 2, max: 4 } };
+    let LP = { g: null, n: 0, names: [] };
+    const rowsH = (rows, obj, fn) => rows.map(r => `<div class="settings-row"><div class="settings-label">${r[0]}</div><div class="settings-select-group">${r[2].map(o => `<button class="opt-btn ${obj[r[1]] === o[1] ? "selected" : ""}" onclick='${fn}(${JSON.stringify(r[1])},${JSON.stringify(o[1])},this)'>${o[0]}</button>`).join("")}</div></div>`).join("");
+    function lpOpen(g) { LP = { g, n: 0, names: [] }; mmq("lp-title").textContent = LPG[g].t; closeModal("modal-local"); lpCount(); openModal("modal-lp"); }
+    function lpCount() {
+      const G = LPG[LP.g]; let b = "";
+      for (let i = G.min; i <= G.max; i++) b += `<button class="opt-btn" style="padding:14px 20px;font-size:1rem" onclick="lpPick(${i})">${i}</button>`;
+      mmq("lp-body").innerHTML = `<p style="text-align:center;color:var(--silver-main)">Veuillez choisir le nombre de joueurs</p><div class="settings-select-group" style="justify-content:center">${b}</div>`;
+      updateFocusableElements();
+    }
+    function lpPick(n) { LP.n = n; LP.names = LP.names.slice(0, n); lpNames(); }
+    function lpNames() {
+      let b = "";
+      for (let i = 0; i < LP.n; i++) b += `<input class="lp-in" maxlength="14" placeholder="Pseudo du joueur ${i + 1}" value="${mmE(LP.names[i] || "")}" oninput="LP.names[${i}]=this.value">`;
+      mmq("lp-body").innerHTML = `<p style="text-align:center;color:var(--silver-main)">Pseudos des ${LP.n} joueurs</p><div class="lp-grid">${b}</div><div style="display:flex;gap:10px"><button class="game-btn" style="flex:1;padding:12px" onclick="lpCount()">Retour</button><button class="game-btn" style="flex:1;padding:12px" onclick="lpNext()">Continuer</button></div>`;
+      updateFocusableElements();
+    }
+    function lpNext() {
+      const ns = []; for (let i = 0; i < LP.n; i++) ns.push((LP.names[i] || "").trim() || "Joueur " + (i + 1));
+      if (new Set(ns.map(x => x.toLowerCase())).size < ns.length) { alert("Chaque joueur doit avoir un pseudo différent."); return; }
+      LP.names = ns; lpCfg();
+    }
+    function lpCfg() {
+      const uc = LP.g === "uc";
+      mmq("lp-body").innerHTML = (uc ? rowsH(UC_CFG, UCC, "ucSet") : rowsH(MM_CFG.filter(r => r[3] !== "S"), MC, "mmSet"))
+        + `<div style="display:flex;gap:10px"><button class="game-btn" style="flex:1;padding:12px" onclick="lpNames()">Retour</button><button class="game-btn" style="flex:2;padding:12px" onclick="${uc ? "ucStart()" : "lmStart()"}">Lancer la partie 🚀</button></div>`;
+      updateFocusableElements();
+    }
+    function mmReplay() { closeModal("modal-mm-end"); if (M && M.loc) { openModal("modal-lp"); lpCfg(); } else mmOpenCfg(); }
+
+    /* ===== UNDERCOVER ===== */
+    const UC_CFG = [
+      ["Nombre d'Undercovers", "u", [["Auto", "auto"], ["1", 1], ["2", 2], ["3", 3]]],
+      ["Mr White (sans mot, 4+ joueurs)", "mw", [["Oui", true], ["Non", false]]],
+      ["Ange (protégé 1 fois, 5+ joueurs)", "ange", [["Oui", true], ["Non", false]]],
+      ["Joker (mot différent, 6+ joueurs)", "joker", [["Oui", true], ["Non", false]]],
+      ["Catégorie de mots", "cat", [["Mixte", "mix"], ["Classique", "c"], ["Nourriture", "f"], ["Animaux", "a"], ["Lieux", "l"], ["Sport", "s"]]],
+      ["Chrono de discussion", "timer", [["Aucun", 0], ["60 s", 60], ["120 s", 120]]]
+    ];
+    let UCC = { u: "auto", mw: true, ange: true, joker: false, cat: "mix", timer: 0 }, U = null;
+    const UCW = {
+      c: "Chat/Chien;Café/Thé;Voiture/Moto;Livre/Magazine;Lune/Soleil;Stylo/Crayon;Montagne/Colline;Cinéma/Théâtre;Guitare/Piano;Rivière/Lac;Lunettes/Lentilles;Fauteuil/Canapé",
+      f: "Pizza/Quiche;Croissant/Pain au chocolat;Glace/Sorbet;Fraise/Framboise;Riz/Pâtes;Chocolat/Caramel;Saucisse/Merguez;Soupe/Velouté;Crêpe/Gaufre;Miel/Confiture;Sushi/Maki;Pomme/Poire",
+      a: "Lion/Tigre;Requin/Dauphin;Aigle/Faucon;Lapin/Lièvre;Cheval/Âne;Grenouille/Crapaud;Abeille/Guêpe;Loup/Renard;Pingouin/Manchot;Papillon/Libellule;Mouton/Chèvre",
+      l: "Paris/Londres;Hôpital/Clinique;École/Université;Plage/Désert;Château/Palais;Aéroport/Gare;Supermarché/Marché;Musée/Galerie;Cirque/Zoo;Banque/Poste;Hôtel/Auberge",
+      s: "Messi/Ronaldo;Football/Rugby;Tennis/Badminton;Marathon/Sprint;Stade/Gymnase;Ballon/Balle;Arbitre/Juge de touche;Maillot/Écharpe;Piscine/Mer;Vélo/Trottinette;Boxe/Judo"
+    };
+    const UC_RN = { civ: "Civil", und: "Undercover", mw: "Mr White", ange: "Ange", joker: "Joker" };
+    const shuf = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+    const nz = s => String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
+    const uc = h => { mmq("uc-body").innerHTML = h; updateFocusableElements(); };
+    function ucSet(k, v, b) { UCC[k] = v; b.parentElement.querySelectorAll(".opt-btn").forEach(x => x.classList.remove("selected")); b.classList.add("selected"); }
+    function ucStart() {
+      closeModal("modal-lp");
+      const n = LP.names.length;
+      let u = UCC.u === "auto" ? (n >= 9 ? 3 : n >= 6 ? 2 : 1) : +UCC.u, mw = UCC.mw && n >= 4 ? 1 : 0, an = UCC.ange && n >= 5 ? 1 : 0, jk = UCC.joker && n >= 6 ? 1 : 0;
+      while (n - u - mw - an - jk < 1) { if (jk) jk = 0; else if (an) an = 0; else if (mw) mw = 0; else u--; }
+      const pool = (UCC.cat === "mix" ? Object.values(UCW).join(";") : UCW[UCC.cat]).split(";").map(s => s.split("/"));
+      const pr = pool[Math.floor(Math.random() * pool.length)], sw = Math.random() < .5, cw = pr[sw ? 1 : 0], uw = pr[sw ? 0 : 1];
+      const other = shuf(pool.filter(p => p !== pr))[0][0];
+      const roles = shuf([].concat(Array(u).fill("und"), mw ? ["mw"] : [], an ? ["ange"] : [], jk ? ["joker"] : [], Array(n - u - mw - an - jk).fill("civ")));
+      U = { pl: LP.names.map((nm, i) => ({ n: nm, role: roles[i], alive: true, shield: false, word: { civ: cw, ange: cw, und: uw, mw: "", joker: other }[roles[i]] })), rd: 0, cw, uw, tie: 0, iv: 0 };
+      openModal("modal-uc"); ucDeal(0);
+    }
+    function ucDeal(i) {
+      if (i >= U.pl.length) { ucRound(); return; }
+      uc(`<p style="text-align:center;font-size:1.1rem">Passe l'appareil à <b style="color:var(--gold-light)">${mmE(U.pl[i].n)}</b></p><p style="text-align:center;color:var(--silver-main)">Les autres ne doivent pas regarder l'écran.</p><button class="game-btn" style="padding:14px" onclick="ucShow(${i})">👁️ Voir mon mot</button>`);
+    }
+    function ucShow(i) {
+      const p = U.pl[i], r = p.role;
+      let m = r === "mw" ? `<div class="uc-word">Tu es Mr White 🕵️<br><small>Tu n'as pas de mot. Écoute bien et fais semblant !</small></div>` : `<div class="uc-word">${mmE(p.word)}</div>`;
+      if (r === "ange") m += `<p style="text-align:center;color:var(--gold-light)">😇 Tu es l'Ange : tu es protégé la première fois que tu es éliminé.</p>`;
+      if (r === "joker") m += `<p style="text-align:center;color:var(--gold-light)">🃏 Tu es le Joker : ton mot est différent des autres. Survis jusqu'à ce qu'il reste 3 joueurs !</p>`;
+      uc(m + `<button class="game-btn" style="padding:14px" onclick="ucDeal(${i + 1})">🙈 Cacher et passer</button>`);
+    }
+    function ucRound() {
+      U.rd++; U.tie = 0;
+      const o = shuf(U.pl.filter(p => p.alive)); let t = UCC.timer;
+      uc(`<h3 class="mm-h" style="text-align:center">Manche ${U.rd}</h3><p style="text-align:center;color:var(--silver-main)">Chacun dit un mot ou une phrase en lien avec son mot, dans cet ordre :</p><ol style="margin-left:22px;line-height:1.8">${o.map(p => `<li>${mmE(p.n)}</li>`).join("")}</ol>${t ? `<div id="uc-t" class="mm-tag" style="align-self:center">⏱ ${t} s</div>` : ""}<button class="game-btn" style="padding:14px" onclick="ucVote()">Passer au vote 🗳️</button>`);
+      clearInterval(U.iv);
+      if (t) U.iv = setInterval(() => { t--; const e = mmq("uc-t"); if (e) e.textContent = "⏱ " + Math.max(t, 0) + " s"; if (t <= 0) clearInterval(U.iv); }, 1000);
+    }
+    function ucVote(c) {
+      clearInterval(U.iv);
+      U.vo = U.pl.filter(p => p.alive); U.c = c || U.vo; U.tally = {}; U.c.forEach(p => U.tally[p.n] = 0);
+      ucBallot(0);
+    }
+    function ucBallot(i) {
+      if (i >= U.vo.length) { ucCount(); return; }
+      const v = U.vo[i];
+      uc(`<p style="text-align:center">🗳️ <b style="color:var(--gold-light)">${mmE(v.n)}</b>, vote en secret contre :</p><div class="uc-grid">${U.c.filter(p => p !== v).map(p => `<button class="game-btn" onclick="ucCast(${i},${U.pl.indexOf(p)})">${mmE(p.n)}</button>`).join("")}</div>`);
+    }
+    function ucCast(i, k) { U.tally[U.pl[k].n]++; ucBallot(i + 1); }
+    function ucCount() {
+      const mx = Math.max(...Object.values(U.tally)), top = U.c.filter(p => U.tally[p.n] === mx);
+      if (top.length > 1 && !U.tie) {
+        U.tie = 1; U.top = top;
+        uc(`<p style="text-align:center">⚖️ Égalité entre ${top.map(p => mmE(p.n)).join(", ")} ! Nouveau vote entre eux.</p><button class="game-btn" onclick="ucVote(U.top)">Revoter</button>`);
+        return;
+      }
+      ucElim(top[Math.floor(Math.random() * top.length)]);
+    }
+    function ucElim(p) {
+      U.tie = 0;
+      if (p.role === "ange" && !p.shield) {
+        p.shield = true;
+        uc(`<div class="uc-word">😇 ${mmE(p.n)} est l'Ange !</div><p style="text-align:center">Il est protégé : personne n'est éliminé cette manche.</p><button class="game-btn" onclick="ucRound()">Manche suivante</button>`);
+        return;
+      }
+      p.alive = false;
+      if (p.role === "mw") {
+        uc(`<div class="uc-word">${mmE(p.n)} était Mr White 🕵️</div><p style="text-align:center">Dernière chance : devine le mot des civils !</p><input class="lp-in" id="uc-g" placeholder="Le mot des civils"><button class="game-btn" onclick="ucGuess()">Valider</button>`);
+        return;
+      }
+      uc(`<div class="uc-word">${mmE(p.n)} était ${UC_RN[p.role]}${p.word ? "<br><small>Mot : " + mmE(p.word) + "</small>" : ""}</div><button class="game-btn" onclick="ucCheck()">Continuer</button>`);
+    }
+    function ucGuess() {
+      const g = nz(mmq("uc-g").value || "");
+      if (g && g === nz(U.cw)) ucEnd("🕵️ Mr White a deviné le mot « " + mmE(U.cw) + " » : il gagne seul !");
+      else uc(`<div class="uc-word">❌ Raté !</div><p style="text-align:center">Mr White n'a pas trouvé le mot. La partie continue.</p><button class="game-btn" onclick="ucCheck()">Continuer</button>`);
+    }
+    function ucCheck() {
+      const al = U.pl.filter(p => p.alive), bad = al.filter(p => p.role === "und" || p.role === "mw").length, good = al.filter(p => p.role === "civ" || p.role === "ange").length;
+      if (al.some(p => p.role === "joker") && al.length <= 3) return ucEnd("🃏 Le Joker a survécu jusqu'au bout : il gagne seul !");
+      if (!bad) return ucEnd("🎉 Les civils gagnent ! Tous les intrus sont démasqués.");
+      if (bad >= good) return ucEnd("🕶️ Les Undercovers (et Mr White) gagnent !");
+      ucRound();
+    }
+    function ucEnd(m) {
+      clearInterval(U.iv); pfGame("uc", false);
+      uc(`<div class="uc-word" style="font-size:1.2rem">${m}</div><p style="text-align:center;color:var(--silver-main)">Mot des civils : <b>${mmE(U.cw)}</b> · Mot des Undercovers : <b>${mmE(U.uw)}</b></p>`
+        + U.pl.map(p => `<div class="settings-row"><span>${p.alive ? "🟢" : "💀"} ${mmE(p.n)}</span><b>${UC_RN[p.role]}${p.word ? " · " + mmE(p.word) : ""}</b></div>`).join("")
+        + `<div style="display:flex;gap:10px"><button class="game-btn" style="flex:1;padding:12px" onclick="closeModal('modal-uc');openModal('modal-lp');lpCfg()">Rejouer</button><button class="game-btn" style="flex:1;padding:12px" onclick="ucQuit()">Fermer</button></div>`);
+    }
+    function ucQuit() { if (U) clearInterval(U.iv); closeModal("modal-uc"); }
+
+    /* ===== PHOTOS : chargées depuis Wikipédia (miniature), silhouette si introuvable ===== */
+    const MM_PC = (() => { try { return JSON.parse(localStorage.getItem("elite_mm_ph")) || {}; } catch (e) { return {}; } })();
+    function mmPhotoURL(n) {
+      if (MM_PHOTOS[n]) return Promise.resolve(MM_PHOTOS[n]);
+      if (n in MM_PC) return Promise.resolve(MM_PC[n]);
+      const t = (MM_WIKI[n] || n).replace(/ /g, "_");
+      return fetch("https://fr.wikipedia.org/api/rest_v1/page/summary/" + encodeURIComponent(t))
+        .then(r => r.ok ? r.json() : null)
+        .then(j => { const u = j && j.type === "standard" && j.thumbnail ? j.thumbnail.source : ""; MM_PC[n] = u; try { localStorage.setItem("elite_mm_ph", JSON.stringify(MM_PC)); } catch (e) {} return u; })
+        .catch(() => "");
+    }
+    new MutationObserver(() => document.querySelectorAll("img.pimg:not([data-d])").forEach(im => {
+      im.dataset.d = 1;
+      mmPhotoURL(im.dataset.n).then(u => { if (u) { im.onload = () => { im.style.opacity = 1; }; im.onerror = () => im.remove(); im.src = u; } else im.remove(); });
+    })).observe(document.body, { childList: true, subtree: true });
+
+    /* ===== MERCATO ROYAL LOCAL (enchères entre joueurs humains) ===== */
+    const INC = { s: [2, 5, 10], m: [5, 10, 20], b: [10, 25, 50] };
+    const mmMask = (c, h) => Object.assign({}, c, { n: "???", o: "??", st: ["??", "??", "??", "??"], r: "M", p: h >= 1 ? c.p : "?" });
+    const MM_HINT = [
+      c => "Poste : " + ({ G: "Gardien", D: "Défenseur", M: "Milieu", A: "Attaquant" })[c.p],
+      c => "Nationalité : " + (NAT[c.c] ? NAT[c.c][0] + " " + NAT[c.c][1] : "inconnue"),
+      c => "Note entre " + Math.floor(c.o / 5) * 5 + " et " + (Math.floor(c.o / 5) * 5 + 4),
+      c => "Initiales : " + c.n.split(" ").map(x => x[0] + ".").join(" ") + " — " + c.n.replace(/ /g, "").length + " lettres" + (c.l ? " · Légende ⭐" : "")
+    ];
+    function mmReveal(c) {
+      const w = mmq("mm-card");
+      w.innerHTML = mmCardHTML(c, true, "");
+      setTimeout(() => {
+        w.firstChild.classList.remove("down");
+        if (c.r === "E" || c.r === "L") { const b = document.createElement("div"); b.className = "mm-burst"; b.style.setProperty("--rc", MM_R[c.r].c); w.appendChild(b); setTimeout(() => b.remove(), 1200); }
+      }, 60);
+      playOpenChime();
+      const v = mmq("mm-view"); v.style.display = ""; v.onclick = () => mmDetail(mmReg(c));
+    }
+    function lmStart() {
+      closeModal("modal-lp");
+      M = { deck: mmDeck(), i: -1, pl: LP.names.map(n => ({ n, b: MC.budget, t: [] })), turn: 0, rev: false, dead: false, busy: false, price: 0, lead: null, out: [], cur: null, loc: 1, h: 0, tl: 0 };
+      mmq("mm-grid").classList.add("loc"); mmq("mm-log").innerHTML = ""; openModal("modal-mm");
+      mmLog("🔔 Mercato local : " + LP.names.join(", ") + (MC.mode === "b" ? " — mode à l'aveugle !" : "."));
+      const m = M; m.iv = setInterval(() => { if (m.dead) { clearInterval(m.iv); return; } lmTick(); }, 1000);
+      lmNext();
+    }
+    function lmNext() {
+      M.i++; M.busy = false; M.lead = null; M.rev = false; M.out = []; M.h = 0;
+      if (M.i >= M.deck.length || M.pl.every(p => p.t.length >= MC.size)) { lmEnd(); return; }
+      M.cur = M.deck[M.i]; M.price = Math.max(5, Math.round(M.cur.v * MC.st / 5) * 5); M.turn = M.i % M.pl.length;
+      mmq("mm-card").innerHTML = mmCardHTML(MC.mode === "b" ? mmMask(M.cur, 0) : M.cur, true, ""); mmq("mm-view").style.display = "none";
+      lmAct(); lmRender();
+    }
+    function lmTurn() { M.tl = +MC.timer; lmAct(); lmRender(); }
+    function lmAct() {
+      const a = mmq("mm-act"), p = M.pl[M.turn];
+      if (!M.rev) a.innerHTML = `<button class="game-btn" onclick="lmFlip()">🃏 Retourner la carte (${mmE(p.n)})</button>`;
+      else a.innerHTML = (M.lead ? "" : `<button class="game-btn" ${p.b < M.price ? "disabled" : ""} onclick="lmBid(0)">Prendre ${M.price} M€</button>`)
+        + INC[MC.inc].map(n => `<button class="game-btn" ${M.busy || p.b < M.price + n ? "disabled" : ""} onclick="lmBid(${n})">+${n} M€</button>`).join("")
+        + (MC.mode === "b" ? `<button class="game-btn" ${M.busy || M.h >= MC.hints ? "disabled" : ""} onclick="lmHint()">💡 Indice (${M.h}/${MC.hints})</button>` : "")
+        + `<button class="game-btn" ${M.busy ? "disabled" : ""} onclick="lmPass()">Passer</button>`;
+      updateFocusableElements();
+    }
+    function lmTeam(p, act) {
+      return `<div class="mm-tb ${act ? "on" : ""}"><div class="mm-th"><b>${act ? "▶ " : ""}${mmE(p.n)}</b><span>${p.b} M€ · ${p.t.length}/${MC.size}</span></div><div class="mm-slots">`
+        + p.t.map(c => `<div class="mm-sl">${mmCardHTML(c, false, "sm")}<button class="game-btn" style="padding:3px 8px;font-size:.6rem" onclick="mmDetail(${mmReg(c)})">Voir</button></div>`).join("")
+        + '<div class="mm-empty"></div>'.repeat(Math.max(0, MC.size - p.t.length)) + "</div></div>";
+    }
+    function lmRender() {
+      const p = M.pl[M.turn], L = M.pl.filter((_, i) => i % 2 === 0), R = M.pl.filter((_, i) => i % 2 === 1);
+      mmq("mm-lt").textContent = L.map(x => x.n).join(" & "); mmq("mm-rt").textContent = R.map(x => x.n).join(" & "); mmq("mm-cap").textContent = "";
+      mmq("mm-slots").innerHTML = L.map(x => lmTeam(x, x === p)).join(""); mmq("mm-ais").innerHTML = R.map(x => lmTeam(x, x === p)).join("");
+      mmq("mm-rnd").textContent = "Carte " + Math.min(M.i + 1, M.deck.length) + " / " + M.deck.length;
+      mmq("mm-price").textContent = (M.rev ? "Prix actuel : " : "Prix de départ : ") + M.price + " M€" + (M.rev && M.lead ? " — " + M.lead.n : "") + (M.rev && !M.busy ? " · Tour de " + p.n : "") + (M.rev && !M.busy && MC.timer ? " · ⏱ " + M.tl + " s" : "");
+    }
+    function lmTick() {
+      if (!M || M.dead || !M.rev || M.busy || !MC.timer) return;
+      if (--M.tl <= 0) { mmLog("⏱ Temps écoulé : " + M.pl[M.turn].n + " passe."); lmPass(); return; }
+      lmRender();
+    }
+    function lmHint() {
+      if (M.busy || !M.rev || M.h >= MC.hints) return;
+      M.h++; mmLog("💡 Indice " + M.h + " : " + MM_HINT[M.h - 1](M.cur));
+      mmq("mm-card").innerHTML = mmCardHTML(mmMask(M.cur, M.h), false, ""); lmAct();
+    }
+    function lmFlip() {
+      if (M.rev) return;
+      M.rev = true;
+      const c = M.cur, w = mmq("mm-card"), bl = MC.mode === "b";
+      if (bl) { w.innerHTML = mmCardHTML(mmMask(c, 0), true, ""); setTimeout(() => w.firstChild.classList.remove("down"), 60); }
+      else {
+        w.firstChild.classList.remove("down");
+        if (c.r === "E" || c.r === "L") { const b = document.createElement("div"); b.className = "mm-burst"; b.style.setProperty("--rc", MM_R[c.r].c); w.appendChild(b); setTimeout(() => b.remove(), 1200); }
+        const v = mmq("mm-view"); v.style.display = ""; v.onclick = () => mmDetail(mmReg(c));
+      }
+      playOpenChime(); if (!bl && c.r === "L") setTimeout(playOpenChime, 250);
+      mmLog(bl ? "🃏 Carte mystère — départ " + M.price + " M€. Utilisez les indices !" : "🃏 " + c.n + " (" + MM_R[c.r].n + ", " + c.o + ") — départ " + M.price + " M€.");
+      M.pl.forEach(p => { if (!mmCan(p.t, c) || p.b < M.price) M.out.push(p); });
+      if (M.out.includes(M.pl[M.turn])) lmAdv(); else lmTurn();
+    }
+    function lmBid(n) {
+      const p = M.pl[M.turn], nb = M.price + n;
+      if (M.busy || nb > p.b) return;
+      M.price = nb; M.lead = p; mmLog("👤 " + p.n + " : " + nb + " M€."); lmAdv();
+    }
+    function lmPass() { if (M.busy) return; M.out.push(M.pl[M.turn]); mmLog("🚫 " + M.pl[M.turn].n + " passe."); lmAdv(); }
+    function lmAdv() {
+      if (M.lead) M.pl.forEach(p => { if (p !== M.lead && p.b < M.price + INC[MC.inc][0] && !M.out.includes(p)) M.out.push(p); });
+      const act = M.pl.filter(p => !M.out.includes(p));
+      if (M.lead && act.length === 1) { lmSold(M.lead); return; }
+      if (!M.lead && !act.length) { lmSold(null); return; }
+      for (let i = 1; i <= M.pl.length; i++) {
+        const p = M.pl[(M.turn + i) % M.pl.length];
+        if (!M.out.includes(p) && p !== M.lead) { M.turn = M.pl.indexOf(p); lmTurn(); return; }
+      }
+      lmSold(M.lead);
+    }
+    function lmSold(w) {
+      M.busy = true;
+      const c = M.cur, p = M.price;
+      if (MC.mode === "b") { mmReveal(c); mmLog("🎭 Révélation : c'était " + c.n + " (" + MM_R[c.r].n + ", " + c.o + ") !"); }
+      if (w) { w.b -= p; w.t.push(Object.assign({}, c, { paid: p })); mmLog("✅ " + w.n + " remporte " + c.n + " pour " + p + " M€ !"); }
+      else mmLog("❌ " + c.n + " reste invendu.");
+      if (+MC.rev) { M.pl.forEach(x => { x.b += +MC.rev; }); mmLog("💰 +" + MC.rev + " M€ pour chaque joueur."); }
+      lmAct(); lmRender();
+      const m = M; setTimeout(() => { if (live(m)) lmNext(); }, MC.mode === "b" ? 3000 : 1600);
+    }
+    function lmEnd() {
+      M.dead = true;
+      const rows = M.pl.map(p => ({ n: p.n, t: p.t, s: mmScore(p.t) })).sort((a, b) => b.s - a.s);
+      pfGame("lm", ((pfMe() || {}).pseudo || "").toLowerCase() === rows[0].n.toLowerCase());
+      mmq("mm-end").innerHTML = `<div style="text-align:center;font-size:1.05rem;font-weight:800;color:var(--success-green)">🏆 ${mmE(rows[0].n)} compose la meilleure équipe !</div>`
+        + rows.map((r, i) => `<div class="settings-row"><div><div class="settings-label">${["🥇", "🥈", "🥉"][i] || (i + 1) + "."} ${mmE(r.n)}</div><div class="settings-desc">${r.t.map(c => mmE(c.n)).join(", ") || "Aucun joueur"}</div></div><b style="color:var(--gold-light);font-size:1.1rem">${r.s}</b></div>`).join("");
+      closeModal("modal-mm"); openModal("modal-mm-end");
+    }
+  
+    /* ===== COMPTES, PROFIL, PIÈCES, QUÊTES, PASSE DE COMBAT, AVATAR ===== */
+    const PFK = "elite_users", SK = "elite_session";
+    const pfUsers = () => { try { return JSON.parse(localStorage.getItem(PFK)) || {}; } catch (e) { return {}; } };
+    const pfMe = () => { const s = localStorage.getItem(SK); return s ? (pfUsers()[s] || null) : null; };
+    function pfPut(u) { const a = pfUsers(); a[u.email] = u; localStorage.setItem(PFK, JSON.stringify(a)); }
+    function pfToast(m) { const e = document.getElementById("pf-tt"); e.textContent = m; e.classList.add("on"); clearTimeout(pfToast.h); pfToast.h = setTimeout(() => e.classList.remove("on"), 3200); }
+    const pfSalt = () => Array.from(window.crypto && crypto.getRandomValues ? crypto.getRandomValues(new Uint8Array(12)) : Array.from({ length: 12 }, () => Math.random() * 256 | 0)).map(x => (x & 255).toString(16).padStart(2, "0")).join("");
+    // Mot de passe : jamais stocké en clair (PBKDF2 + sel). Repli simplifié si le navigateur n'a pas crypto.subtle.
+    async function pfHash(pw, salt) {
+      if (window.crypto && crypto.subtle) {
+        const k = await crypto.subtle.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveBits"]);
+        const b = await crypto.subtle.deriveBits({ name: "PBKDF2", salt: new TextEncoder().encode(salt), iterations: 150000, hash: "SHA-256" }, k, 256);
+        return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, "0")).join("");
+      }
+      let h = 5381; const s = salt + pw; for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return "w" + h;
+    }
+    const pfNew = () => ({ coins: 100, xp: 0, lvl: 1, av: { skin: "#e8b88a", hair: "short", hc: "#2b1b10", shirt: "#3498db", acc: "none", frame: "none", emb: "none" }, own: [], claimed: [], q: null, st: { g: 0, w: 0 } });
+
+    function auView(login) {
+      mmq("au-title").textContent = login ? "Connexion" : "Créer un compte";
+      mmq("au-body").innerHTML = login
+        ? `<input class="lp-in" id="au-mail" type="email" placeholder="Adresse e-mail" autocomplete="username"><input class="lp-in" id="au-pw" type="password" placeholder="Mot de passe" autocomplete="current-password"><div id="au-msg" class="pf-msg"></div><button class="game-btn" style="padding:12px" onclick="auLogin()">Se connecter</button><button class="game-btn alt" style="padding:10px;background:rgba(255,255,255,.08);color:var(--gold-light);border-color:var(--gold-main)" onclick="auView(false)">Créer un compte</button>`
+        : `<div class="lp-grid"><input class="lp-in" id="au-fn" placeholder="Prénom" autocomplete="given-name"><input class="lp-in" id="au-ln" placeholder="Nom" autocomplete="family-name"></div><input class="lp-in" id="au-mail" type="email" placeholder="Adresse e-mail"><input class="lp-in" id="au-ps" maxlength="16" placeholder="Pseudo en jeu (facultatif)"><div class="lp-grid"><input class="lp-in" id="au-pw" type="password" placeholder="Mot de passe (6 caractères min.)" autocomplete="new-password"><input class="lp-in" id="au-pw2" type="password" placeholder="Confirmer le mot de passe" autocomplete="new-password"></div><div id="au-msg" class="pf-msg"></div><button class="game-btn" style="padding:12px" onclick="auReg()">Créer mon compte</button><button class="game-btn alt" style="padding:10px;background:rgba(255,255,255,.08);color:var(--gold-light);border-color:var(--gold-main)" onclick="auView(true)">J'ai déjà un compte</button>`;
+      updateFocusableElements();
+    }
+    const auMsg = t => { mmq("au-msg").textContent = t; };
+    async function auLogin() {
+      const m = (mmq("au-mail").value || "").trim().toLowerCase(), pw = mmq("au-pw").value || "", u = pfUsers()[m];
+      if (!u) { auMsg("Aucun compte avec cet e-mail."); return; }
+      if (await pfHash(pw, u.salt) !== u.hash) { auMsg("Mot de passe incorrect."); return; }
+      auIn(u);
+    }
+    async function auReg() {
+      const v = id => (mmq(id).value || "").trim(), fn = v("au-fn"), ln = v("au-ln"), mail = v("au-mail").toLowerCase(), pw = mmq("au-pw").value || "";
+      if (!fn || !ln) { auMsg("Prénom et nom obligatoires."); return; }
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)) { auMsg("Adresse e-mail invalide."); return; }
+      if (pw.length < 6) { auMsg("Mot de passe : 6 caractères minimum."); return; }
+      if (pw !== mmq("au-pw2").value) { auMsg("Les mots de passe ne correspondent pas."); return; }
+      if (pfUsers()[mail]) { auMsg("Cet e-mail a déjà un compte."); return; }
+      const salt = pfSalt(), u = { email: mail, first: fn, last: ln, pseudo: v("au-ps") || fn, salt, hash: await pfHash(pw, salt), p: pfNew() };
+      pfPut(u); auIn(u);
+    }
+    function auIn(u) {
+      localStorage.setItem(SK, u.email);
+      localStorage.setItem("elite_account_data", JSON.stringify({ email: u.email, pseudo: u.pseudo, firstName: u.first, lastName: u.last, isGuest: false }));
+      closeModal("auth-modal"); auView(true); refreshProfileUI(); enterMainLobby(); pfToast("👋 Bienvenue " + u.pseudo + " !");
+    }
+
+    /* Avatar dessiné en SVG */
+    const AVI = {
+      skin: ["#f5d0b0", "#e8b88a", "#c98e5f", "#9c6a43", "#6b4429"].map((c, i) => [c, "Teint " + (i + 1), 0]),
+      hair: [["none", "Chauve", 0], ["short", "Court", 0], ["long", "Long", 0], ["mohawk", "Crête", 120], ["curly", "Bouclé", 120]],
+      hc: [["#2b1b10", "Brun", 0], ["#111111", "Noir", 0], ["#d9b44a", "Blond", 0], ["#b5451b", "Roux", 60], ["#9aa0a6", "Gris", 60], ["#3498db", "Bleu", 100], ["#e84393", "Rose", 100]],
+      shirt: [["#3498db", "Bleu", 0], ["#e74c3c", "Rouge", 0], ["#2ecc71", "Vert", 0], ["#ecf0f1", "Blanc", 0], ["#f1c40f", "Jaune", 50], ["#9b59b6", "Violet", 50], ["#e67e22", "Orange", 50], ["#1abc9c", "Turquoise", 80], ["#222222", "Noir", 80]],
+      acc: [["none", "Aucun", 0], ["glasses", "Lunettes", 80], ["band", "Bandeau", 80], ["cap", "Casquette", 150], ["crown", "Couronne", -1]],
+      frame: [["none", "Aucun", 0], ["bronze", "Bronze", 100], ["silver", "Argent", 200], ["gold", "Or", 350], ["neon", "Néon", -1], ["diamond", "Diamant", -1]],
+      emb: [["none", "Aucun", 0], ["⚽", "Ballon", 60], ["⭐", "Étoile", 80], ["🔥", "Flamme", 120], ["🦁", "Lion", 200], ["👑", "Couronne", -1]]
+    };
+    const AVT = { skin: "Teint", hair: "Cheveux", hc: "Couleur", shirt: "Haut", acc: "Accessoire", frame: "Cadre", emb: "Emblème" };
+    function avSVG(a) {
+      const h = a.hc, s = a.skin, f = { bronze: "#cd7f32", silver: "#c0c0c0", gold: "#d4af37", neon: "#00f0ff", diamond: "#b9f2ff" }[a.frame];
+      let x = '<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="avc"><circle cx="50" cy="50" r="48"/></clipPath></defs><g clip-path="url(#avc)"><rect width="100" height="100" fill="#1a1a26"/>';
+      x += `<path d="M14 100Q18 68 50 66Q82 68 86 100Z" fill="${a.shirt}"/><rect x="43" y="56" width="14" height="14" fill="${s}"/>`;
+      if (a.hair === "long") x += `<path d="M30 44Q26 74 36 80L40 48ZM70 44Q74 74 64 80L60 48Z" fill="${h}"/>`;
+      x += `<ellipse cx="50" cy="45" rx="17" ry="20" fill="${s}"/>`;
+      if (a.hair === "short" || a.hair === "long") x += `<path d="M32 44Q31 22 50 22Q69 22 68 44Q60 33 50 33Q40 33 32 44Z" fill="${h}"/>`;
+      if (a.hair === "mohawk") x += `<path d="M44 30Q50 6 56 30Z" fill="${h}"/>`;
+      if (a.hair === "curly") x += [34, 42, 50, 58, 66].map((cx, i) => `<circle cx="${cx}" cy="${28 + (i % 2) * 3}" r="8" fill="${h}"/>`).join("");
+      x += '<circle cx="43" cy="46" r="2.2" fill="#222"/><circle cx="57" cy="46" r="2.2" fill="#222"/><path d="M44 55Q50 60 56 55" stroke="#222" stroke-width="2" fill="none" stroke-linecap="round"/>';
+      if (a.acc === "glasses") x += '<g fill="none" stroke="#111" stroke-width="2"><rect x="37" y="42" width="11" height="8" rx="2"/><rect x="52" y="42" width="11" height="8" rx="2"/><path d="M48 46h4"/></g>';
+      if (a.acc === "band") x += '<rect x="32" y="33" width="36" height="5" fill="#e74c3c"/>';
+      if (a.acc === "cap") x += '<path d="M31 38Q32 20 50 20Q68 20 69 38Z" fill="#2c3e50"/><rect x="30" y="36" width="44" height="4" rx="2" fill="#1a252f"/>';
+      if (a.acc === "crown") x += '<path d="M34 28L38 14L44 24L50 12L56 24L62 14L66 28Z" fill="#f1c40f" stroke="#b8860b"/>';
+      if (a.emb && a.emb !== "none") x += `<text x="76" y="90" font-size="20" text-anchor="middle">${a.emb}</text>`;
+      x += "</g>";
+      if (f) x += `<circle cx="50" cy="50" r="47" fill="none" stroke="${f}" stroke-width="5"/>`;
+      return x + "</svg>";
+    }
+
+    /* XP, pièces, niveaux */
+    const XPN = l => 100 + 20 * (l - 1);
+    function pfAdd(coins, xp) {
+      const u = pfMe(); if (!u) return 0;
+      const p = u.p; p.coins += coins; p.xp += xp; let up = 0;
+      while (p.xp >= XPN(p.lvl)) { p.xp -= XPN(p.lvl); p.lvl++; up = p.lvl; }
+      pfPut(u); pfRefresh(); return up;
+    }
+    function pfRefresh() {
+      const u = pfMe(), a = document.getElementById("sidebar-avatar"), c = document.getElementById("sb-coins"), x = document.getElementById("sb-xp");
+      if (u) { a.innerHTML = avSVG(u.p.av); c.textContent = "🪙 " + u.p.coins + " · Niv. " + u.p.lvl; x.style.width = Math.min(100, u.p.xp / XPN(u.p.lvl) * 100) + "%"; }
+      else { c.textContent = ""; x.style.width = "0"; }
+      document.querySelectorAll("#theme-buttons-group .opt-btn").forEach(b => { b.style.opacity = pfThemeOk(b.dataset.theme) ? "" : ".45"; });
+    }
+
+    /* Thèmes : certains se gagnent avec le Passe, d'autres s'achètent */
+    const FREE_TH = ["default", "carbon", "blue"], TH_SHOP = { pink: 200, green: 200, bronze: 300 }, TH_PASS = { cyberpunk: 8, sunset: 12, neonpurple: 18, obsidian: 22, emerald: 25, amethyst: 28 };
+    const pfThemeOk = n => { if (FREE_TH.includes(n)) return true; const u = pfMe(); return !!u && u.p.own.includes("theme:" + n); };
+
+    /* Quêtes du jour */
+    const QP = [["play", "Jouer 1 partie", 1, 40, 25], ["win", "Gagner 1 partie", 1, 60, 40], ["buy", "Acheter 3 cartes", 3, 50, 30], ["epic", "Acheter une carte épique ou légendaire", 1, 70, 50], ["local", "Jouer une partie en local", 1, 50, 35], ["games3", "Jouer 3 parties", 3, 80, 50]];
+    function pfQuests(u) {
+      const d = new Date().toISOString().slice(0, 10);
+      if (u.p.q && u.p.q.day === d) return u.p.q;
+      let h = 0; for (const ch of d + u.email) h = (h * 31 + ch.charCodeAt(0)) % 9973;
+      const pick = []; while (pick.length < 3) { h = (h * 7 + 13) % 9973; const id = QP[h % QP.length][0]; if (!pick.includes(id)) pick.push(id); }
+      u.p.q = { day: d, items: pick, prog: {}, done: {} }; return u.p.q;
+    }
+    function pfEv(t) {
+      const u = pfMe(); if (!u) return;
+      const q = pfQuests(u); (t === "play" ? ["play", "games3"] : [t]).forEach(id => { if (q.items.includes(id)) q.prog[id] = (q.prog[id] || 0) + 1; });
+      pfPut(u);
+    }
+    function pfGame(kind, won) {
+      const u = pfMe(); if (!u) return;
+      u.p.st.g++; if (won) u.p.st.w++; pfPut(u);
+      pfEv("play"); if (won) pfEv("win"); if (kind !== "mm") pfEv("local");
+      const c = won ? 40 : (kind === "mm" ? 10 : 15), x = won ? 60 : (kind === "mm" ? 25 : 30), up = pfAdd(c, x);
+      pfToast("+" + c + " 🪙  +" + x + " XP" + (up ? "  ⭐ Niveau " + up + " !" : ""));
+    }
+    function pfQClaim(id) {
+      const u = pfMe(), q = pfQuests(u), d = QP.find(x => x[0] === id);
+      if (q.done[id] || (q.prog[id] || 0) < d[2]) return;
+      q.done[id] = 1; u.p.coins += d[3]; pfPut(u);
+      const up = pfAdd(0, d[4]); pfToast("🎯 +" + d[3] + " 🪙 +" + d[4] + " XP" + (up ? " ⭐ Niveau " + up + " !" : "")); pfView("quests");
+    }
+
+    /* Passe de Combat : 30 paliers */
+    const PASSI = { 5: ["acc:crown", "Couronne (avatar)"], 8: ["theme:cyberpunk", "Thème Cyberpunk"], 10: ["frame:neon", "Cadre Néon"], 12: ["theme:sunset", "Thème Sunset"], 15: ["emb:👑", "Emblème Couronne"], 18: ["theme:neonpurple", "Thème Néons"], 20: ["frame:diamond", "Cadre Diamant"], 22: ["theme:obsidian", "Thème Obsidian"], 25: ["theme:emerald", "Thème Émeraude"], 28: ["theme:amethyst", "Thème Améthyste"], 30: ["coins:500", "500 🪙 — grand prix"] };
+    const passR = l => PASSI[l] || ["coins:" + (20 + 5 * l), (20 + 5 * l) + " 🪙"];
+    function pfClaim(l) {
+      const u = pfMe(); if (!u || u.p.lvl < l || u.p.claimed.includes(l)) return;
+      const r = passR(l)[0];
+      if (r.startsWith("coins:")) u.p.coins += +r.slice(6); else if (!u.p.own.includes(r)) u.p.own.push(r);
+      u.p.claimed.push(l); pfPut(u); pfRefresh(); pfToast("🎁 " + passR(l)[1]); pfView("pass");
+    }
+
+    /* Vues du hub */
+    let PFC = "skin";
+    const PFT = { hub: "Hub du profil", avatar: "Avatar", pass: "Passe de Combat", quests: "Quêtes du jour", shop: "Boutique de thèmes", stats: "Statistiques", prof: "Profil" };
+    const pfBack = '<button class="game-btn" style="padding:10px;background:rgba(255,255,255,.08);color:var(--gold-light);border-color:var(--gold-main)" onclick="pfView(\'hub\')">← Retour au hub</button>';
+    function pfHubH() {
+      const u = pfMe(), p = u.p;
+      return `<div class="pf-head"><div class="pf-big">${avSVG(p.av)}</div><div style="flex:1;min-width:0"><div class="cz" style="font-size:1.2rem;font-weight:800;color:var(--gold-light)">${mmE(u.pseudo)}</div><div class="settings-desc">Niveau ${p.lvl} · ${p.xp}/${XPN(p.lvl)} XP</div><div class="pf-bar"><i style="width:${p.xp / XPN(p.lvl) * 100}%"></i></div><div style="margin-top:6px;font-weight:700">🪙 ${p.coins}</div></div></div>`
+        + `<div class="mm-tiles">${[["🧑‍🎨", "Avatar", "avatar"], ["🏆", "Passe de Combat", "pass"], ["🎯", "Quêtes", "quests"], ["🛒", "Boutique", "shop"], ["📊", "Statistiques", "stats"], ["👤", "Profil", "prof"]].map(t => `<button class="mm-tile" onclick="pfView('${t[2]}')"><div class="ic">${t[0]}</div><h3>${t[1]}</h3></button>`).join("")}</div>`;
+    }
+    function pfItem(u, cat, it) {
+      const k = it[0], pr = it[2], own = pr === 0 || u.p.own.includes(cat + ":" + k), on = u.p.av[cat] === k, sw = /^#/.test(k) ? `<div class="pf-sw" style="background:${k}"></div>` : "";
+      return `<button class="pf-it ${on ? "on" : ""} ${own ? "" : "lk"}" onclick="pfPick('${cat}',${JSON.stringify(k).replace(/"/g, "&quot;")})">${sw}${mmE(it[1])}<br><small>${own ? (on ? "✔ Équipé" : "Équiper") : pr < 0 ? "🎁 Passe" : "🪙 " + pr}</small></button>`;
+    }
+    function pfAv() {
+      const u = pfMe();
+      return `<div class="pf-av"><div style="text-align:center"><div class="pf-big" style="width:150px;height:150px">${avSVG(u.p.av)}</div><div class="pf-m">🪙 ${u.p.coins}</div></div><div style="flex:1;min-width:240px;display:flex;flex-direction:column;gap:10px"><div class="settings-select-group">${Object.keys(AVT).map(k => `<button class="opt-btn ${k === PFC ? "selected" : ""}" onclick="PFC='${k}';pfView('avatar')">${AVT[k]}</button>`).join("")}</div><div class="pf-grid">${AVI[PFC].map(it => pfItem(u, PFC, it)).join("")}</div></div></div>`;
+    }
+    function pfPick(cat, k) {
+      const u = pfMe(), it = AVI[cat].find(x => x[0] === k), pr = it[2], id = cat + ":" + k;
+      if (pr === 0 || u.p.own.includes(id)) u.p.av[cat] = k;
+      else if (pr < 0) { pfToast("🎁 Cet objet est une récompense du Passe de Combat."); return; }
+      else if (u.p.coins >= pr) { u.p.coins -= pr; u.p.own.push(id); u.p.av[cat] = k; pfToast("✅ Acheté et équipé !"); }
+      else { pfToast("Pas assez de pièces (" + pr + " 🪙 requis)."); return; }
+      pfPut(u); pfRefresh(); pfView("avatar");
+    }
+    function pfPassH() {
+      const u = pfMe(), p = u.p;
+      let h = `<div class="settings-desc">Niveau ${p.lvl} — monte de niveau en jouant et en réalisant des quêtes.</div><div class="pf-bar"><i style="width:${p.xp / XPN(p.lvl) * 100}%"></i></div>`;
+      for (let l = 1; l <= 30; l++) { const r = passR(l), cl = p.claimed.includes(l), ok = p.lvl >= l; h += `<div class="row" style="${PASSI[l] ? "border-color:var(--gold-main)" : ""}"><span>${PASSI[l] ? "🎁" : "•"} Palier ${l} — ${r[1]}</span>${cl ? '<span class="tag ok">✔</span>' : ok ? `<button class="game-btn" style="padding:6px 12px" onclick="pfClaim(${l})">Réclamer</button>` : '<span class="tag ko">🔒</span>'}</div>`; }
+      return h;
+    }
+    function pfQ() {
+      const u = pfMe(), q = pfQuests(u); pfPut(u);
+      return q.items.map(id => { const d = QP.find(x => x[0] === id), pg = Math.min(q.prog[id] || 0, d[2]), ok = pg >= d[2]; return `<div class="row"><div style="flex:1;min-width:180px"><div class="settings-label">🎯 ${d[1]}</div><div class="pf-bar"><i style="width:${pg / d[2] * 100}%"></i></div><div class="settings-desc">${pg}/${d[2]} · +${d[3]} 🪙 · +${d[4]} XP</div></div>${q.done[id] ? '<span class="tag ok">Réclamée</span>' : `<button class="game-btn" style="padding:8px 14px" ${ok ? "" : "disabled"} onclick="pfQClaim('${id}')">Réclamer</button>`}</div>`; }).join("") + '<p class="settings-desc" style="text-align:center">Les quêtes se renouvellent chaque jour.</p>';
+    }
+    function pfShop() {
+      const u = pfMe(), NM = { pink: "Rose Diamant", green: "Vert Émeraude", bronze: "Bronze Impérial", cyberpunk: "Cyberpunk", sunset: "Sunset", neonpurple: "Néons", obsidian: "Obsidian", emerald: "Émeraude Profond", amethyst: "Améthyste Royal" };
+      return `<p class="settings-desc">Solde : 🪙 ${u.p.coins}</p>` + Object.keys(NM).map(n => { const own = u.p.own.includes("theme:" + n), pr = TH_SHOP[n]; return `<div class="row"><div class="settings-label">🎨 ${NM[n]}</div>${own ? '<span class="tag ok">Possédé</span>' : pr ? `<button class="game-btn" style="padding:8px 14px" onclick="pfBuyTh('${n}')">🪙 ${pr}</button>` : `<span class="tag ko">🎁 Passe niv. ${TH_PASS[n]}</span>`}</div>`; }).join("");
+    }
+    function pfBuyTh(n) {
+      const u = pfMe(), pr = TH_SHOP[n];
+      if (u.p.coins < pr) { pfToast("Pas assez de pièces"); return; }
+      u.p.coins -= pr; u.p.own.push("theme:" + n); pfPut(u); pfRefresh(); pfToast("🎨 Thème débloqué ! Active-le dans Paramètres."); pfView("shop");
+    }
+    function pfStats() {
+      const p = pfMe().p;
+      return `<div class="row"><span>Parties jouées</span><b>${p.st.g}</b></div><div class="row"><span>Victoires</span><b>${p.st.w}</b></div><div class="row"><span>Taux de réussite</span><b>${p.st.g ? Math.round(p.st.w / p.st.g * 100) + " %" : "—"}</b></div><div class="row"><span>Niveau</span><b>${p.lvl}</b></div><div class="row"><span>Pièces</span><b>🪙 ${p.coins}</b></div>`;
+    }
+    function pfProf() {
+      const u = pfMe();
+      return `<div class="row"><span>Nom</span><b>${mmE(u.first)} ${mmE(u.last)}</b></div><div class="row"><span>E-mail</span><b>${mmE(u.email)}</b></div><div class="row"><span>Pseudo</span><input class="lp-in" id="pf-ps" maxlength="16" value="${mmE(u.pseudo)}" style="max-width:220px"></div><button class="game-btn" style="padding:12px" onclick="pfSavePs()">Enregistrer le pseudo</button>`;
+    }
+    function pfSavePs() {
+      const u = pfMe(), v = (mmq("pf-ps").value || "").trim().slice(0, 16);
+      if (v.length < 2) { pfToast("Pseudo trop court"); return; }
+      u.pseudo = v; pfPut(u); localStorage.setItem("elite_account_data", JSON.stringify({ email: u.email, pseudo: v, firstName: u.first, lastName: u.last, isGuest: false }));
+      refreshProfileUI(); pfToast("Pseudo mis à jour");
+    }
+    function pfView(n) {
+      if (!pfMe()) return;
+      mmq("pf-title").textContent = PFT[n];
+      mmq("pf-body").innerHTML = ({ hub: pfHubH, avatar: pfAv, pass: pfPassH, quests: pfQ, shop: pfShop, stats: pfStats, prof: pfProf })[n]() + (n === "hub" ? "" : pfBack);
+      updateFocusableElements();
+    }
+    function pfHub() {
+      if (!pfMe()) { openModal("modal-guest-alert"); return; }
+      pfView("hub"); if (!mmq("modal-pf").classList.contains("active")) openModal("modal-pf");
+    }
+
+    { const _r = refreshProfileUI; refreshProfileUI = function () { _r(); pfRefresh(); }; }
+    auView(true);
+    document.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("btn-open-auth").addEventListener("click", () => auView(true));
+      const me = pfMe();
+      if (me) { localStorage.setItem("elite_account_data", JSON.stringify({ email: me.email, pseudo: me.pseudo, firstName: me.first, lastName: me.last, isGuest: false })); refreshProfileUI(); enterMainLobby(); }
+      else pfRefresh();
+    });
   </script>
 </body>
 </html>
