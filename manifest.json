@@ -1,0 +1,12 @@
+{
+  "background_color": "#ffffff",
+  "description": "defi-test",
+  "dir": "ltr",
+  "display": "standalone",
+  "name": "defi-test-",
+  "orientation": "any",
+  "scope": "/",
+  "short_name": "defi-test-",
+  "start_url": "/",
+  "theme_color": "#ffffff"
+}
