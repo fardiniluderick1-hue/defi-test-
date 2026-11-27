@@ -3485,98 +3485,206 @@
     { const a = lmStart; lmStart = function () { window.LASTG = "mm"; mmq("mm-end-t").textContent = "Fin du Mercato"; a(); }; }
     { const b = mmStart; mmStart = function () { window.LASTG = "mm"; mmq("mm-end-t").textContent = "Fin du Mercato"; b(); }; }
   </script>
-</body>
+  <!-- ===== COMPTES SUPABASE : inscription avec code, connexion, mot de passe oublié ===== -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>
-  const SUPABASE_URL = "https://lmcrascokhibxtrhvsn.supabase.co";
-  const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_d1WygFDRdFXLUQxZIvckcA_pZJ3Jcmo";
-  const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
-
-  async function inscrireCompte(email, password) {
-    const { data, error } = await supabaseClient.auth.signUp({ email, password });
-    if (error) return { ok: false, message: error.message };
-    return { ok: true, user: data.user };
-  }
-
-  async function connecterCompte(email, password) {
-    const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
-    if (error) return { ok: false, message: error.message };
-    return { ok: true, user: data.user };
-  }
-
-  async function deconnecterCompte() {
-    await supabaseClient.auth.signOut();
-  }
-</script>
   <script>
   (function () {
-    if (typeof supabaseClient === "undefined") return;
+    "use strict";
+    // Clé « publishable » : elle est faite pour être publique. Ne mets JAMAIS ici la clé « secret » / service_role.
+    const SUPABASE_URL = "https://lmcrascokhibxtrhvsn.supabase.co";
+    const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_d1WygFDRdFXLUQxZIvckcA_pZJ3Jcmo";
+    let sb = null;
+    try { sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY); } catch (e) { sb = null; }
 
-    const _origReg = window.auReg;
-    window.auReg = async function () {
-      const v = id => (mmq(id).value || "").trim();
-      const fn = v("au-fn"), ln = v("au-ln"), mail = v("au-mail").toLowerCase(), pw = mmq("au-pw").value || "";
-      if (!fn || !ln) { auMsg("Prénom et nom obligatoires."); return; }
-      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)) { auMsg("Adresse e-mail invalide."); return; }
-      if (pw.length < 6) { auMsg("Mot de passe : 6 caractères minimum."); return; }
-      if (pw !== mmq("au-pw2").value) { auMsg("Les mots de passe ne correspondent pas."); return; }
+    const AU = { mail: "", fn: "", ln: "", ps: "", view: "login", busy: false, cd: 0, iv: 0, rec: false };
+    const $ = id => document.getElementById(id);
+    const val = id => ($(id) ? $(id).value : "") || "";
+    const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    const MAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 
-      const res = await inscrireCompte(mail, pw);
-      if (!res.ok) {
-        auMsg(res.message || "Erreur lors de l'inscription Supabase.");
-        return;
-      }
+    const ERR = [
+      [/after (\d+) seconds?/i, m => "Patiente " + m[1] + " secondes avant de redemander un code."],
+      [/invalid login credentials/i, () => "E-mail ou mot de passe incorrect."],
+      [/email not confirmed/i, () => "Adresse e-mail pas encore confirmée."],
+      [/already (been )?registered/i, () => "Cet e-mail a déjà un compte."],
+      [/expired|invalid.*(token|otp|code)|(token|otp|code).*invalid/i, () => "Code invalide ou expiré."],
+      [/rate limit|too many/i, () => "Trop de demandes d'e-mails : réessaie dans quelques minutes."],
+      [/password should be at least/i, () => "Mot de passe trop court."],
+      [/different from the old|same as the old/i, () => "Le nouveau mot de passe doit être différent de l'ancien."],
+      [/failed to fetch|network/i, () => "Connexion impossible. Vérifie ta connexion internet."]
+    ];
+    function fr(e) {
+      const m = (e && e.message) || String(e || "");
+      for (const [re, f] of ERR) { const x = m.match(re); if (x) return f(x); }
+      return "Erreur : " + m;
+    }
+    function msg(t, ok) { const el = $("au-msg"); if (!el) return; el.textContent = t; el.style.color = ok ? "var(--success-green)" : ""; }
 
-      const pseudo = v("au-ps") || fn;
-      const existing = pfUsers()[mail];
-      const u = existing
-        ? Object.assign({}, existing, { first: fn, last: ln, pseudo })
-        : { email: mail, first: fn, last: ln, pseudo, salt: pfSalt(), hash: "", p: pfNew() };
+    async function run(fn) {
+      if (AU.busy) return;
+      AU.busy = true;
+      const b = $("au-go"), old = b ? b.textContent : "";
+      if (b) { b.disabled = true; b.textContent = "Patiente…"; }
+      try { await fn(); }
+      catch (e) { msg(fr(e)); }
+      finally { AU.busy = false; const c = $("au-go"); if (c && c === b) { c.disabled = false; c.textContent = old; } }
+    }
+    const noSb = () => { if (!sb) { msg("Service de comptes indisponible : vérifie ta connexion internet."); return true; } return false; };
+
+    /* ---------- Écrans ---------- */
+    const SEC = 'style="padding:10px;background:rgba(255,255,255,.08);color:var(--gold-light);border-color:var(--gold-main)"';
+    const sec = (t, fn) => `<button class="game-btn" ${SEC} onclick="${fn}">${t}</button>`;
+    const MAILIN = (ro) => `<input class="lp-in" id="au-mail" type="email" placeholder="Adresse e-mail" autocomplete="username" value="${esc(AU.mail)}" ${ro ? "readonly" : ""}>`;
+    const CODEIN = '<input class="lp-in" id="au-code" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="Code reçu par e-mail" style="text-align:center;font-size:1.2rem;letter-spacing:6px">';
+
+    function startCd(s) {
+      clearInterval(AU.iv); AU.cd = Date.now() + s * 1000;
+      const tick = () => {
+        const b = $("au-resend"); if (!b) { clearInterval(AU.iv); return; }
+        const r = Math.ceil((AU.cd - Date.now()) / 1000);
+        if (r > 0) { b.disabled = true; b.textContent = "Renvoyer le code (" + r + " s)"; }
+        else { b.disabled = false; b.textContent = "Renvoyer le code"; clearInterval(AU.iv); }
+      };
+      tick(); AU.iv = setInterval(tick, 500);
+    }
+
+    function screen(name, cd) {
+      clearInterval(AU.iv); AU.view = name;
+      const T = { login: "Connexion", register: "Créer un compte", verify: "Confirme ton e-mail", forgot: "Mot de passe oublié", reset: "Nouveau mot de passe" };
+      $("au-title").textContent = T[name];
+      const go = (t, fn) => `<button class="game-btn" id="au-go" style="padding:12px" onclick="${fn}">${t}</button>`;
+      const rs = '<button class="game-btn" id="au-resend" ' + SEC + ' onclick="auResend()">Renvoyer le code</button>';
+      let h = "";
+      if (name === "login") h = MAILIN() + '<input class="lp-in" id="au-pw" type="password" placeholder="Mot de passe" autocomplete="current-password"><div id="au-msg" class="pf-msg"></div>' + go("Se connecter", "auLogin()") + sec("Mot de passe oublié ?", "auScreen('forgot')") + sec("Créer un compte", "auScreen('register')");
+      if (name === "register") h = '<div class="lp-grid"><input class="lp-in" id="au-fn" placeholder="Prénom" autocomplete="given-name" value="' + esc(AU.fn) + '"><input class="lp-in" id="au-ln" placeholder="Nom" autocomplete="family-name" value="' + esc(AU.ln) + '"></div>' + MAILIN() + '<input class="lp-in" id="au-ps" maxlength="16" placeholder="Pseudo en jeu (facultatif)" value="' + esc(AU.ps) + '"><div class="lp-grid"><input class="lp-in" id="au-pw" type="password" placeholder="Mot de passe (6 caractères min.)" autocomplete="new-password"><input class="lp-in" id="au-pw2" type="password" placeholder="Confirmer le mot de passe" autocomplete="new-password"></div><div id="au-msg" class="pf-msg"></div>' + go("Créer mon compte", "auReg()") + sec("J'ai déjà un compte", "auScreen('login')");
+      if (name === "verify") h = '<p style="text-align:center;color:var(--silver-main);font-size:.88rem">Un code de confirmation a été envoyé à <b style="color:var(--gold-light)">' + esc(AU.mail) + '</b>.<br>Pense à regarder tes spams.</p>' + CODEIN + '<div id="au-msg" class="pf-msg"></div>' + go("Confirmer mon e-mail", "auVerify()") + rs + sec("Changer d'adresse e-mail", "auScreen('register')");
+      if (name === "forgot") h = '<p style="text-align:center;color:var(--silver-main);font-size:.88rem">Entre l\'adresse de ton compte : tu recevras un code pour choisir un nouveau mot de passe.</p>' + MAILIN() + '<div id="au-msg" class="pf-msg"></div>' + go("Envoyer le code", "auForgot()") + sec("← Retour à la connexion", "auScreen('login')");
+      if (name === "reset") h = '<p style="text-align:center;color:var(--silver-main);font-size:.88rem">Code envoyé à <b style="color:var(--gold-light)">' + esc(AU.mail) + '</b>.</p>' + CODEIN + '<input class="lp-in" id="au-pw" type="password" placeholder="Nouveau mot de passe (6 caractères min.)" autocomplete="new-password"><input class="lp-in" id="au-pw2" type="password" placeholder="Confirmer le nouveau mot de passe" autocomplete="new-password"><div id="au-msg" class="pf-msg"></div>' + go("Changer le mot de passe", "auReset()") + rs + sec("← Retour à la connexion", "auScreen('login')");
+      $("au-body").innerHTML = h;
+      if (cd) startCd(cd);
+      try { updateFocusableElements(); } catch (e) {}
+    }
+
+    /* ---------- Fin de connexion : profil de jeu local lié à l'adresse e-mail ---------- */
+    function finish(user, note) {
+      const mail = ((user && user.email) || AU.mail).toLowerCase(), md = (user && user.user_metadata) || {}, nick = mail.split("@")[0];
+      const ex = pfUsers()[mail];
+      const u = ex ? Object.assign({}, ex) : { email: mail, first: md.first || AU.fn || nick, last: md.last || AU.ln || "", pseudo: md.pseudo || AU.ps || md.first || nick, salt: pfSalt(), hash: "", p: pfNew() };
       pfPut(u);
+      AU.rec = false; AU.mail = ""; AU.fn = ""; AU.ln = ""; AU.ps = "";
       auIn(u);
-    };
+      if (note) setTimeout(() => pfToast(note), 300);
+    }
 
-    const _origLogin = window.auLogin;
-    window.auLogin = async function () {
-      const m = (mmq("au-mail").value || "").trim().toLowerCase();
-      const pw = mmq("au-pw").value || "";
-      if (!m || !pw) { auMsg("Renseigne ton e-mail et ton mot de passe."); return; }
-
-      const res = await connecterCompte(m, pw);
-      if (res.ok && res.user) {
-        const mail = (res.user.email || m).toLowerCase();
-        const nick = mail.split("@")[0];
-        const u = pfUsers()[mail] || {
-          email: mail,
-          first: nick,
-          last: "",
-          pseudo: nick,
-          salt: pfSalt(),
-          hash: "",
-          p: pfNew()
-        };
-        pfPut(u);
-        auIn(u);
-        return;
-      }
-
-      const localUser = pfUsers()[m];
-      if (localUser && localUser.hash && await pfHash(pw, localUser.salt) === localUser.hash) {
-        auIn(localUser);
-        return;
-      }
-
-      auMsg((res && res.message) || "E-mail ou mot de passe incorrect.");
-    };
-
-    document.addEventListener("DOMContentLoaded", () => {
-      const logoutBtn = document.getElementById("nav-btn-logout");
-      if (logoutBtn) {
-        logoutBtn.addEventListener("click", () => {
-          deconnecterCompte().catch(() => {});
-        });
-      }
+    /* ---------- Actions ---------- */
+    window.auReg = () => run(async () => {
+      const fn = val("au-fn").trim(), ln = val("au-ln").trim(), mail = val("au-mail").trim().toLowerCase(), pw = val("au-pw"), ps = val("au-ps").trim();
+      AU.fn = fn; AU.ln = ln; AU.ps = ps; AU.mail = mail;
+      if (!fn || !ln) { msg("Prénom et nom obligatoires."); return; }
+      if (!MAIL_RE.test(mail)) { msg("Adresse e-mail invalide."); return; }
+      if (pw.length < 6) { msg("Mot de passe : 6 caractères minimum."); return; }
+      if (pw !== val("au-pw2")) { msg("Les mots de passe ne correspondent pas."); return; }
+      if (noSb()) return;
+      const { data, error } = await sb.auth.signUp({ email: mail, password: pw, options: { data: { first: fn, last: ln, pseudo: ps || fn } } });
+      if (error) { msg(fr(error)); return; }
+      const u = data && data.user;
+      if (u && Array.isArray(u.identities) && u.identities.length === 0) { msg("Cet e-mail a déjà un compte. Connecte-toi, ou utilise « Mot de passe oublié »."); return; }
+      if (data && data.session) { finish(data.user); return; } // confirmation par e-mail désactivée côté Supabase
+      screen("verify", 60); msg("Code envoyé !", true);
     });
+
+    window.auVerify = () => run(async () => {
+      const code = val("au-code").replace(/\s/g, "");
+      if (!/^\d{6,10}$/.test(code)) { msg("Entre le code reçu par e-mail (chiffres uniquement)."); return; }
+      if (noSb()) return;
+      const { data, error } = await sb.auth.verifyOtp({ email: AU.mail, token: code, type: "signup" });
+      if (error) { msg(fr(error)); return; }
+      finish(data.user || (data.session && data.session.user), "✅ E-mail confirmé !");
+    });
+
+    window.auResend = () => run(async () => {
+      if (noSb()) return;
+      const r = AU.view === "verify" ? await sb.auth.resend({ type: "signup", email: AU.mail }) : await sb.auth.resetPasswordForEmail(AU.mail);
+      if (r.error) { msg(fr(r.error)); return; }
+      msg("Nouveau code envoyé.", true); startCd(60);
+    });
+
+    window.auLogin = () => run(async () => {
+      const mail = val("au-mail").trim().toLowerCase(), pw = val("au-pw");
+      AU.mail = mail;
+      if (!mail || !pw) { msg("Renseigne ton e-mail et ton mot de passe."); return; }
+      if (sb) {
+        const { data, error } = await sb.auth.signInWithPassword({ email: mail, password: pw });
+        if (!error && data && data.user) { finish(data.user); return; }
+        if (error && /not confirmed/i.test(error.message)) {
+          const r = await sb.auth.resend({ type: "signup", email: mail });
+          screen("verify", 60); msg(r.error ? fr(r.error) : "Ton e-mail n'est pas encore confirmé : un nouveau code vient d'être envoyé.", !r.error); return;
+        }
+        // Anciens comptes créés avant Supabase (stockés seulement sur cet appareil)
+        const lu = pfUsers()[mail];
+        if (lu && lu.hash && await pfHash(pw, lu.salt) === lu.hash) { finish(lu); return; }
+        msg(fr(error)); return;
+      }
+      const lu = pfUsers()[mail];
+      if (lu && lu.hash && await pfHash(pw, lu.salt) === lu.hash) { finish(lu); return; }
+      msg("Service de comptes indisponible : vérifie ta connexion internet.");
+    });
+
+    window.auForgot = () => run(async () => {
+      const mail = val("au-mail").trim().toLowerCase();
+      AU.mail = mail;
+      if (!MAIL_RE.test(mail)) { msg("Adresse e-mail invalide."); return; }
+      if (noSb()) return;
+      const { error } = await sb.auth.resetPasswordForEmail(mail);
+      if (error) { msg(fr(error)); return; }
+      AU.rec = false; screen("reset", 60); msg("Si un compte existe pour cette adresse, un code vient d'être envoyé.", true);
+    });
+
+    window.auReset = () => run(async () => {
+      const code = val("au-code").replace(/\s/g, ""), p1 = val("au-pw"), p2 = val("au-pw2");
+      if (!AU.rec && !/^\d{6,10}$/.test(code)) { msg("Entre le code reçu par e-mail (chiffres uniquement)."); return; }
+      if (p1.length < 6) { msg("Mot de passe : 6 caractères minimum."); return; }
+      if (p1 !== p2) { msg("Les mots de passe ne correspondent pas."); return; }
+      if (noSb()) return;
+      if (!AU.rec) {
+        const v = await sb.auth.verifyOtp({ email: AU.mail, token: code, type: "recovery" });
+        if (v.error) { msg(fr(v.error)); return; }
+        AU.rec = true; // le code est consommé : en cas d'échec ci-dessous, on ne le redemande pas
+      }
+      const up = await sb.auth.updateUser({ password: p1 });
+      if (up.error) { msg(fr(up.error) + " (le code est déjà validé, change simplement le mot de passe)"); return; }
+      finish(up.data.user, "🔑 Mot de passe modifié !");
+    });
+
+    window.auScreen = screen;
+    window.auView = login => screen(login === false ? "register" : "login");
+
+    $("au-body").addEventListener("keydown", e => {
+      if (e.key !== "Enter") return;
+      const b = $("au-go"); if (b && !b.disabled) { e.preventDefault(); b.click(); }
+    });
+
+    // Déconnexion Supabase seulement si la déconnexion du jeu a vraiment eu lieu (pas si on annule la confirmation)
+    const lo = $("nav-btn-logout");
+    if (lo) lo.addEventListener("click", () => setTimeout(() => { if (sb && !localStorage.getItem("elite_session")) sb.auth.signOut().catch(() => {}); }, 0));
+
+    screen("login");
+
+    /* ---------- Correctif : le son des Tirs au but ne jouait jamais (variables inexistantes) ---------- */
+    window.pkSnd = function (res) {
+      if (!sfxEnabled) return;
+      try {
+        initAudio();
+        const t0 = audioCtx.currentTime, goal = res === "goal", len = goal ? .3 : res === "save" ? .25 : .4;
+        (goal ? [[523, 0, "triangle"], [659, .08, "triangle"], [784, .16, "triangle"]] : res === "save" ? [[180, 0, "sawtooth"]] : [[300, 0, "sine"]]).forEach(([f, d, ty]) => {
+          const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+          o.type = ty; o.frequency.value = f;
+          g.gain.setValueAtTime(Math.max(sfxVol * 1.5, 0.0002), t0 + d); g.gain.exponentialRampToValueAtTime(0.0001, t0 + d + len);
+          o.connect(g); g.connect(audioCtx.destination); o.start(t0 + d); o.stop(t0 + d + len + .05);
+        });
+      } catch (e) {}
+    };
   })();
-</script>
+  </script>
+</body>
 </html>
