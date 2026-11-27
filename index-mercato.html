@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>L'Élite des Enchères - Édition Légendaire Ultime</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -553,6 +553,100 @@
     .pf-bar i{display:block;height:100%;background:var(--gold-main);transition:width .4s}
     #pf-tt{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9999;background:#0d0d14;border:1px solid var(--gold-main);padding:10px 16px;border-radius:10px;font-size:.82rem;opacity:0;pointer-events:none;transition:.3s;max-width:90vw;text-align:center}
     #pf-tt.on{opacity:1}
+      /* ===== v3 : tours clairs, modes, passe défilant, mode léger ===== */
+    .mm-turn{width:100%;padding:10px 14px;border-radius:12px;background:rgba(var(--gold-rgb),.15);border:1px solid var(--gold-main);font-weight:800;color:var(--gold-light);font-size:1rem;text-align:center}
+    .mm-ord{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+    .mm-chip{padding:3px 10px;border-radius:20px;border:1px solid rgba(255,255,255,.2);font-size:.72rem;color:var(--silver-main)}
+    .mm-chip.on{background:var(--gold-main);color:#09090b;font-weight:800;border-color:var(--gold-light)}
+    .mm-chip.out{opacity:.4;text-decoration:line-through}
+    .mm-passov{position:absolute;inset:0;z-index:20;background:rgba(8,8,14,.99);display:none;flex-direction:column;align-items:center;justify-content:center;gap:24px;border-radius:24px;text-align:center;padding:20px}
+    .opt-btn.dis,.opt-btn:disabled{opacity:.3;cursor:not-allowed;filter:grayscale(1)}
+    .settings-row.dis{opacity:.5}
+    .pf-track{display:flex;gap:10px;overflow-x:auto;padding:10px 4px;scroll-snap-type:x mandatory}
+    .pf-lv{flex:0 0 118px;scroll-snap-align:center;display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 8px;border-radius:16px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.03);text-align:center}
+    .pf-lv b{font-family:'Cinzel',serif;color:var(--gold-light);font-size:1.2rem}
+    .pf-lv .pf-ic{font-size:1.8rem}.pf-lv small{color:var(--silver-main);font-size:.7rem;min-height:2.2em}
+    .pf-lv.ok{border-color:rgba(var(--gold-rgb),.5)}.pf-lv.big{border-color:var(--gold-main);background:rgba(var(--gold-rgb),.08)}
+    .pf-lv.cur{border-color:var(--gold-light);box-shadow:0 0 18px rgba(var(--gold-rgb),.55)}
+    @media(max-width:700px) and (orientation:portrait){.pf-track{flex-direction:column;overflow-y:auto;overflow-x:hidden;max-height:52vh;scroll-snap-type:y mandatory}.pf-lv{flex:none;flex-direction:row;justify-content:space-between;text-align:left}.pf-lv small{flex:1;min-height:0}}
+    /* Interface légère (mobile) : pas de flou, de particules ni d'animations continues */
+    body.lite .animated-bg,body.lite #cinematic-vignette,body.lite .gold-frame-top,body.lite .gold-frame-bottom,body.lite .light-orb,body.lite .sparkle-particle,body.lite .mouse-sparkle{display:none!important}
+    body.lite .modal-box-xxl,body.lite .metal,body.lite .mm-card.r-L .fr:after,body.lite .loader-bar{animation:none!important}
+    body.lite .metal{background:none!important;-webkit-text-fill-color:var(--gold-light)!important;color:var(--gold-light)}
+    body.lite *{backdrop-filter:none!important}
+    body.lite .game-modal{background:rgba(5,5,8,.94)}
+    body.lite.modal-open #main-menu,body.lite.modal-open .sidebar{filter:none!important;opacity:.15}
+    body.lite #app-viewport{transform:none!important}
+    body.lite .sidebar{width:210px}body.lite .hero-block.shifted{transform:translateX(105px)}
+    body.lite .modal-box-xxl{width:98vw;height:94vh;padding:14px 16px}
+      /* ===== v4 : univers, thèmes Undercover ===== */
+    .opt-btn.dim{opacity:.45}
+    .uc-cats{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+      /* ===== v5 : plein écran, onglets, passe à 3 niveaux ===== */
+    .game-modal{padding:0!important}
+    .mm-box{width:100vw!important;max-width:none!important;height:100dvh;max-height:100dvh!important;border-radius:0!important;border-width:0!important;padding:max(14px,env(safe-area-inset-top)) clamp(12px,4vw,48px) max(14px,env(safe-area-inset-bottom))!important;overflow:auto;box-shadow:none!important}
+    .mm-box>*{width:100%;max-width:1100px;margin-left:auto;margin-right:auto;flex-shrink:0}
+    .modal-box-xxl{width:100vw!important;height:100dvh!important;max-height:none!important;border-radius:0!important;border-width:0!important}
+    .mm-tiles{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+    .pf-tabs{display:flex;gap:6px;overflow-x:auto;padding:6px 0;position:sticky;top:0;z-index:3;background:rgba(14,14,22,.98)}
+    .pf-tabs .opt-btn{white-space:nowrap;flex-shrink:0}
+    .pf-lv{flex:0 0 156px}
+    .pf-rw{display:flex;justify-content:space-between;align-items:center;gap:4px;font-size:.66rem;border-radius:8px;padding:5px 6px;width:100%;text-align:left}
+    .pf-rw.free{background:rgba(255,255,255,.06)}
+    .pf-rw.prem{background:rgba(52,152,219,.2);border:1px solid #3498db}
+    .pf-rw.ult{background:rgba(241,196,15,.18);border:1px solid #f1c40f}
+    .pf-rw.lk{opacity:.5}
+    @media(max-width:700px) and (orientation:portrait){.pf-lv{flex-direction:column;align-items:stretch}}
+      /* ===== v6 : écran de démarrage, qualité graphique, fond animé des modes ===== */
+    .modal-box-xxl{animation-duration:6s!important}
+    #sg{position:fixed;inset:0;z-index:9500;background:radial-gradient(circle at 50% 40%,rgba(var(--gold-rgb),.2),#070709 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;text-align:center;padding:20px}
+    #sg .sg-t{font-family:'Cinzel',serif;font-weight:800;font-size:clamp(1.6rem,6vw,3rem);color:var(--gold-light);text-shadow:0 0 30px rgba(var(--gold-rgb),.6);letter-spacing:3px}
+    #sg small{color:var(--silver-main);max-width:440px;line-height:1.5}
+    #rot2{display:none;position:fixed;inset:0;z-index:9400;background:#070709;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;padding:30px}
+    @media(orientation:portrait) and (pointer:coarse){#rot2:not(.no){display:flex}}
+    #mode-bg{position:fixed;inset:0;z-index:2;pointer-events:none;overflow:hidden;display:flex;flex-direction:column;justify-content:space-around;-webkit-mask-image:radial-gradient(ellipse 48% 40% at 50% 48%,rgba(0,0,0,.08),#000 100%);mask-image:radial-gradient(ellipse 48% 40% at 50% 48%,rgba(0,0,0,.08),#000 100%)}
+    .mb-row{display:flex;gap:18px;width:max-content;animation:mbL 60s linear infinite;padding:6px 0}
+    .mb-row:nth-child(2){animation-name:mbR;animation-duration:80s}.mb-row:nth-child(3){animation-duration:70s}.mb-row:nth-child(4){animation-name:mbR;animation-duration:95s}
+    @keyframes mbL{to{transform:translateX(-50%)}}@keyframes mbR{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+    .mb-t{width:170px;height:104px;border-radius:18px;border:1px solid rgba(var(--gold-rgb),.35);background:linear-gradient(145deg,rgba(var(--gold-rgb),.12),rgba(255,255,255,.02));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:var(--gold-light);font:700 .78rem Montserrat,sans-serif;letter-spacing:1px;text-transform:uppercase;opacity:.45}
+    .mb-t i{font-style:normal;font-size:2rem}
+    body.qlv-2 .mb-t,body.qlv-3 .mb-t{box-shadow:0 0 26px rgba(var(--gold-rgb),.28);opacity:.55}
+    body.qlv-1 .mb-row{animation-duration:150s!important}
+    body.qlv-0 #mode-bg,body.qlv-0 #rays{display:none}
+    body.modal-open #mode-bg .mb-row,body.paused #mode-bg .mb-row,body.modal-open #rays,body.paused #rays,body.modal-open #rays:after{animation-play-state:paused}
+    #rays{position:fixed;inset:-30%;z-index:2;pointer-events:none;mix-blend-mode:screen;display:none;background:conic-gradient(from 0deg,transparent 0 30deg,rgba(var(--gold-rgb),.14) 40deg,transparent 55deg 120deg,rgba(var(--gold-rgb),.1) 135deg,transparent 150deg 220deg,rgba(var(--gold-rgb),.12) 235deg,transparent 250deg);animation:spin 70s linear infinite}
+    body.qlv-2 #rays,body.qlv-3 #rays{display:block}
+    body.qlv-3 #rays:after{content:"";position:absolute;inset:0;background:conic-gradient(from 90deg,transparent 0 60deg,rgba(255,255,255,.06) 75deg,transparent 90deg 200deg);animation:spin 45s linear infinite reverse}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    #q-bar{position:fixed;left:50%;bottom:max(10px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:60;display:flex;gap:6px;align-items:center;padding:6px 10px;border-radius:30px;background:rgba(10,10,15,.82);border:1px solid rgba(var(--gold-rgb),.4);font-size:.7rem;color:var(--silver-main);white-space:nowrap}
+    #q-bar button{padding:5px 10px;border-radius:14px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);color:var(--silver-main);font:600 .68rem Montserrat,sans-serif;cursor:pointer}
+    #q-bar button.on{background:var(--gold-main);color:#09090b;border-color:var(--gold-light);font-weight:800}
+    body.modal-open #q-bar{display:none}
+    body.qlv-1 .game-modal,body.qlv-0 .game-modal{backdrop-filter:none!important;background:rgba(5,5,8,.92)}
+    body.qlv-1 .light-orb{filter:none;opacity:.22}
+      /* ===== v7 : anti-clignotement, tirs au but ===== */
+    *{-webkit-tap-highlight-color:transparent}
+    html,body{touch-action:manipulation;overscroll-behavior:none}
+    #q-bar{display:none!important}
+    .modal-box-xxl{animation:none!important}
+    .light-orb{filter:none!important}
+    .metal{animation:none!important}
+    body.qlv-3 .metal{animation:shineText 8s linear infinite!important}
+    body.modal-open #main-menu,body.modal-open .sidebar{filter:none!important;opacity:.18!important}
+    #rays{mix-blend-mode:normal!important;will-change:transform;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+    .mb-row{will-change:transform;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+    .pk-grid{display:grid;grid-template-columns:260px 1fr;gap:14px;flex:1;overflow:auto;min-height:0}
+    @media(max-width:900px) and (orientation:portrait){.pk-grid{grid-template-columns:1fr}}
+    @media(max-height:520px){.pk-grid{grid-template-columns:200px 1fr;gap:8px}}
+    .pk-goal{position:relative;width:min(620px,96%);aspect-ratio:2/1.15;border-radius:16px;border:3px solid rgba(255,255,255,.85);background:linear-gradient(#2e7d32,#1b5e20);overflow:hidden;margin:6px auto}
+    .pk-net{position:absolute;left:9%;right:9%;top:8%;bottom:30%;display:grid;grid-template-columns:repeat(3,1fr);gap:3px;border:5px solid #fff;border-bottom:0;background:repeating-linear-gradient(45deg,rgba(255,255,255,.1) 0 6px,transparent 6px 12px)}
+    .pk-cell{border:1px dashed rgba(255,255,255,.4);background:transparent;color:#fff;font-size:1.5rem;cursor:pointer;transition:background .2s}
+    .pk-cell:hover:not(:disabled){background:rgba(255,255,255,.15)}
+    .pk-cell.sel{background:rgba(var(--gold-rgb),.45);border-color:var(--gold-light)}
+    .pk-ball,.pk-keeper{position:absolute;transform:translate(-50%,-50%);transition:left .55s cubic-bezier(.2,.8,.3,1),top .55s cubic-bezier(.2,.8,.3,1);pointer-events:none}
+    .pk-ball{left:50%;top:88%;font-size:1.8rem}.pk-keeper{left:50%;top:38%;font-size:2.4rem}
+    .pk-res{position:absolute;left:0;right:0;bottom:5%;text-align:center;font:800 1.6rem Cinzel,serif;color:#fff;text-shadow:0 2px 12px #000;opacity:0;transition:opacity .3s}
+    .pk-res.on{opacity:1}
   </style>
 </head>
 <body>
@@ -1146,11 +1240,11 @@
     <div id="mm-cfg-body" style="display:flex;flex-direction:column;gap:12px"></div>
     <button class="game-btn" style="width:100%;padding:14px" onclick="mmStart()">Lancer le Mercato 🚀</button></div></div>
 
-  <div class="game-modal" id="modal-mm"><div class="modal-box-xxl mm-main">
+  <div class="game-modal" id="modal-mm"><div class="modal-box-xxl mm-main"><div id="mm-pass" class="mm-passov"></div>
     <div class="modal-header"><h2 class="modal-title">Mercato Royal</h2><span id="mm-rnd" class="mm-tag"></span><button class="modal-close" onclick="mmQuit()">✕</button></div>
     <div class="mm-grid" id="mm-grid">
       <div class="mm-pan"><div style="display:flex;justify-content:space-between;align-items:center"><span class="mm-h" id="mm-lt">Votre équipe</span><b id="mm-cap" style="color:var(--success-green);font-size:1.15rem"></b></div><div id="mm-slots" class="mm-slots"></div></div>
-      <div class="mm-pan mm-c"><div id="mm-card" class="mm-stage"></div><button class="game-btn" id="mm-view" style="display:none">🔍 Voir le joueur</button><div id="mm-price" class="mm-price"></div><div id="mm-act" class="mm-act"></div><div id="mm-log" class="mm-log"></div></div>
+      <div class="mm-pan mm-c"><div id="mm-turn" class="mm-turn"></div><div id="mm-ord" class="mm-ord"></div><div id="mm-card" class="mm-stage"></div><button class="game-btn" id="mm-view" style="display:none">🔍 Voir le joueur</button><div id="mm-price" class="mm-price"></div><div id="mm-act" class="mm-act"></div><div id="mm-log" class="mm-log"></div></div>
       <div class="mm-pan"><span class="mm-h" id="mm-rt">Adversaires IA</span><div id="mm-ais" style="display:flex;flex-direction:column;gap:8px"></div></div>
     </div></div></div>
 
@@ -1159,7 +1253,7 @@
     <div id="mm-det" class="mm-det"></div></div></div>
 
   <div class="game-modal" id="modal-mm-end"><div class="mm-box">
-    <div class="modal-header"><h2 class="modal-title">Fin du Mercato</h2></div>
+    <div class="modal-header"><h2 class="modal-title" id="mm-end-t">Fin du Mercato</h2></div>
     <div id="mm-end" style="display:flex;flex-direction:column;gap:10px"></div>
     <div style="display:flex;gap:10px"><button class="game-btn" style="flex:1;padding:12px" onclick="mmReplay()">Rejouer</button><button class="game-btn" style="flex:1;padding:12px" onclick="closeModal('modal-mm-end')">Fermer</button></div></div></div>
 
@@ -1167,6 +1261,7 @@
     <div class="modal-header"><h2 class="modal-title">Multijoueur local — Choisis ton jeu</h2><button class="modal-close" onclick="closeModal('modal-local')">✕</button></div>
     <div class="mm-tiles">
       <button class="mm-tile" onclick="lpOpen('uc')"><div class="ic">🕵️</div><h3>Undercover</h3><p>Trouvez l'intrus parmi vous : Mr White, Ange, Joker… 3 à 12 joueurs.</p></button>
+      <button class="mm-tile" onclick="lpOpen('pk')"><div class="ic">🥅</div><h3>Tirs au but</h3><p>Tireur contre gardien, à tour de rôle : choisis ton coin et ta puissance. 2 à 4 joueurs.</p></button>
       <button class="mm-tile" onclick="lpOpen('mm')"><div class="ic">⚽</div><h3>Mercato Royal</h3><p>Enchères entre amis, équipes 5 vs 5 ou 11 vs 11, entièrement paramétrable. 2 à 4 joueurs.</p></button>
     </div></div></div>
 
@@ -1190,7 +1285,21 @@
     <div id="pf-body" style="display:flex;flex-direction:column;gap:12px"></div></div></div>
   <div id="pf-tt"></div>
 
+
+  <!-- ===== v6 : écran de démarrage, rotation, barre de qualité ===== -->
+  <div id="sg"><div class="sg-t">L'ÉLITE DES ENCHÈRES</div><button class="game-btn" id="sg-b" style="padding:16px 34px;font-size:1rem" onclick="sgGo()">▶ Appuie pour jouer</button><small id="sg-h"></small></div>
+  <div id="rot2"><div style="font-size:3rem">📱↻</div><h2 class="metal" style="font-size:1.2rem">Tourne ton téléphone</h2><p style="color:var(--silver-main);font-size:.85rem">Le jeu est conçu pour le mode paysage.</p><button class="game-btn alt" onclick="this.parentElement.classList.add('no')">Continuer en portrait</button></div>
+  
+
+
+  <!-- ===== v7 : Tirs au but ===== -->
+  <div class="game-modal" id="modal-pk"><div class="modal-box-xxl mm-main"><div id="pk-pass" class="mm-passov"></div>
+    <div class="modal-header"><h2 class="modal-title">Tirs au but</h2><span id="pk-rnd" class="mm-tag"></span><button class="modal-close" onclick="pkQuit()">✕</button></div>
+    <div class="pk-grid"><div class="mm-pan" id="pk-sc"></div><div class="mm-pan mm-c"><div id="pk-turn" class="mm-turn"></div><div id="pk-goal" class="pk-goal"></div><div id="pk-act" class="mm-act"></div><div id="pk-log" class="mm-log"></div></div></div>
+  </div></div>
+
   <script>
+    try { localStorage.setItem("__t", "1"); localStorage.removeItem("__t"); } catch (e) { const __m = {}; Object.defineProperty(window, "localStorage", { value: { getItem: k => (k in __m ? __m[k] : null), setItem: (k, v) => { __m[k] = String(v); }, removeItem: k => { delete __m[k]; }, clear() { for (const k in __m) delete __m[k]; } } }); }
     const i18n = {
       fr: {
         title: "L'Élite des Enchères",
@@ -2014,15 +2123,15 @@
 
     function mmCard(p, r) {
       let h = 0; for (const ch of p.n) h = (h * 31 + ch.charCodeAt(0)) % 97;
-      const st = MM_OFF[p.p].map((o, i) => Math.max(30, Math.min(99, p.o + o + ((h * (i + 3)) % 7) - 3)));
-      return { n: p.n, p: p.p, o: p.o, c: p.c, r, st, v: Math.max(5, Math.round(Math.pow(p.o - 65, 1.7) / 4)) };
+      const st = [MM_OFF, MM_OFFC, MM_OFFM][UK(p.u)][p.p].map((o, i) => Math.max(30, Math.min(99, p.o + o + ((h * (i + 3)) % 7) - 3)));
+      return { n: p.n, p: p.p, o: p.o, c: p.c, u: p.u, r, st, v: Math.max(5, Math.round(Math.pow(p.o - 65, 1.7) / 4)) };
     }
     function mmDeck() {
       const w = { n: [60, 25, 11, 4], g: [35, 35, 20, 10], e: [15, 30, 35, 20] }[MC.rar], ks = ["C", "R", "E", "L"], used = new Set(), d = [];
       for (let i = 0; i < MC.rounds; i++) {
         let x = Math.random() * 100, k = 0;
         while (k < 3 && x >= w[k]) { x -= w[k]; k++; }
-        const r = ks[k], pool = MM_DB.filter(p => p.o >= MM_R[r].min && p.o <= MM_R[r].max && !used.has(p.n) && (MC.db === "all" || (MC.db === "leg") === !!p.l)), src = pool.length ? pool : MM_DB, p = src[Math.floor(Math.random() * src.length)];
+        const r = ks[k], pool = MM_DB.filter(p => p.o >= MM_R[r].min && p.o <= MM_R[r].max && !used.has(p.n) && MC.uni.includes(p.u) && (p.u !== "foot" || MC.db === "all" || (MC.db === "leg") === !!p.l)), src = pool.length ? pool : MM_DB.filter(p => MC.uni.includes(p.u)), p = src[Math.floor(Math.random() * src.length)];
         used.add(p.n); d.push(mmCard(p, r));
       }
       return d;
@@ -2030,7 +2139,7 @@
     function mmCardHTML(c, down, cls) {
       const R = MM_R[c.r], ph = MM_PHOTOS[c.n], ini = c.n.split(" ").map(x => x[0]).slice(0, 2).join("");
       const img = c.n === "???" ? "" : `<img class="pimg" data-n="${mmE(c.n)}" alt="">`;
-      return `<div class="mm-card r-${c.r} ${down ? "down" : ""} ${cls || ""}" style="--rc:${R.c}"><div class="in"><div class="bk">?</div><div class="fr"><div class="top"><b>${c.o}</b><span>${MM_PL[c.p]}</span></div><div class="ph"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 22c0-5 4-8 8-8s8 3 8 8z"/></svg><em>${mmE(ini)}</em>${img}</div><div class="nm">${mmE(c.n)}</div><div class="rn">${R.n}</div><div class="sts">${c.st.map((v, i) => `<span>${MM_SL[i]} <b>${v}</b></span>`).join("")}</div></div></div></div>`;
+      return `<div class="mm-card r-${c.r} ${down ? "down" : ""} ${cls || ""}" style="--rc:${R.c}"><div class="in"><div class="bk">?</div><div class="fr"><div class="top"><b>${c.o}</b><span>${plab(c)}</span></div><div class="ph"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 22c0-5 4-8 8-8s8 3 8 8z"/></svg><em>${mmE(ini)}</em>${img}</div><div class="nm">${mmE(c.n)}</div><div class="rn">${R.n}</div><div class="sts">${c.st.map((v, i) => `<span>${slab(c)[i]} <b>${v}</b></span>`).join("")}</div></div></div></div>`;
     }
 
     function mmStart() {
@@ -2156,8 +2265,8 @@
     function mmDetail(i) {
       const c = MMR[i];
       mmq("mm-det").innerHTML = mmCardHTML(c, false, "big") + `<div style="flex:1;min-width:190px;display:flex;flex-direction:column;gap:8px">`
-        + c.st.map((v, k) => `<div><small>${MM_SL[k]} ${v}</small><div class="mm-bar"><i style="width:${v}%"></i></div></div>`).join("")
-        + `<div class="settings-desc">Rareté : ${MM_R[c.r].n} · Poste : ${MM_PL[c.p]} · Note : ${c.o}${c.c && NAT[c.c] ? " · " + NAT[c.c][0] + " " + NAT[c.c][1] : ""}${c.l ? " · Légende ⭐" : ""}</div><div class="settings-desc">Valeur estimée : ${c.v} M€${c.paid ? " · Payé : " + c.paid + " M€" : ""}</div></div>`;
+        + c.st.map((v, k) => `<div><small>${slab(c)[k]} ${v}</small><div class="mm-bar"><i style="width:${v}%"></i></div></div>`).join("")
+        + `<div class="settings-desc">Rareté : ${MM_R[c.r].n} · Poste : ${plab(c)} · Note : ${c.o}${NAT[c.c] ? " · " + NAT[c.c][0] + " " + NAT[c.c][1] : (c.u && c.u !== "foot" ? " · " + c.c : "")}${c.l ? " · Légende ⭐" : ""}</div><div class="settings-desc">Valeur estimée : ${c.v} M€${c.paid ? " · Payé : " + c.paid + " M€" : ""}</div></div>`;
       openModal("modal-mm-detail");
     }
     function mmQuit() { if (M) M.dead = true; closeModal("modal-mm"); }
@@ -2220,7 +2329,7 @@
       const n = LP.names.length;
       let u = UCC.u === "auto" ? (n >= 9 ? 3 : n >= 6 ? 2 : 1) : +UCC.u, mw = UCC.mw && n >= 4 ? 1 : 0, an = UCC.ange && n >= 5 ? 1 : 0, jk = UCC.joker && n >= 6 ? 1 : 0;
       while (n - u - mw - an - jk < 1) { if (jk) jk = 0; else if (an) an = 0; else if (mw) mw = 0; else u--; }
-      const pool = (UCC.cat === "mix" ? Object.values(UCW).join(";") : UCW[UCC.cat]).split(";").map(s => s.split("/"));
+      const pool = ucPool();
       const pr = pool[Math.floor(Math.random() * pool.length)], sw = Math.random() < .5, cw = pr[sw ? 1 : 0], uw = pr[sw ? 0 : 1];
       const other = shuf(pool.filter(p => p !== pr))[0][0];
       const roles = shuf([].concat(Array(u).fill("und"), mw ? ["mw"] : [], an ? ["ange"] : [], jk ? ["joker"] : [], Array(n - u - mw - an - jk).fill("civ")));
@@ -2645,6 +2754,736 @@
       if (me) { localStorage.setItem("elite_account_data", JSON.stringify({ email: me.email, pseudo: me.pseudo, firstName: me.first, lastName: me.last, isGuest: false })); refreshProfileUI(); enterMainLobby(); }
       else pfRefresh();
     });
+  
+    /* ===== v3 : base de joueurs agrandie ===== */
+    Object.assign(NAT, { GH: ["🇬🇭", "Ghana"], SC: ["🇬🇧", "Écosse"], WL: ["🇬🇧", "Pays de Galles"], CO: ["🇨🇴", "Colombie"], EC: ["🇪🇨", "Équateur"], AT: ["🇦🇹", "Autriche"], TR: ["🇹🇷", "Turquie"], US: ["🇺🇸", "États-Unis"], RS: ["🇷🇸", "Serbie"], CZ: ["🇨🇿", "Tchéquie"], GN: ["🇬🇳", "Guinée"], DZ: ["🇩🇿", "Algérie"], MX: ["🇲🇽", "Mexique"], IR: ["🇮🇷", "Iran"], BA: ["🇧🇦", "Bosnie"] });
+    MM_DB.push(...("Bruno Guimarães|M|85|BR;Gabriel Jesus|A|80|BR;Gabriel Martinelli|A|82|BR;Leandro Trossard|A|79|BE;Kai Havertz|A|82|DE;Thomas Partey|M|80|GH;Ollie Watkins|A|82|EN;Anthony Gordon|A|80|EN;Jarrod Bowen|A|80|EN;Morgan Gibbs-White|M|79|EN;Dejan Kulusevski|M|80|SE;James Maddison|M|80|EN;Richarlison|A|78|BR;Rúben Neves|M|80|PT;João Palhinha|M|80|PT;Pedro Porro|D|80|ES;Andrew Robertson|D|82|SC;Luis Díaz|A|83|CO;Darwin Núñez|A|80|UY;Cody Gakpo|A|81|NL;Diogo Jota|A|83|PT;Moisés Caicedo|M|82|EC;Nicolas Jackson|A|79|SN;Christopher Nkunku|A|82|FR;Reece James|D|82|EN;Wesley Fofana|D|79|FR;Ederson|G|86|BR;Nathan Aké|D|82|NL;Manuel Akanji|D|83|CH;John Stones|D|83|EN;Jérémy Doku|A|81|BE;Savinho|A|80|BR;Mateo Kovačić|M|82|HR;"
+    + "Raphinha|A|85|BR;Frenkie de Jong|M|85|NL;Gavi|M|83|ES;Ronald Araújo|D|85|UY;Iñigo Martínez|D|82|ES;Fermín López|M|80|ES;Ferran Torres|A|79|ES;Éder Militão|D|85|BR;David Alaba|D|82|AT;Arda Güler|M|80|TR;Koke|M|80|ES;Marcos Llorente|M|82|ES;Rodrigo De Paul|M|82|AR;Nahuel Molina|D|79|AR;Iago Aspas|A|78|ES;Alexander Sørloth|A|80|NO;"
+    + "Hakan Çalhanoğlu|M|85|TR;Federico Dimarco|D|82|IT;Denzel Dumfries|D|80|NL;Christian Pulisic|A|82|US;Tijjani Reijnders|M|82|NL;Paulo Dybala|A|83|AR;Lorenzo Pellegrini|M|80|IT;Romelu Lukaku|A|82|BE;Scott McTominay|M|82|SC;Federico Chiesa|A|80|IT;Dušan Vlahović|A|82|RS;Gleison Bremer|D|84|BR;Kenan Yıldız|A|80|TR;Teun Koopmeiners|M|82|NL;Ademola Lookman|A|82|NG;Mateo Retegui|A|80|IT;Alex Meret|G|80|IT;Wojciech Szczęsny|G|80|PL;"
+    + "Leroy Sané|A|83|DE;Serge Gnabry|A|80|DE;Kim Min-jae|D|83|KR;Leon Goretzka|M|81|DE;Granit Xhaka|M|83|CH;Jeremie Frimpong|D|82|NL;Alejandro Grimaldo|D|84|ES;Victor Boniface|A|80|NG;Patrik Schick|A|82|CZ;Xavi Simons|M|83|NL;Serhou Guirassy|A|82|GN;Julian Brandt|M|81|DE;Nico Schlotterbeck|D|82|DE;Jonathan Tah|D|82|DE;İlkay Gündoğan|M|82|DE;Oliver Baumann|G|80|DE;"
+    + "Vitinha|M|84|PT;João Neves|M|83|PT;Nuno Mendes|D|84|PT;Willian Pacho|D|82|EC;Désiré Doué|A|82|FR;Lucas Hernandez|D|82|FR;Gonçalo Ramos|A|80|PT;Mason Greenwood|A|80|EN;André-Frank Zambo Anguissa|M|82|CM;Georges Mikautadze|A|80|GE;Jean-Philippe Mateta|A|80|FR;Eberechi Eze|M|82|EN;Pierre-Emile Højbjerg|M|80|DK;"
+    + "Sadio Mané|A|86|SN;Riyad Mahrez|A|84|DZ;Christian Eriksen|M|82|DK;Rasmus Højlund|A|79|DK;Sergej Milinković-Savić|M|83|RS;Aleksandar Mitrović|A|80|RS;Mohammed Kudus|A|81|GH;André Onana|G|82|CM;Hirving Lozano|A|79|MX;Raúl Jiménez|A|79|MX;Mehdi Taremi|A|80|IR;Youssef En-Nesyri|A|79|MA;Noussair Mazraoui|D|80|MA;Edin Džeko|A|80|BA;Luis Suárez|A|85|UY;Edinson Cavani|A|85|UY;Ángel Di María|A|85|AR;Thomas Müller|A|86|DE;Sergio Busquets|M|84|ES;Thiago Silva|D|85|BR;David de Gea|G|84|ES;James Rodríguez|M|82|CO;Miralem Pjanić|M|80|BA;"
+    + "Philipp Lahm|D|88|DE|L;Bastian Schweinsteiger|M|87|DE|L;Miroslav Klose|A|86|DE|L;Toni Kroos|M|88|DE|L;Mesut Özil|M|87|DE|L;Gerard Piqué|D|87|ES|L;David Silva|M|88|ES|L;Cesc Fàbregas|M|87|ES|L;Gareth Bale|A|88|WL|L;Dani Alves|D|87|BR|L;Marcelo|D|86|BR|L;Diego Forlán|A|85|UY|L;Radamel Falcao|A|84|CO|L;Carlos Tévez|A|85|AR|L;Javier Zanetti|D|85|AR|L;Hernán Crespo|A|85|AR|L;Gonzalo Higuaín|A|85|AR|L;Sergio Agüero|A|88|AR|L;Javier Mascherano|M|85|AR|L;Petr Čech|G|87|CZ|L;Edwin van der Sar|G|88|NL|L;Pepe|D|83|PT|L;Nemanja Vidić|D|87|RS|L;John Terry|D|87|EN|L;Ashley Cole|D|85|EN|L;Paul Scholes|M|87|EN|L;Ryan Giggs|A|86|WL|L;Michael Owen|A|85|EN|L;Jay-Jay Okocha|M|84|NG|L;Nwankwo Kanu|A|82|NG|L")
+      .split(";").map(x => { const p = x.split("|"); return { n: p[0], p: p[1], o: +p[2], c: p[3], l: p[4] === "L" }; }));
+
+    /* ===== v3 : types de vente, options et compatibilités ===== */
+    const SALE = {
+      classic: { n: "Enchère classique", i: "🔨", d: "On mise à tour de rôle, le plus offrant gagne.", p: [2, 4] },
+      sealed: { n: "Enchère scellée", i: "✉️", d: "Chacun mise en secret, le plus offrant gagne.", p: [2, 4] },
+      dutch: { n: "Enchère hollandaise", i: "⏬", d: "Le prix baisse : le premier qui appuie achète.", p: [2, 4] },
+      mytho: { n: "Mytho (gratuit)", i: "🤥", d: "Le conteur annonce la carte (vérité ou bluff). Les autres la prennent ou la refusent.", p: [2, 4] },
+      myboid: { n: "Mytho avec enchère", i: "💰", d: "Comme le Mytho, mais prendre la carte coûte le prix annoncé.", p: [4, 4] }
+    };
+    Object.assign(MC, { sale: "classic", gate: false, myPay: "n" });
+    MM_CFG.find(r => r[1] === "st")[2].unshift(["Libre (5 M€)", 0]);
+    MM_CFG.find(r => r[1] === "rounds")[2].push(["48", 48]);
+    MM_CFG.push(["Écran « passe l'appareil »", "gate", [["Oui", true], ["Non", false]], "L"], ["Prix du Mytho versé…", "myPay", [["Au conteur", "n"], ["À la banque", "b"]], "L"]);
+    const GATE = () => MC.gate || ["sealed", "mytho", "myboid"].includes(MC.sale);
+    function cfgWhy(r) {
+      const k = r[1], s = MC.sale, my = s === "mytho" || s === "myboid";
+      if (k === "mode" && my) return "Indisponible avec le Mytho : la carte est déjà cachée.";
+      if (k === "hints" && (MC.mode !== "b" || my)) return "Active d'abord le mode à l'aveugle.";
+      if (["budget", "st", "rev"].includes(k) && s === "mytho") return "Le Mytho gratuit n'utilise pas d'argent.";
+      if (k === "st" && s === "myboid") return "Le prix dépend de ce que le conteur annonce.";
+      if ((k === "inc" || k === "timer") && s !== "classic") return "Seulement avec l'enchère classique.";
+      if (k === "myPay" && s !== "myboid") return "Seulement avec le Mytho avec enchère.";
+      if (k === "gate" && GATE() && s !== "classic" && s !== "dutch") return "Toujours activé avec ce type de vente.";
+      return "";
+    }
+    function lpFix() {
+      const s = MC.sale;
+      if (s === "mytho" || s === "myboid") MC.mode = "b" === MC.mode ? "n" : MC.mode;
+      if (s !== "classic") MC.timer = 0;
+      if (GATE()) MC.gate = true;
+      const ok = MM_CFG.find(r => r[1] === "rounds")[2].map(o => o[1]).filter(v => v >= MC.size * LP.n);
+      if (!ok.includes(MC.rounds)) MC.rounds = ok[0] || 48;
+    }
+    function rowsM(rows) {
+      return rows.map(r => {
+        const why = cfgWhy(r);
+        return `<div class="settings-row ${why ? "dis" : ""}"><div><div class="settings-label">${r[0]}</div>${why ? `<div class="settings-desc">🚫 ${why}</div>` : ""}</div><div class="settings-select-group">${r[2].map(o => { const bad = why || (r[1] === "rounds" && o[1] < MC.size * LP.n); return `<button class="opt-btn ${MC[r[1]] === o[1] ? "selected" : ""} ${bad ? "dis" : ""}" ${bad ? "disabled" : ""} onclick='mmSet(${JSON.stringify(r[1])},${JSON.stringify(o[1])},this)'>${o[0]}</button>`; }).join("")}</div></div>`;
+      }).join("");
+    }
+    { const _s = mmSet; mmSet = function (k, v, b) { _s(k, v, b); if (mmq("modal-lp").classList.contains("active") && LP.g === "mm") lpCfg(); }; }
+    function lpOpen(g) { LP = { g, n: 0, names: [] }; mmq("lp-title").textContent = LPG[g].t; closeModal("modal-local"); if (g === "mm") lpSale(); else lpCount(); openModal("modal-lp"); }
+    function lpSale() {
+      mmq("lp-body").innerHTML = `<p style="text-align:center;color:var(--silver-main)">Choisis le type de vente</p><div class="mm-tiles">${Object.keys(SALE).map(k => `<button class="mm-tile" onclick="MC.sale='${k}';lpCount()"><div class="ic">${SALE[k].i}</div><h3>${SALE[k].n}</h3><p>${SALE[k].d}</p><small style="color:var(--gold-light)">${SALE[k].p[0] === SALE[k].p[1] ? SALE[k].p[0] + " joueurs obligatoires" : SALE[k].p[0] + " à " + SALE[k].p[1] + " joueurs"}</small></button>`).join("")}</div>`;
+      updateFocusableElements();
+    }
+    function lpCount() {
+      const mm = LP.g === "mm", r = mm ? SALE[MC.sale].p : [3, 12];
+      if (mm && r[0] === r[1]) { pfToast("ℹ️ " + SALE[MC.sale].n + " : " + r[0] + " joueurs obligatoires."); lpPick(r[0]); return; }
+      let b = ""; for (let i = mm ? 2 : 3; i <= (mm ? 4 : 12); i++) { const bad = i < r[0] || i > r[1]; b += `<button class="opt-btn ${bad ? "dis" : ""}" ${bad ? "disabled" : ""} style="padding:14px 20px;font-size:1rem" onclick="lpPick(${i})">${i}</button>`; }
+      mmq("lp-body").innerHTML = `<p style="text-align:center;color:var(--silver-main)">Veuillez choisir le nombre de joueurs${mm ? " — " + SALE[MC.sale].n : ""}</p><div class="settings-select-group" style="justify-content:center">${b}</div>${mm ? '<button class="game-btn alt" style="padding:10px" onclick="lpSale()">← Changer de type de vente</button>' : ""}`;
+      updateFocusableElements();
+    }
+    function lpBack() { if (LP.g === "mm" && SALE[MC.sale].p[0] === SALE[MC.sale].p[1]) lpSale(); else lpCount(); }
+    function lpNames() {
+      let b = ""; for (let i = 0; i < LP.n; i++) b += `<input class="lp-in" maxlength="14" placeholder="Pseudo du joueur ${i + 1}" value="${mmE(LP.names[i] || "")}" oninput="LP.names[${i}]=this.value">`;
+      mmq("lp-body").innerHTML = `<p style="text-align:center;color:var(--silver-main)">Pseudos des ${LP.n} joueurs</p><div class="lp-grid">${b}</div><div style="display:flex;gap:10px"><button class="game-btn" style="flex:1;padding:12px" onclick="lpBack()">Retour</button><button class="game-btn" style="flex:1;padding:12px" onclick="lpNext()">Continuer</button></div>`;
+      updateFocusableElements();
+    }
+    function lpCfg() {
+      const uc = LP.g === "uc"; if (!uc) lpFix();
+      mmq("lp-body").innerHTML = (uc ? "" : `<div class="mm-tag" style="align-self:center">${SALE[MC.sale].i} ${SALE[MC.sale].n} · ${LP.n} joueurs</div>`)
+        + (uc ? rowsH(UC_CFG, UCC, "ucSet") : rowsM(MM_CFG.filter(r => r[3] !== "S")))
+        + `<div style="display:flex;gap:10px"><button class="game-btn" style="flex:1;padding:12px" onclick="lpNames()">Retour</button><button class="game-btn" style="flex:2;padding:12px" onclick="${uc ? "ucStart()" : "lmStart()"}">Lancer la partie 🚀</button></div>`;
+      updateFocusableElements();
+    }
+
+    /* ===== v3 : Mercato local — tours clairs, passage d'appareil, ventes variées ===== */
+    function lmStart() {
+      closeModal("modal-lp"); lpFix();
+      M = { deck: mmDeck(), i: -1, pl: LP.names.map(n => ({ n, b: MC.budget, t: [], pts: 0 })), turn: 0, rev: false, dead: false, busy: false, price: 0, lead: null, out: [], cur: null, loc: 1, h: 0, tl: 0, lastG: -1, nar: 0, ref: [] };
+      mmq("mm-grid").classList.add("loc"); mmq("mm-log").innerHTML = ""; mmq("mm-pass").style.display = "none"; openModal("modal-mm");
+      mmLog("🔔 " + SALE[MC.sale].n + " : " + LP.names.join(", ") + (MC.mode === "b" ? " — à l'aveugle !" : "."));
+      const m = M; m.iv = setInterval(() => { if (m.dead) { clearInterval(m.iv); return; } lmTick(); }, 1000);
+      lmNext();
+    }
+    function lmGate(i, cb, msg) {
+      const p = M.pl[i]; M.busy = true; const o = mmq("mm-pass"); o.style.display = "flex";
+      o.innerHTML = `<div class="uc-word">📱 Passe l'appareil à<br><b>${mmE(p.n)}</b>${msg ? `<br><small>${msg}</small>` : ""}</div><button class="game-btn" style="padding:16px 28px" onclick="lmGo()">Je suis ${mmE(p.n)} ▶</button>`;
+      M.gcb = cb; updateFocusableElements();
+    }
+    function lmGo() { mmq("mm-pass").style.display = "none"; M.busy = false; const f = M.gcb; M.gcb = null; if (f) f(); }
+    function lmEnter(i, cb, msg) { if (M.dead) return; if (GATE() && M.lastG !== i) { M.lastG = i; lmGate(i, cb, msg); } else cb(); }
+    function lmNext() {
+      clearInterval(M.div); M.i++; M.busy = false; M.lead = null; M.rev = false; M.out = []; M.h = 0; M.ph = ""; M.ref = [];
+      if (M.i >= M.deck.length || M.pl.every(p => p.t.length >= MC.size)) { lmEnd(); return; }
+      M.cur = M.deck[M.i]; M.price = Math.max(5, Math.round(M.cur.v * MC.st / 5) * 5); M.turn = M.i % M.pl.length;
+      mmq("mm-card").innerHTML = mmCardHTML(MC.mode === "b" ? mmMask(M.cur, 0) : M.cur, true, ""); mmq("mm-view").style.display = "none";
+      if (MC.sale === "mytho" || MC.sale === "myboid") { lmMyStart(); return; }
+      lmEnter(M.turn, () => { lmAct(); lmRender(); }, "C'est à toi de retourner la carte");
+    }
+    function lmTurn() { lmEnter(M.turn, () => { M.tl = +MC.timer; lmAct(); lmRender(); }, "C'est ton tour de miser"); }
+    const lmCanBuy = x => mmCan(x.t, M.cur) && x.b >= M.price;
+    function lmAct() {
+      const a = mmq("mm-act"), p = M.pl[M.turn], s = MC.sale;
+      if (s === "mytho" || s === "myboid") { a.innerHTML = myUI(p); updateFocusableElements(); return; }
+      if (!M.rev) a.innerHTML = '<button class="game-btn" onclick="lmFlip()">🃏 Retourner la carte</button>';
+      else if (s === "sealed") a.innerHTML = `<div class="mm-price">Mise secrète de ${mmE(p.n)} (min ${M.price} M€, max ${p.b} M€)</div><div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center">${[0, 5, 10, 20, 50].map(n => `<button class="game-btn" onclick="mmq('mm-amt').value=${Math.min(p.b, M.price + n)}">${M.price + n}</button>`).join("")}</div><div style="display:flex;gap:6px;justify-content:center"><input id="mm-amt" class="lp-in" type="number" placeholder="Montant" style="max-width:130px"><button class="game-btn" onclick="lsBid()">🔒 Valider</button><button class="game-btn" onclick="lsPass()">Passer</button></div>`;
+      else if (s === "dutch") a.innerHTML = M.pl.map((x, i) => `<button class="game-btn" ${mmCan(x.t, M.cur) ? "" : "disabled"} onclick="ldBuy(${i})">🛒 ${mmE(x.n)} achète</button>`).join("");
+      else a.innerHTML = (M.lead ? "" : `<button class="game-btn" ${p.b < M.price ? "disabled" : ""} onclick="lmBid(0)">Prendre ${M.price} M€</button>`)
+        + INC[MC.inc].map(n => `<button class="game-btn" ${M.busy || p.b < M.price + n ? "disabled" : ""} onclick="lmBid(${n})">+${n} M€</button>`).join("")
+        + `<div style="display:flex;gap:6px;width:100%;justify-content:center"><input id="mm-amt" class="lp-in" type="number" inputmode="numeric" placeholder="Autre montant" style="max-width:150px"><button class="game-btn" onclick="lmBidAmt()">Miser</button></div>`
+        + (MC.mode === "b" ? `<button class="game-btn" ${M.busy || M.h >= MC.hints ? "disabled" : ""} onclick="lmHint()">💡 Indice (${M.h}/${MC.hints})</button>` : "")
+        + `<button class="game-btn" ${M.busy ? "disabled" : ""} onclick="lmPass()">Passer</button>`;
+      updateFocusableElements();
+    }
+    function lmBanner(p) {
+      const s = MC.sale;
+      if (s === "dutch") return "⏬ Le prix baisse — le premier qui appuie achète !";
+      if (s === "sealed") return M.rev ? "🔒 Mise secrète de " + mmE(p.n) : "🃏 " + mmE(p.n) + " retourne la carte";
+      if (s === "mytho" || s === "myboid") return M.ph === "ann" ? "📣 " + mmE(M.pl[M.nar].n) + " est le conteur" : M.ph === "dec" ? "🤔 " + mmE(p.n) + " décide : prendre ou refuser ?" : "🎭 Révélation !";
+      return M.rev ? "🎯 Au tour de " + mmE(p.n) + " de miser" : "🃏 " + mmE(p.n) + " retourne la carte";
+    }
+    function lmRender() {
+      const p = M.pl[M.turn], L = M.pl.filter((_, i) => i % 2 === 0), R = M.pl.filter((_, i) => i % 2 === 1), my = MC.sale === "mytho" || MC.sale === "myboid";
+      mmq("mm-lt").textContent = L.map(x => x.n).join(" & "); mmq("mm-rt").textContent = R.map(x => x.n).join(" & "); mmq("mm-cap").textContent = "";
+      mmq("mm-slots").innerHTML = L.map(x => lmTeam(x, x === p)).join(""); mmq("mm-ais").innerHTML = R.map(x => lmTeam(x, x === p)).join("");
+      mmq("mm-turn").innerHTML = lmBanner(p);
+      mmq("mm-ord").innerHTML = M.pl.map((x, i) => `<span class="mm-chip ${i === M.turn ? "on" : ""} ${MC.sale === "classic" && M.out.includes(x) ? "out" : ""}">${i === M.turn ? "▶ " : ""}${mmE(x.n)}${my ? " · " + (x.pts || 0) + " pt" : ""}</span>`).join("");
+      mmq("mm-rnd").textContent = "Carte " + Math.min(M.i + 1, M.deck.length) + " / " + M.deck.length;
+      mmq("mm-price").textContent = my && M.ph !== "dec" ? "" : (M.rev ? "Prix actuel : " : "Prix de départ : ") + M.price + " M€" + (MC.sale === "classic" && M.rev && M.lead ? " — " + M.lead.n : "") + (MC.sale === "classic" && M.rev && !M.busy && MC.timer ? " · ⏱ " + M.tl + " s" : "");
+    }
+    function lmFlip() {
+      if (M.rev) return;
+      M.rev = true;
+      const c = M.cur, w = mmq("mm-card"), bl = MC.mode === "b";
+      if (bl) { w.innerHTML = mmCardHTML(mmMask(c, 0), true, ""); setTimeout(() => w.firstChild.classList.remove("down"), 60); }
+      else {
+        w.firstChild.classList.remove("down");
+        if (c.r === "E" || c.r === "L") { const b = document.createElement("div"); b.className = "mm-burst"; b.style.setProperty("--rc", MM_R[c.r].c); w.appendChild(b); setTimeout(() => b.remove(), 1200); }
+        const v = mmq("mm-view"); v.style.display = ""; v.onclick = () => mmDetail(mmReg(c));
+      }
+      playOpenChime(); if (!bl && c.r === "L") setTimeout(playOpenChime, 250);
+      mmLog(bl ? "🃏 Carte mystère — départ " + M.price + " M€. Utilisez les indices !" : "🃏 " + c.n + " (" + MM_R[c.r].n + ", " + c.o + ") — départ " + M.price + " M€.");
+      if (MC.sale === "dutch") { ldStart(); return; }
+      if (MC.sale === "sealed") { M.sb = []; M.si = 0; lsNext(); return; }
+      M.pl.forEach(p => { if (!mmCan(p.t, c) || p.b < M.price) M.out.push(p); });
+      if (M.out.includes(M.pl[M.turn])) lmAdv(); else lmTurn();
+    }
+    function lmBidAmt() {
+      const p = M.pl[M.turn], v = Math.round(+mmq("mm-amt").value), min = M.lead ? M.price + 1 : M.price;
+      if (M.busy || !v || v < min || v > p.b) { pfToast("Montant invalide (min " + min + " M€, max " + p.b + " M€)."); return; }
+      M.price = v; M.lead = p; mmLog("👤 " + p.n + " : " + v + " M€."); lmAdv();
+    }
+    function lmSold(w) {
+      clearInterval(M.div); M.busy = true;
+      const c = M.cur, p = M.price;
+      if (MC.mode === "b") { mmReveal(c); mmLog("🎭 Révélation : c'était " + c.n + " (" + MM_R[c.r].n + ", " + c.o + ") !"); }
+      if (w) { w.b -= p; w.t.push(Object.assign({}, c, { paid: p })); mmLog("✅ " + w.n + " remporte " + c.n + " pour " + p + " M€ !"); }
+      else mmLog("❌ " + c.n + " reste invendu.");
+      if (+MC.rev) { M.pl.forEach(x => { x.b += +MC.rev; }); mmLog("💰 +" + MC.rev + " M€ pour chaque joueur."); }
+      lmRender();
+      const m = M; setTimeout(() => { if (live(m)) lmNext(); }, MC.mode === "b" ? 3000 : 1600);
+    }
+    /* Enchère scellée */
+    function lsNext() {
+      if (M.si >= M.pl.length) { lsReveal(); return; }
+      const idx = (M.turn + M.si) % M.pl.length, p = M.pl[idx]; M.cp = idx;
+      if (!mmCan(p.t, M.cur) || p.b < M.price) { mmLog("🚫 " + p.n + " ne peut pas miser."); M.sb.push({ p, v: 0 }); M.si++; lsNext(); return; }
+      lmEnter(idx, () => { M.turn = idx; lmAct(); lmRender(); }, "Mise secrète : personne ne regarde !");
+    }
+    function lsBid() {
+      const p = M.pl[M.cp], v = Math.round(+mmq("mm-amt").value);
+      if (!v || v < M.price || v > p.b) { pfToast("Montant invalide (min " + M.price + " M€, max " + p.b + " M€)."); return; }
+      M.sb.push({ p, v }); M.si++; mmLog("🔒 " + p.n + " a misé en secret."); lsNext();
+    }
+    function lsPass() { M.sb.push({ p: M.pl[M.cp], v: 0 }); M.si++; mmLog("🔒 " + M.pl[M.cp].n + " passe."); lsNext(); }
+    function lsReveal() {
+      M.busy = true; mmLog("🔓 Mises : " + M.sb.map(x => x.p.n + " " + (x.v || "—")).join(" · "));
+      const bs = M.sb.filter(x => x.v > 0).sort((a, b) => b.v - a.v);
+      if (!bs.length) { lmSold(null); return; }
+      const top = bs.filter(x => x.v === bs[0].v), w = top[Math.floor(Math.random() * top.length)];
+      if (top.length > 1) mmLog("⚖️ Égalité : tirage au sort."); M.price = w.v; lmSold(w.p);
+    }
+    /* Enchère hollandaise */
+    function ldStart() {
+      const hi = Math.max(M.price, Math.round(M.cur.v * 1.6 / 5) * 5), lo = Math.max(5, Math.round(M.cur.v * .3 / 5) * 5);
+      M.dp = hi; M.price = hi; M.busy = false; mmLog("⏬ Le prix baisse… le premier qui appuie achète !"); lmAct(); lmRender();
+      const m = M; m.div = setInterval(() => { if (!live(m)) { clearInterval(m.div); return; } m.dp -= 5; m.price = m.dp; if (m.dp <= lo) { clearInterval(m.div); mmLog("⏹ Plus personne n'achète."); lmSold(null); return; } lmRender(); }, 900);
+    }
+    function ldBuy(i) { const p = M.pl[i]; if (M.busy) return; if (p.b < M.price) { pfToast(p.n + " n'a pas assez de budget."); return; } clearInterval(M.div); lmSold(p); }
+    /* Mytho : le conteur annonce (vrai ou faux), les autres prennent ou refusent */
+    const myPrice = () => Math.max(5, Math.round(Math.pow(Math.max(1, M.ann.o - 65), 1.7) / 4));
+    function lmMyStart() {
+      M.nar = M.turn; M.ph = "ann"; M.rev = true; M.ann = { r: M.cur.r, o: M.cur.o };
+      lmEnter(M.turn, () => { mmq("mm-card").innerHTML = mmCardHTML(M.cur, false, ""); lmAct(); lmRender(); }, "Tu es le conteur : tu vas voir la vraie carte");
+    }
+    function myUI(p) {
+      if (M.ph === "ann") return `<div class="mm-price">Annonce la carte (tu peux mentir !)</div><div class="settings-select-group" style="justify-content:center">${["C", "R", "E", "L"].map(k => `<button class="opt-btn ${M.ann.r === k ? "selected" : ""}" onclick="M.ann.r='${k}';lmAct()">${MM_R[k].n}</button>`).join("")}</div><div style="display:flex;gap:6px;justify-content:center"><input id="mm-note" class="lp-in" type="number" min="55" max="99" value="${M.ann.o}" style="max-width:110px" oninput="M.ann.o=+this.value"><button class="game-btn" onclick="myAnnounce()">📣 Annoncer</button></div>`;
+      if (M.ph === "dec") { const pr = MC.sale === "myboid" ? myPrice() : 0; return `<div class="mm-price">${mmE(M.pl[M.nar].n)} annonce : ${MM_R[M.ann.r].n}, note ${M.ann.o}${pr ? " — prix " + pr + " M€" : ""}</div><div style="display:flex;gap:8px;justify-content:center"><button class="game-btn" onclick="myTake()">✅ Je prends</button><button class="game-btn alt" onclick="myRefuse()">❌ Je ne prends pas</button></div>`; }
+      return "";
+    }
+    function myAnnounce() {
+      if (!(M.ann.o >= 55 && M.ann.o <= 99)) { pfToast("La note doit être entre 55 et 99."); return; }
+      mmLog("📣 " + M.pl[M.nar].n + " annonce : " + MM_R[M.ann.r].n + ", note " + M.ann.o + ".");
+      mmq("mm-card").innerHTML = mmCardHTML(Object.assign({}, mmMask(M.cur, 1), { o: M.ann.o, r: M.ann.r }), false, "");
+      M.di = 1; myAsk();
+    }
+    function myAsk() {
+      if (M.di >= M.pl.length) { myEnd(null); return; }
+      const idx = (M.nar + M.di) % M.pl.length, p = M.pl[idx], pr = MC.sale === "myboid" ? myPrice() : 0; M.cp = idx;
+      if (!mmCan(p.t, M.cur) || p.b < pr) { mmLog("🚫 " + p.n + " ne peut pas la prendre."); M.di++; myAsk(); return; }
+      lmEnter(idx, () => { M.turn = idx; M.ph = "dec"; lmAct(); lmRender(); }, "Le conteur a annoncé une carte…");
+    }
+    function myTake() { if (M.busy) return; myEnd(M.pl[M.cp]); }
+    function myRefuse() { if (M.busy) return; M.ref.push(M.cp); mmLog("❌ " + M.pl[M.cp].n + " refuse."); M.di++; myAsk(); }
+    function myEnd(w) {
+      const c = M.cur, nar = M.pl[M.nar], lie = M.ann.o > c.o + 2 || "CREL".indexOf(M.ann.r) > "CREL".indexOf(c.r);
+      M.busy = true; M.ph = "rev"; mmReveal(c);
+      mmLog("🎭 La vraie carte : " + c.n + " (" + MM_R[c.r].n + ", " + c.o + ") — " + (lie ? "le conteur a BLUFFÉ !" : "le conteur disait vrai."));
+      if (w) {
+        const pr = MC.sale === "myboid" ? myPrice() : 0; w.b -= pr; if (MC.myPay === "n") nar.b += pr; w.t.push(Object.assign({}, c, { paid: pr }));
+        if (pr) mmLog("💸 " + w.n + " paie " + pr + " M€" + (MC.myPay === "n" ? " à " + nar.n : " à la banque") + ".");
+        if (lie) { nar.pts++; mmLog("😈 " + nar.n + " a berné " + w.n + " (+1 point)."); } else { w.pts++; mmLog("🤝 " + w.n + " a eu raison de croire (+1 point)."); }
+      } else if (lie) { M.ref.forEach(i => M.pl[i].pts++); mmLog("🕵️ Bien vu : " + M.ref.map(i => M.pl[i].n).join(", ") + " ont flairé le mytho (+1 point)."); }
+      else { nar.pts++; mmLog("😤 Personne n'a cru " + nar.n + " alors qu'il disait vrai (+1 point)."); }
+      lmRender(); lmAct();
+      const m = M; setTimeout(() => { if (live(m)) lmNext(); }, 3500);
+    }
+    function lmEnd() {
+      M.dead = true; clearInterval(M.div);
+      const rows = M.pl.map(p => ({ n: p.n, t: p.t, pts: p.pts || 0, s: Math.round((mmScore(p.t) + (p.pts || 0)) * 10) / 10 })).sort((a, b) => b.s - a.s);
+      pfGame("lm", ((pfMe() || {}).pseudo || "").toLowerCase() === rows[0].n.toLowerCase());
+      mmq("mm-end").innerHTML = `<div style="text-align:center;font-size:1.05rem;font-weight:800;color:var(--success-green)">🏆 ${mmE(rows[0].n)} gagne le Mercato !</div>`
+        + rows.map((r, i) => `<div class="settings-row"><div><div class="settings-label">${["🥇", "🥈", "🥉"][i] || (i + 1) + "."} ${mmE(r.n)}</div><div class="settings-desc">${r.t.map(c => mmE(c.n)).join(", ") || "Aucun joueur"}${r.pts ? " · " + r.pts + " pt Mytho" : ""}</div></div><b style="color:var(--gold-light);font-size:1.1rem">${r.s}</b></div>`).join("");
+      closeModal("modal-mm"); openModal("modal-mm-end");
+    }
+    /* Tours clairs aussi contre l'IA */
+    function soloTurnUI() {
+      if (!M || M.loc || !mmq("mm-turn")) return;
+      mmq("mm-turn").textContent = !M.rev ? "🃏 Retourne la carte" : M.busy ? "🤖 L'IA réfléchit…" : "🎯 À toi de miser";
+      const lead = i => (i === 0 && M.lead === "you") || (i > 0 && M.lead === M.ai[i - 1]);
+      mmq("mm-ord").innerHTML = ["Vous"].concat(M.ai.map(a => a.n)).map((n, i) => `<span class="mm-chip ${lead(i) ? "on" : ""}">${lead(i) ? "👑 " : ""}${mmE(n)}</span>`).join("");
+    }
+    { const _m = mmRender; mmRender = function () { _m(); soloTurnUI(); }; }
+
+    /* ===== v3 : Passe de Combat défilant ===== */
+    function pfGive(u, l) { const r = passR(l)[0]; if (r.startsWith("coins:")) u.p.coins += +r.slice(6); else if (!u.p.own.includes(r)) u.p.own.push(r); u.p.claimed.push(l); }
+    function pfClaim(l) { const u = pfMe(); if (!u || u.p.lvl < l || u.p.claimed.includes(l)) return; pfGive(u, l); pfPut(u); pfRefresh(); pfToast("🎁 " + passR(l)[1]); pfView("pass"); }
+    function pfClaimAll() {
+      const u = pfMe(); let n = 0;
+      for (let l = 1; l <= Math.min(30, u.p.lvl); l++) if (!u.p.claimed.includes(l)) { pfGive(u, l); n++; }
+      if (!n) { pfToast("Rien à réclamer pour l'instant."); return; }
+      pfPut(u); pfRefresh(); pfToast("🎁 " + n + " récompense(s) réclamée(s) !"); pfView("pass");
+    }
+    const PI = { acc: "👑", theme: "🎨", frame: "🖼️", emb: "🏅", coins: "🪙" };
+    function pfPassH() {
+      const u = pfMe(), p = u.p; let c = "";
+      for (let l = 1; l <= 30; l++) { const r = passR(l), cl = p.claimed.includes(l), ok = p.lvl >= l; c += `<div class="pf-lv ${l === p.lvl ? "cur" : ""} ${ok ? "ok" : ""} ${PASSI[l] ? "big" : ""}"><b>${l}</b><div class="pf-ic">${PI[r[0].split(":")[0]]}</div><small>${r[1]}</small>${cl ? '<span class="tag ok">✔</span>' : ok ? `<button class="game-btn" style="padding:6px 10px;font-size:.65rem" onclick="pfClaim(${l})">Réclamer</button>` : '<span class="tag ko">🔒</span>'}</div>`; }
+      return `<div class="settings-desc">Niveau ${p.lvl} · ${p.xp}/${XPN(p.lvl)} XP — fais défiler pour voir tous les paliers.</div><div class="pf-bar"><i style="width:${p.xp / XPN(p.lvl) * 100}%"></i></div><div class="pf-track" id="pf-track">${c}</div><button class="game-btn" style="padding:10px" onclick="pfClaimAll()">🎁 Tout réclamer</button>`;
+    }
+    function pfView(n) {
+      if (!pfMe()) return;
+      mmq("pf-title").textContent = PFT[n];
+      mmq("pf-body").innerHTML = ({ hub: pfHubH, avatar: pfAv, pass: pfPassH, quests: pfQ, shop: pfShop, stats: pfStats, prof: pfProf })[n]() + (n === "hub" ? "" : pfBack);
+      if (n === "pass") { const e = document.querySelector("#pf-track .cur"); if (e) e.scrollIntoView({ inline: "center", block: "nearest" }); }
+      updateFocusableElements();
+    }
+
+    /* ===== v3 : interface légère pour mobile (anti-clignotement) ===== */
+    const liteOn = () => window.QLV === 0;
+    function liteSet(m, b) { localStorage.setItem("elite_lite", m); document.body.classList.toggle("lite", liteOn()); if (b) { b.parentElement.querySelectorAll(".opt-btn").forEach(x => x.classList.remove("selected")); b.classList.add("selected"); } }
+    document.body.classList.toggle("lite", liteOn());
+    { const _st = setTheme; setTheme = function (n) { _st(n); document.body.classList.toggle("lite", liteOn()); }; }
+    document.addEventListener("DOMContentLoaded", () => {
+      document.body.classList.toggle("lite", liteOn());
+      const m = localStorage.getItem("elite_lite") || "auto", pane = document.getElementById("pane-graphics");
+      if (pane) pane.insertAdjacentHTML("beforeend", `<div class="settings-row"><div><div class="settings-label">Interface légère (mobile)</div><div class="settings-desc">Supprime flous, particules et animations continues : plus fluide, sans clignotement.</div></div><div class="settings-select-group">${[["Auto", "auto"], ["Activée", "on"], ["Désactivée", "off"]].map(o => `<button class="opt-btn ${m === o[1] ? "selected" : ""}" onclick="liteSet('${o[1]}',this)">${o[0]}</button>`).join("")}</div></div>`);
+    });
+  
+    /* ===== v4 : univers (football, jeux vidéo, animés, mangas, séries, films) ===== */
+    const MM_UNI = { foot: ["Football", "⚽", "F"], jv: ["Jeux vidéo", "🎮", "V"], ani: ["Animés", "🌀", "A"], man: ["Mangas", "📚", "A"], ser: ["Séries", "📺", "S"], fil: ["Films", "🎬", "S"] };
+    const MM_PLC = { G: "STR", D: "TNK", M: "SUP", A: "ATK" }, MM_SLC = ["FOR", "DÉF", "VIT", "INT"];
+    const MM_OFFC = { G: [-20, -5, -12, 6], D: [-5, 4, -18, -10], M: [-12, -8, -3, 5], A: [4, -12, 1, -6] };
+    MM_HINT[0] = c => "Rôle : " + (c.u && c.u !== "foot" ? { G: "Stratège", D: "Tank", M: "Soutien", A: "Combattant" } : { G: "Gardien", D: "Défenseur", M: "Milieu", A: "Attaquant" })[c.p];
+    { const _h = MM_HINT[1]; MM_HINT[1] = c => c.u && c.u !== "foot" ? "Franchise : " + c.c : _h(c); }
+    Object.assign(MM_WIKI, { "Steve": "Steve_(Minecraft)", "Mario": "Mario_(personnage)", "Link": "Link_(The_Legend_of_Zelda)", "Kratos": "Kratos_(God_of_War)", "Sonic": "Sonic_the_Hedgehog_(personnage)", "Batman": "Batman", "Superman": "Superman", "Goku": "Son_Goku", "Naruto": "Naruto_Uzumaki", "Luffy": "Monkey_D._Luffy" });
+    MM_DB.forEach(p => { if (!p.u) p.u = "foot"; });
+    const uniAdd = (u, s) => MM_DB.push(...s.split(";").map(x => { const p = x.split("|"); return { n: p[0], p: p[1], o: +p[2], c: p[3], u, l: false }; }));
+    uniAdd("jv", "Kratos|A|93|God of War;Master Chief|A|92|Halo;Doomguy|A|92|DOOM;Sephiroth|A|92|Final Fantasy VII;Mario|A|91|Nintendo;Link|A|91|Zelda;Geralt de Riv|A|91|The Witcher;Mewtwo|A|91|Pokémon;Steve|M|90|Minecraft;Sonic|A|90|Sega;Cloud Strife|A|90|Final Fantasy VII;Solid Snake|A|90|Metal Gear;Samus Aran|A|90|Metroid;Ender Dragon|D|89|Minecraft;Ezio Auditore|A|89|Assassin's Creed;Ganondorf|A|89|Zelda;Arthur Morgan|A|89|Red Dead Redemption;Lara Croft|A|88|Tomb Raider;Donkey Kong|D|88|Nintendo;Bowser|D|88|Nintendo;Zelda|G|88|Zelda;Dante|A|88|Devil May Cry;Gordon Freeman|G|88|Half-Life;Commander Shepard|A|88|Mass Effect;Charizard|A|88|Pokémon;Herobrine|A|88|Minecraft;Ellie|A|87|The Last of Us;Nathan Drake|A|87|Uncharted;Ryu|A|87|Street Fighter;Scorpion|A|87|Mortal Kombat;Leon S. Kennedy|A|87|Resident Evil;Bayonetta|A|87|Bayonetta;GLaDOS|G|87|Portal;Luigi|M|86|Nintendo;Joel|D|86|The Last of Us;Chun-Li|A|86|Street Fighter;Albert Wesker|A|86|Resident Evil;Sub-Zero|A|86|Mortal Kombat;Pikachu|A|86|Pokémon;Sans|G|86|Undertale;Alex|M|85|Minecraft;Enderman|A|85|Minecraft;Pac-Man|A|85|Bandai Namco;Crash Bandicoot|A|85|Activision;Mega Man|A|85|Capcom;Marcus Fenix|D|85|Gears of War;Tracer|A|85|Overwatch;Isaac Clarke|D|85|Dead Space;Chell|M|85|Portal;Creeper|A|84|Minecraft;Snorlax|D|84|Pokémon;Blastoise|D|84|Pokémon;Gengar|M|83|Pokémon;Princess Peach|M|82|Nintendo;Tom Nook|G|80|Animal Crossing;Yoshi|M|80|Nintendo;Wario|D|80|Nintendo;Eevee|M|80|Pokémon;Isabelle|M|78|Animal Crossing;Jonesy|A|78|Fortnite;Villager|G|78|Minecraft;Peely|M|75|Fortnite;Professeur Chen|G|75|Pokémon;Toad|M|75|Nintendo;Zombie|A|75|Minecraft;Jigglypuff|M|74|Pokémon;Noob|M|72|Roblox;Crewmate|M|72|Among Us;Psyduck|M|70|Pokémon;Magikarp|A|68|Pokémon");
+    uniAdd("ani", "Sukuna|A|96|Jujutsu Kaisen;Saitama|A|96|One-Punch Man;Gojo Satoru|A|95|Jujutsu Kaisen;Goku|A|95|Dragon Ball;Beerus|A|94|Dragon Ball;Madara|A|94|Naruto;Broly|A|93|Dragon Ball;Naruto|A|93|Naruto;Shanks|A|93|One Piece;Vegeta|A|92|Dragon Ball;Whis|G|92|Dragon Ball;Sasuke|A|92|Naruto;Barbe Blanche|D|92|One Piece;Luffy|A|92|One Piece;Aizen|A|92|Bleach;All Might|A|92|My Hero Academia;Frieza|A|91|Dragon Ball;Itachi|A|91|Naruto;Minato|A|91|Naruto;Mihawk|A|91|One Piece;Zoro|A|91|One Piece;Ichigo Kurosaki|A|91|Bleach;Levi|A|91|Attack on Titan;Gohan|A|90|Dragon Ball;Kakashi|A|90|Naruto;Muzan|A|90|Demon Slayer;Eren Jäger|A|90|Attack on Titan;L|G|90|Death Note;Jiraiya|A|89|Naruto;Sanji|A|89|One Piece;Byakuya|A|89|Bleach;Shigaraki|A|89|My Hero Academia;Mikasa|A|88|Attack on Titan;Todoroki|A|88|My Hero Academia;Majin Buu|D|88|Dragon Ball;Piccolo|D|88|Dragon Ball;Light Yagami|G|88|Death Note;Rengoku|A|87|Demon Slayer;Bakugo|A|87|My Hero Academia;Roy Mustang|A|87|Fullmetal Alchemist;Gaara|D|87|Naruto;Deku|A|86|My Hero Academia;Shikamaru|G|86|Naruto;Jinbe|D|86|One Piece;Tanjiro|A|85|Demon Slayer;Edward Elric|A|85|Fullmetal Alchemist;Megumi Fushiguro|M|85|Jujutsu Kaisen;Nezuko|M|84|Demon Slayer;Erwin Smith|G|84|Attack on Titan;Nami|G|84|One Piece;Alphonse Elric|D|83|Fullmetal Alchemist;Armin|G|83|Attack on Titan;Sakura|M|83|Naruto;Robin|M|83|One Piece;Bulma|G|82|Dragon Ball;Franky|D|82|One Piece;Ash Ketchum|M|82|Pokémon;Krillin|M|80|Dragon Ball;Usopp|M|80|One Piece;Hinata|M|80|Naruto;Ryuk|M|80|Death Note;Nobara Kugisaki|M|80|Jujutsu Kaisen;Chopper|M|79|One Piece;Brook|M|78|One Piece");
+    uniAdd("man", "Guts|A|92|Berserk;Meruem|A|93|Hunter x Hunter;Netero|A|92|Hunter x Hunter;Makima|G|92|Chainsaw Man;Griffith|A|90|Berserk;Miyamoto Musashi|A|90|Vagabond;Johan Liebert|G|90|Monster;Hisoka|A|89|Hunter x Hunter;Sesshōmaru|A|89|Inuyasha;Sasaki Kojirō|A|88|Vagabond;Killua Zoldyck|A|88|Hunter x Hunter;Thorfinn|A|88|Vinland Saga;Ken Kaneki|A|88|Tokyo Ghoul;Kenshin Himura|A|88|Rurouni Kenshin;Thors|D|88|Vinland Saga;Kurapika|G|87|Hunter x Hunter;Spike Spiegel|A|87|Cowboy Bebop;Toguro|D|87|Yu Yu Hakusho;Hiei|A|87|Yu Yu Hakusho;Gon Freecss|A|86|Hunter x Hunter;Denji|A|86|Chainsaw Man;Askeladd|G|86|Vinland Saga;Inuyasha|A|86|Inuyasha;Yusuke Urameshi|A|86|Yu Yu Hakusho;Yami Sukehiro|D|86|Black Clover;Astro Boy|A|85|Osamu Tezuka;Kurama|G|85|Yu Yu Hakusho;Natsu Dragneel|A|85|Fairy Tail;Kaede Rukawa|A|85|Slam Dunk;Hanamichi Sakuragi|A|84|Slam Dunk;Seto Kaiba|G|84|Yu-Gi-Oh!;Doraemon|M|84|Fujiko F. Fujio;Asta|A|83|Black Clover;Power|M|83|Chainsaw Man;Casca|M|82|Berserk;Yugi Mutō|G|82|Yu-Gi-Oh!;Aki Hayakawa|M|82|Chainsaw Man;Touka|M|80|Tokyo Ghoul;Ranma Saotome|A|80|Ranma ½;Kagome|M|78|Inuyasha;Kenzo Tenma|M|78|Monster;Nobita|M|68|Fujiko F. Fujio");
+    uniAdd("ser", "Rick Sanchez|G|94|Rick et Morty;Homelander|A|92|The Boys;Walter White|G|92|Breaking Bad;Sherlock Holmes|G|92|Sherlock;Tyrion Lannister|G|91|Game of Thrones;Vecna|A|91|Stranger Things;Eleven|A|90|Stranger Things;Thomas Shelby|G|90|Peaky Blinders;Din Djarin|A|90|The Mandalorian;Front Man|G|90|Squid Game;Daenerys Targaryen|A|89|Game of Thrones;Jon Snow|A|88|Game of Thrones;Gus Fring|G|88|Breaking Bad;Tony Soprano|D|88|Les Soprano;Dr House|G|88|House;Frank Underwood|G|88|House of Cards;Omar Little|A|88|The Wire;Soldier Boy|A|88|The Boys;Grogu|M|88|The Mandalorian;Cersei Lannister|G|87|Game of Thrones;Arya Stark|A|87|Game of Thrones;Ragnar Lothbrok|A|87|Vikings;Elliot Alderson|G|87|Mr. Robot;The Mountain|D|87|Game of Thrones;Billy Butcher|A|86|The Boys;Dexter Morgan|A|86|Dexter;Daryl Dixon|A|86|The Walking Dead;Villanelle|A|86|Killing Eve;Saul Goodman|G|85|Better Call Saul;Hopper|D|85|Stranger Things;Negan|A|85|The Walking Dead;Rick Grimes|A|85|The Walking Dead;Don Draper|G|84|Mad Men;Arthur Shelby|D|84|Peaky Blinders;Wednesday Addams|A|84|Wednesday;Jesse Pinkman|M|82|Breaking Bad;Homer Simpson|D|82|Les Simpson;Michael Scott|M|80|The Office;Sheldon Cooper|G|80|The Big Bang Theory;Dwight Schrute|A|78|The Office;Dustin Henderson|M|78|Stranger Things;Seong Gi-hun|M|78|Squid Game;Eric Cartman|M|75|South Park;Peter Griffin|M|74|Family Guy;Morty Smith|M|70|Rick et Morty;Barney Stinson|M|70|How I Met Your Mother");
+    uniAdd("fil", "Thanos|A|96|Marvel;Superman|A|96|DC;Darth Vader|A|95|Star Wars;Sauron|A|95|Le Seigneur des Anneaux;Gandalf|G|94|Le Seigneur des Anneaux;Hulk|D|93|Marvel;Neo|A|93|Matrix;Yoda|G|93|Star Wars;Dumbledore|G|93|Harry Potter;Voldemort|A|93|Harry Potter;Thor|A|92|Marvel;Doctor Strange|G|92|Marvel;Palpatine|G|92|Star Wars;Batman|G|91|DC;Wonder Woman|A|91|DC;Iron Man|A|91|Marvel;John Wick|A|91|John Wick;Obi-Wan Kenobi|A|90|Star Wars;Spider-Man|A|90|Marvel;Wolverine|A|90|X-Men;Loki|G|90|Marvel;Agent Smith|A|90|Matrix;Hannibal Lecter|G|90|Le Silence des agneaux;Hermione Granger|G|90|Harry Potter;Luke Skywalker|A|89|Star Wars;Captain America|A|89|Marvel;Joker|G|89|DC;Harry Potter|A|88|Harry Potter;Black Panther|A|88|Marvel;Deadpool|A|88|Marvel;Flash|A|88|DC;Aragorn|A|88|Le Seigneur des Anneaux;Terminator|A|88|Terminator;James Bond|A|88|007;Morpheus|G|88|Matrix;Elsa|A|88|Disney;Severus Rogue|G|88|Harry Potter;Jason Bourne|A|87|Jason Bourne;Legolas|A|86|Le Seigneur des Anneaux;Maximus|A|86|Gladiator;Groot|D|85|Marvel;Aquaman|A|85|DC;Indiana Jones|A|85|Indiana Jones;Gimli|D|84|Le Seigneur des Anneaux;Rocky Balboa|A|84|Rocky;Chewbacca|D|83|Star Wars;Black Widow|A|83|Marvel;Jack Sparrow|M|83|Pirates des Caraïbes;Hagrid|D|82|Harry Potter;Rocket Raccoon|M|82|Marvel;Han Solo|M|80|Star Wars;Hawkeye|A|80|Marvel;Ron Weasley|M|78|Harry Potter;Simba|A|78|Disney;Shrek|D|78|Shrek;Buzz l'Éclair|A|76|Toy Story;Woody|M|75|Toy Story;Frodon|M|70|Le Seigneur des Anneaux;Forrest Gump|M|70|Forrest Gump");
+
+    /* Sélecteur d'univers : pas de mélange entre familles (football / jeux vidéo / animés+mangas / séries+films) */
+    Object.assign(MC, { uni: ["foot"] });
+    MM_CFG.splice(MM_CFG.findIndex(r => r[1] === "size") + 1, 0, ["Univers", "uni", [], ""]);
+    MM_CFG.find(r => r[1] === "db").push && 0;
+    const uniCount = () => MM_DB.filter(p => MC.uni.includes(p.u)).length;
+    const PN = () => mmq("modal-lp").classList.contains("active") ? LP.n : 1;
+    function uniToggle(u) {
+      const sel = MC.uni, fam = MM_UNI[u][2];
+      if (sel.includes(u)) { if (sel.length > 1) MC.uni = sel.filter(x => x !== u); }
+      else if (sel.length && MM_UNI[sel[0]][2] !== fam) { MC.uni = [u]; pfToast("🌌 On ne mélange pas les multivers : sélection changée pour " + MM_UNI[u][0] + "."); }
+      else MC.uni = sel.concat(u);
+      if (MC.size === 11 && uniCount() < 11 * Math.max(PN(), 2)) MC.size = 5;
+      if (mmq("modal-lp").classList.contains("active")) lpCfg(); else if (mmq("modal-mm-config").classList.contains("active")) mmCfgBuild();
+    }
+    function uniRow(r) {
+      const f0 = MM_UNI[MC.uni[0]][2];
+      return `<div class="settings-row"><div><div class="settings-label">${r[0]} <small style="color:var(--silver-main)">(familles non mélangeables)</small></div><div class="settings-desc">${MC.uni.map(u => MM_UNI[u][0]).join(" + ")} · ${uniCount()} cartes</div></div><div class="settings-select-group">${Object.keys(MM_UNI).map(u => { const on = MC.uni.includes(u), dim = !on && MM_UNI[u][2] !== f0; return `<button class="opt-btn ${on ? "selected" : ""} ${dim ? "dim" : ""}" onclick="uniToggle('${u}')">${MM_UNI[u][1]} ${MM_UNI[u][0]}</button>`; }).join("")}</div></div>`;
+    }
+    const _cw = cfgWhy;
+    cfgWhy = function (r) { if (r[1] === "db" && !MC.uni.includes("foot")) return "Réservé à l'univers Football."; return _cw(r); };
+    function rowsM(rows) {
+      return rows.map(r => {
+        if (r[1] === "uni") return uniRow(r);
+        const why = cfgWhy(r);
+        return `<div class="settings-row ${why ? "dis" : ""}"><div><div class="settings-label">${r[0]}</div>${why ? `<div class="settings-desc">🚫 ${why}</div>` : ""}</div><div class="settings-select-group">${r[2].map(o => { const bad = why || (r[1] === "rounds" && o[1] < MC.size * PN()) || (r[1] === "size" && o[1] === 11 && uniCount() < 11 * Math.max(PN(), 2)); return `<button class="opt-btn ${MC[r[1]] === o[1] ? "selected" : ""} ${bad ? "dis" : ""}" ${bad ? "disabled" : ""} onclick='mmSet(${JSON.stringify(r[1])},${JSON.stringify(o[1])},this)'>${o[0]}</button>`; }).join("")}</div></div>`;
+      }).join("");
+    }
+    function mmCfgBuild() { const s = MC.sale; MC.sale = "classic"; mmq("mm-cfg-body").innerHTML = rowsM(MM_CFG.filter(r => r[3] !== "L")); MC.sale = s; }
+
+    /* ===== v4 : Undercover — base de mots étendue + écran de choix des thèmes ===== */
+    Object.assign(UCW, {
+      jv: "Mario/Luigi;Minecraft/Roblox;Fortnite/Warzone;Zelda/Skyrim;Pikachu/Raichu;Sonic/Mario;PlayStation/Xbox;Pokémon/Digimon;FIFA/PES;GTA/Red Dead;Among Us/Fall Guys;Kratos/Atréus;Link/Zelda;Super Smash Bros/Mario Kart;Tetris/Pac-Man;Nintendo Switch/Steam Deck;Steve/Alex;Creeper/Enderman",
+      ser: "Breaking Bad/Better Call Saul;Game of Thrones/House of the Dragon;Stranger Things/Dark;Friends/How I Met Your Mother;Squid Game/Alice in Borderland;The Office/Parks and Recreation;Peaky Blinders/Vikings;Les Simpson/Family Guy;Netflix/Prime Video;Sherlock/Dr House;The Walking Dead/Fear The Walking Dead;Lupin/Arsène Lupin;The Boys/Invincible;Rick et Morty/South Park",
+      fil: "Star Wars/Star Trek;Harry Potter/Le Seigneur des Anneaux;Avengers/Justice League;Titanic/Avatar;Batman/Superman;Joker/Harley Quinn;Shrek/Madagascar;Toy Story/Cars;Matrix/Inception;Iron Man/Captain America;Jurassic Park/King Kong;Le Roi Lion/Bambi;James Bond/Jason Bourne;Rocky/Creed;Spider-Man/Venom;Thor/Hulk",
+      ani: "Naruto/Sasuke;Goku/Vegeta;Luffy/Zoro;Dragon Ball/Naruto;One Piece/Bleach;Pokémon/Digimon;Totoro/Ponyo;L'Attaque des Titans/Demon Slayer;Death Note/Code Geass;Saitama/Genos;Tanjiro/Nezuko;Gojo/Sukuna;Itachi/Madara;Eren/Levi",
+      man: "Berserk/Vagabond;Hunter x Hunter/Naruto;Chainsaw Man/Jujutsu Kaisen;Slam Dunk/Haikyu;Tokyo Ghoul/Parasyte;Doraemon/Astro Boy;Fairy Tail/Black Clover;Kenshin/Inuyasha;Monster/20th Century Boys;Vinland Saga/Kingdom;Dr. Stone/Fire Force;Manga/Webtoon",
+      fb: "Messi/Ronaldo;Mbappé/Haaland;Zidane/Platini;Neymar/Vinícius;Ligue 1/Premier League;Real Madrid/Barcelone;PSG/Marseille;Ballon d'Or/Soulier d'Or;Coupe du monde/Euro;Arbitre/VAR;Maillot/Short;Stade de France/Parc des Princes;Kane/Lewandowski;Pelé/Maradona"
+    });
+    UC_CFG.splice(UC_CFG.findIndex(r => r[1] === "cat"), 1);
+    const UCN = { c: "Classique", f: "Nourriture", a: "Animaux", l: "Lieux", s: "Sport", fb: "Football", jv: "Jeux vidéo", ser: "Séries", fil: "Films", ani: "Animés", man: "Mangas" };
+    UCC.cats = ["c", "f", "a", "l", "s"];
+    const ucPool = () => (UCC.cats.length ? UCC.cats : Object.keys(UCW)).map(k => UCW[k]).join(";").split(";").map(s => s.split("/"));
+    function ucPre() {
+      const n = ucPool().length;
+      mmq("lp-body").innerHTML = `<p style="text-align:center;color:var(--silver-main)">Choisis les thèmes de mots (coche / décoche)</p><div class="uc-cats">${Object.keys(UCN).map(k => `<button class="opt-btn ${UCC.cats.includes(k) ? "selected" : ""}" onclick="ucCat('${k}')">${UCN[k]}</button>`).join("")}</div><div class="settings-select-group" style="justify-content:center"><button class="opt-btn" onclick="UCC.cats=Object.keys(UCN);ucPre()">Tout cocher</button><button class="opt-btn" onclick="UCC.cats=[];ucPre()">Tout décocher</button></div><p class="settings-desc" style="text-align:center">${n} paires de mots sélectionnées${UCC.cats.length ? "" : " (aucun thème : tous seront utilisés)"}</p><div class="mm-tiles"><button class="mm-tile" onclick="lpCount()"><div class="ic">📱</div><h3>Sur cet appareil</h3><p>On se passe l'appareil pour voir son mot.</p></button><button class="mm-tile soon" onclick="pfToast('🌐 Chacun sur son téléphone (PC + mobile) arrive avec le mode en ligne.')"><div class="ic">🌐</div><h3>Chacun son téléphone</h3><p>PC et mobile ensemble, en ligne. Bientôt.</p></button></div>`;
+      updateFocusableElements();
+    }
+    function ucCat(k) { UCC.cats = UCC.cats.includes(k) ? UCC.cats.filter(x => x !== k) : UCC.cats.concat(k); ucPre(); }
+    function lpOpen(g) { LP = { g, n: 0, names: [] }; mmq("lp-title").textContent = LPG[g].t; closeModal("modal-local"); if (g === "mm") lpSale(); else ucPre(); openModal("modal-lp"); }
+  
+    /* ===== v5 : sauvegarde renforcée (miroir IndexedDB, stockage persistant, export / import) ===== */
+    (function () {
+      const K = /^elite_/; let db = null, t = null, ready = false;
+      const open = () => new Promise(r => { try { const q = indexedDB.open("elite_mirror", 1); q.onupgradeneeded = () => q.result.createObjectStore("kv"); q.onsuccess = () => r(q.result); q.onerror = () => r(null); } catch (e) { r(null); } });
+      const snap = () => { const o = {}; try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (K.test(k)) o[k] = localStorage.getItem(k); } } catch (e) {} return o; };
+      window.eliteSnap = snap;
+      const save = async () => { if (!ready) return; db = db || await open(); if (!db) return; try { db.transaction("kv", "readwrite").objectStore("kv").put(JSON.stringify(snap()), "all"); } catch (e) {} };
+      const sched = () => { clearTimeout(t); t = setTimeout(save, 500); };
+      try { const P = window.Storage && Storage.prototype; if (P) { const s = P.setItem, r = P.removeItem; P.setItem = function (k, v) { s.call(this, k, v); if (this === window.localStorage && K.test(k)) sched(); }; P.removeItem = function (k) { r.call(this, k); if (this === window.localStorage && K.test(k)) sched(); }; } } catch (e) {}
+      (async () => {
+        db = await open();
+        if (db && !localStorage.getItem("elite_users")) {
+          try {
+            const g = db.transaction("kv").objectStore("kv").get("all");
+            g.onsuccess = () => { try { const d = JSON.parse(g.result || "null"); let done = false; try { done = sessionStorage.getItem("__rst"); } catch (e) {} if (d && d.elite_users && !done) { try { sessionStorage.setItem("__rst", "1"); } catch (e) {} Object.keys(d).forEach(k => localStorage.setItem(k, d[k])); location.reload(); return; } } catch (e) {} ready = true; sched(); };
+            g.onerror = () => { ready = true; };
+          } catch (e) { ready = true; }
+        } else { ready = true; sched(); }
+      })();
+      try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (e) {}
+    })();
+    function pfCode() { return btoa(unescape(encodeURIComponent(JSON.stringify({ v: 1, d: eliteSnap() })))); }
+    function pfExport() { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify({ v: 1, d: eliteSnap() })], { type: "application/json" })); a.download = "elite-sauvegarde.json"; document.body.appendChild(a); a.click(); a.remove(); pfToast("⬇️ Sauvegarde téléchargée."); }
+    function pfCopy() { try { navigator.clipboard.writeText(pfCode()).then(() => pfToast("📋 Code copié !"), () => { mmq("pf-imp").value = pfCode(); pfToast("Copie impossible : le code est dans la zone ci-dessous."); }); } catch (e) { mmq("pf-imp").value = pfCode(); } }
+    let pfArm = 0;
+    function pfRestore(txt) {
+      let o; try { txt = txt.trim(); o = JSON.parse(txt.startsWith("{") ? txt : decodeURIComponent(escape(atob(txt)))); } catch (e) { pfToast("❌ Code invalide."); return; }
+      if (!o || !o.d || !Object.keys(o.d).length || !Object.keys(o.d).every(k => /^elite_/.test(k))) { pfToast("❌ Sauvegarde non reconnue."); return; }
+      if (Date.now() - pfArm > 6000) { pfArm = Date.now(); pfToast("⚠️ Ça remplacera tes données actuelles. Appuie encore pour confirmer."); return; }
+      Object.keys(o.d).forEach(k => localStorage.setItem(k, o.d[k])); pfToast("♻️ Restauré ! Rechargement…"); setTimeout(() => location.reload(), 900);
+    }
+    const pfImport = () => pfRestore(mmq("pf-imp").value || "");
+    function pfImportFile(inp) { const f = inp.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => { mmq("pf-imp").value = r.result; pfRestore(r.result); }; r.readAsText(f); }
+    function pfSave() {
+      const ios = /iP(hone|ad|od)/.test(navigator.userAgent), sa = navigator.standalone || matchMedia("(display-mode:standalone)").matches;
+      return `<div class="row"><span>💾 Ton compte est enregistré dans ce navigateur, avec une copie de secours automatique (IndexedDB).</span><span class="tag ok">Actif</span></div>`
+        + (ios && !sa ? `<div class="row"><span>⚠️ Sur iPhone / iPad, Safari efface les données d'un site après ~7 jours sans visite. Ajoute le jeu à l'écran d'accueil (Partager → Sur l'écran d'accueil) et fais une sauvegarde ci-dessous.</span></div>` : "")
+        + `<button class="game-btn" onclick="pfExport()">⬇️ Télécharger ma sauvegarde</button><button class="game-btn alt" onclick="pfCopy()">📋 Copier mon code de sauvegarde</button><textarea id="pf-imp" class="lp-in" rows="3" placeholder="Colle ici un code de sauvegarde pour restaurer"></textarea><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="game-btn" style="flex:1" onclick="pfImport()">♻️ Restaurer depuis le code</button><label class="game-btn alt" style="flex:1;text-align:center;cursor:pointer">📂 Choisir un fichier<input type="file" accept=".json,application/json" style="display:none" onchange="pfImportFile(this)"></label></div>`;
+    }
+
+    /* ===== v5 : chanteurs et rappeurs ===== */
+    Object.assign(MM_UNI, { rap: ["Rappeurs", "🎤", "M"], chan: ["Chanteurs", "🎵", "M"] });
+    const MM_PLM = { G: "PLU", D: "VOX", M: "FLO", A: "SCÈ" }, MM_SLM = ["FLO", "VOX", "STA", "PLU"], MM_OFFM = { G: [-14, -10, -14, 8], D: [-10, 6, -12, -6], M: [6, -12, -8, 0], A: [-4, -6, 8, -8] };
+    const UK = u => u === "foot" ? 0 : (u === "rap" || u === "chan") ? 2 : 1;
+    const plab = c => [MM_PL, MM_PLC, MM_PLM][UK(c.u)][c.p], slab = c => [MM_SL, MM_SLC, MM_SLM][UK(c.u)];
+    const ROLES = [{ G: "Gardien", D: "Défenseur", M: "Milieu", A: "Attaquant" }, { G: "Stratège", D: "Tank", M: "Soutien", A: "Combattant" }, { G: "Plume / producteur", D: "Voix", M: "Flow", A: "Bête de scène" }];
+    MM_HINT[0] = c => "Rôle : " + ROLES[UK(c.u)][c.p];
+    MM_HINT[1] = c => UK(c.u) === 0 ? "Nationalité : " + (NAT[c.c] ? NAT[c.c][0] + " " + NAT[c.c][1] : "inconnue") : (UK(c.u) === 2 ? "Genre : " : "Franchise : ") + c.c;
+    uniAdd("rap", "Eminem|M|95|Rap US;Kendrick Lamar|M|94|Rap US;Tupac Shakur|A|94|Rap US;The Notorious B.I.G.|M|94|Rap US;Dr. Dre|G|93|Rap US;Jay-Z|G|93|Rap US;Nas|M|92|Rap US;Kanye West|G|92|Rap US;Snoop Dogg|A|91|Rap US;Drake|D|91|Rap US;Booba|A|91|Rap FR;Lil Wayne|M|90|Rap US;J. Cole|M|90|Rap US;PNL|G|90|Rap FR;Travis Scott|A|89|Rap US;Nekfeu|M|89|Rap FR;MC Solaar|M|89|Rap FR;Orelsan|M|88|Rap FR;Damso|M|88|Rap FR;Jul|A|88|Rap FR;Ninho|A|88|Rap FR;50 Cent|A|88|Rap US;Nicki Minaj|A|88|Rap US;Tyler, the Creator|G|87|Rap US;Post Malone|D|86|Rap US;Busta Rhymes|M|86|Rap US;Ice Cube|A|86|Rap US;Juice WRLD|D|85|Rap US;SCH|A|85|Rap FR;Kaaris|A|85|Rap FR;Vald|M|85|Rap FR;Oxmo Puccino|M|85|Rap FR;Kery James|G|85|Rap FR;Method Man|M|85|Rap US;Future|A|84|Rap US;21 Savage|A|84|Rap US;Freeze Corleone|M|84|Rap FR;Alpha Wann|M|84|Rap FR;Soprano|D|84|Rap FR;Rohff|M|84|Rap FR;Cardi B|A|83|Rap US;A$AP Rocky|A|83|Rap US;Megan Thee Stallion|A|82|Rap US;Lil Uzi Vert|A|82|Rap US;Lomepal|M|82|Rap FR;Hamza|D|82|Rap FR;Gazo|A|82|Rap FR;Niska|A|82|Rap FR;Médine|G|82|Rap FR;Maes|A|80|Rap FR;Naps|A|80|Rap FR;Disiz|M|78|Rap FR;Sadek|A|78|Rap FR");
+    uniAdd("chan", "Michael Jackson|A|97|Pop;Freddie Mercury|D|97|Rock;Whitney Houston|D|95|R&B;Elvis Presley|A|94|Rock;Beyoncé|A|94|R&B;Taylor Swift|G|94|Pop;Aretha Franklin|D|94|Soul;Adele|D|93|Pop;Céline Dion|D|93|Variété;Prince|G|93|Pop;Stevie Wonder|G|93|Soul;Bob Marley|G|93|Reggae;John Lennon|G|93|Rock;Édith Piaf|D|93|Chanson FR;Rihanna|A|92|Pop;Madonna|A|92|Pop;Mariah Carey|D|92|R&B;David Bowie|G|92|Rock;Paul McCartney|G|92|Rock;Frank Sinatra|D|92|Jazz;Jacques Brel|G|92|Chanson FR;Elton John|G|91|Pop;Lady Gaga|A|91|Pop;The Weeknd|D|91|R&B;Charles Aznavour|G|91|Chanson FR;Johnny Hallyday|A|91|Rock;Serge Gainsbourg|G|91|Chanson FR;Bruno Mars|A|90|Pop;Ariana Grande|D|90|Pop;Stromae|G|90|Chanson FR;Bad Bunny|A|89|Latino;Ed Sheeran|G|89|Pop;Billie Eilish|G|89|Pop;Shakira|A|88|Latino;Mylène Farmer|A|88|Chanson FR;Maître Gims|D|88|Pop FR;Dalida|D|88|Chanson FR;Dua Lipa|A|87|Pop;Harry Styles|A|87|Pop;Aya Nakamura|A|87|Pop FR;Justin Bieber|A|86|Pop;Francis Cabrel|G|86|Chanson FR;Lana Del Rey|G|86|Pop;Claude François|A|86|Chanson FR;Katy Perry|A|85|Pop;Sam Smith|D|85|Pop;SZA|D|85|R&B;Burna Boy|A|85|Afrobeats;Joe Dassin|D|85|Chanson FR;Angèle|G|84|Pop FR;Julien Doré|G|83|Pop FR;Michel Sardou|A|82|Chanson FR;Renaud|G|82|Chanson FR;Patrick Bruel|A|82|Chanson FR;Indila|D|82|Pop FR;Dadju|D|82|R&B FR;Zaz|D|80|Chanson FR;Selena Gomez|A|78|Pop;Louane|D|78|Pop FR;Vianney|G|78|Pop FR;Christophe Maé|G|78|Pop FR;Black M|M|78|Rap FR");
+
+    /* ===== v5 : nouveaux cosmétiques d'avatar (Passe Premium et Ultra) ===== */
+    AVI.acc.push(["headset", "Casque", -1], ["shades", "Lunettes de soleil", -1], ["halo", "Auréole", -1], ["wings", "Ailes", -1], ["mask", "Masque", -1]);
+    AVI.frame.push(["fire", "Flammes", -1], ["rainbow", "Arc-en-ciel", -1], ["galaxy", "Galaxie", -1]);
+    AVI.emb.push(["💎", "Diamant", -1], ["🐉", "Dragon", -1], ["🌟", "Super étoile", -1], ["🏆", "Trophée", -1], ["⚡", "Éclair", -1]);
+    {
+      const _av = avSVG;
+      avSVG = function (a) {
+        let s = _av(a), x = ""; const L = s.lastIndexOf("</g>");
+        if (a.acc === "headset") x = '<path d="M31 46Q31 22 50 22Q69 22 69 46" fill="none" stroke="#222" stroke-width="4"/><rect x="28" y="42" width="7" height="14" rx="3" fill="#222"/><rect x="65" y="42" width="7" height="14" rx="3" fill="#222"/>';
+        if (a.acc === "shades") x = '<rect x="35" y="42" width="13" height="8" rx="3" fill="#111"/><rect x="52" y="42" width="13" height="8" rx="3" fill="#111"/><path d="M48 46h4" stroke="#111" stroke-width="2"/>';
+        if (a.acc === "halo") x = '<ellipse cx="50" cy="14" rx="16" ry="4" fill="none" stroke="#ffd700" stroke-width="3"/>';
+        if (a.acc === "mask") x = '<rect x="34" y="40" width="32" height="11" rx="5" fill="#111"/><rect x="38" y="43" width="9" height="4" fill="#fff"/><rect x="53" y="43" width="9" height="4" fill="#fff"/>';
+        s = s.slice(0, L) + x + s.slice(L);
+        if (a.acc === "wings") s = s.replace('fill="#1a1a26"/>', 'fill="#1a1a26"/><path d="M20 70Q4 50 8 36Q22 46 30 62ZM80 70Q96 50 92 36Q78 46 70 62Z" fill="#fff" opacity=".9"/>');
+        const fm = { fire: "#ff5a1f", galaxy: "#7b2ff7" };
+        if (fm[a.frame]) s = s.replace("</svg>", `<circle cx="50" cy="50" r="47" fill="none" stroke="${fm[a.frame]}" stroke-width="5"/></svg>`);
+        if (a.frame === "rainbow") s = s.replace("</svg>", '<defs><linearGradient id="rbw" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff4d4d"/><stop offset=".35" stop-color="#ffd700"/><stop offset=".7" stop-color="#2ecc71"/><stop offset="1" stop-color="#3498db"/></linearGradient></defs><circle cx="50" cy="50" r="47" fill="none" stroke="url(#rbw)" stroke-width="5"/></svg>');
+        return s;
+      };
+    }
+
+    /* ===== v5 : Passe de Combat à 3 niveaux (Gratuit / Premium / Ultra) achetable avec les pièces ===== */
+    const PASSP = { 3: "acc:headset", 6: "frame:fire", 9: "emb:💎", 10: "theme:pink", 12: "acc:shades", 15: "emb:🐉", 18: "frame:rainbow", 20: "theme:green", 24: "acc:halo", 30: "coins:1500" };
+    const PASSU = { 4: "acc:mask", 8: "frame:galaxy", 10: "emb:🌟", 14: "acc:wings", 16: "theme:bronze", 20: "emb:🏆", 25: "emb:⚡", 30: "coins:4000" };
+    const PASS_PRICE = [0, 1500, 4000], PASS_NAME = ["Gratuit", "💎 Premium", "👑 Ultra"], PKEY = ["claimed", "cp", "cu"];
+    function rLabel(x) { const [c, k] = x.split(":"); if (c === "coins") return k + " 🪙"; if (c === "theme") return "Thème " + k; const it = AVI[c] && AVI[c].find(i => i[0] === k); return (it ? it[1] : k) + " (" + ({ acc: "accessoire", frame: "cadre", emb: "emblème" })[c] + ")"; }
+    function passRT(t, l) { if (t === 0) return passR(l); const x = (t === 1 ? PASSP : PASSU)[l]; if (x) return [x, rLabel(x)]; const c = t === 1 ? 30 + 8 * l : 60 + 15 * l; return ["coins:" + c, c + " 🪙"]; }
+    function pfGiveT(u, t, l) { const r = passRT(t, l)[0]; if (r.startsWith("coins:")) u.p.coins += +r.slice(6); else if (!u.p.own.includes(r)) u.p.own.push(r); (u.p[PKEY[t]] = u.p[PKEY[t]] || []).push(l); }
+    function pfClaimT(t, l) { const u = pfMe(); if (!u) return; const p = u.p; if (p.lvl < l || (p.tier || 0) < t || (p[PKEY[t]] || []).includes(l)) return; pfGiveT(u, t, l); pfPut(u); pfRefresh(); pfToast("🎁 " + passRT(t, l)[1]); pfView("pass"); }
+    function pfClaimAll() {
+      const u = pfMe(); let n = 0;
+      for (let t = 0; t <= (u.p.tier || 0); t++) for (let l = 1; l <= Math.min(30, u.p.lvl); l++) if (!(u.p[PKEY[t]] || []).includes(l)) { pfGiveT(u, t, l); n++; }
+      if (!n) { pfToast("Rien à réclamer pour l'instant."); return; }
+      pfPut(u); pfRefresh(); pfToast("🎁 " + n + " récompense(s) réclamée(s) !"); pfView("pass");
+    }
+    function pfBuyPass(t) {
+      const u = pfMe(), p = u.p, cur = p.tier || 0; if (cur >= t) return;
+      const price = PASS_PRICE[t] - PASS_PRICE[cur];
+      if (p.coins < price) { pfToast("Pas assez de pièces (" + price + " 🪙 requis)."); return; }
+      p.coins -= price; p.tier = t; pfPut(u); pfRefresh(); pfToast("✅ " + PASS_NAME[t] + " activé ! Bonus d'XP et récompenses en plus."); pfView("pass");
+    }
+    function pfPassH() {
+      const u = pfMe(), p = u.p, tier = p.tier || 0; let c = "";
+      for (let l = 1; l <= 30; l++) {
+        const rows = [0, 1, 2].map(t => { const r = passRT(t, l), cl = (p[PKEY[t]] || []).includes(l), ok = p.lvl >= l && tier >= t; return `<div class="pf-rw ${["free", "prem", "ult"][t]} ${ok || cl ? "" : "lk"}"><span>${PI[r[0].split(":")[0]]} ${r[1]}</span>${cl ? "✔" : ok ? `<button class="game-btn" style="padding:3px 8px;font-size:.6rem" onclick="pfClaimT(${t},${l})">Prendre</button>` : "🔒"}</div>`; }).join("");
+        c += `<div class="pf-lv ${l === p.lvl ? "cur" : ""} ${p.lvl >= l ? "ok" : ""}"><b>${l}</b>${rows}</div>`;
+      }
+      return `<div class="row"><div><div class="settings-label">Ton passe : ${PASS_NAME[tier]}</div><div class="settings-desc">Niveau ${p.lvl} · ${p.xp}/${XPN(p.lvl)} XP · ${tier === 2 ? "+25 %" : tier === 1 ? "+10 %" : "pas de bonus"} d'XP et de pièces gagnés</div></div><div class="settings-select-group">${tier < 1 ? `<button class="game-btn" style="padding:8px 14px" onclick="pfBuyPass(1)">💎 Premium · ${PASS_PRICE[1]} 🪙</button>` : ""}${tier < 2 ? `<button class="game-btn" style="padding:8px 14px" onclick="pfBuyPass(2)">👑 Ultra · ${PASS_PRICE[2] - PASS_PRICE[tier]} 🪙</button>` : ""}</div></div><div class="pf-bar"><i style="width:${p.xp / XPN(p.lvl) * 100}%"></i></div><div class="pf-track" id="pf-track">${c}</div><button class="game-btn" style="padding:10px" onclick="pfClaimAll()">🎁 Tout réclamer</button>`;
+    }
+    { const _pa = pfAdd; pfAdd = function (c, x) { const u = pfMe(), m = u ? [1, 1.1, 1.25][u.p.tier || 0] : 1; return _pa(Math.round(c * m), Math.round(x * m)); }; }
+    { const _pr = pfRefresh; pfRefresh = function () { _pr(); const u = pfMe(); if (u && u.p.tier) document.getElementById("sb-coins").textContent += u.p.tier === 2 ? " · 👑 Ultra" : " · 💎 Premium"; }; }
+
+    /* ===== v5 : hub en plein écran avec onglets ===== */
+    PFT.save = "Sauvegarde";
+    const PFTABS = [["hub", "🏠", "Accueil"], ["avatar", "🧑‍🎨", "Avatar"], ["pass", "🏆", "Passe"], ["quests", "🎯", "Quêtes"], ["shop", "🛒", "Boutique"], ["stats", "📊", "Stats"], ["save", "💾", "Sauvegarde"], ["prof", "👤", "Profil"]];
+    function pfView(n) {
+      if (!pfMe()) return;
+      mmq("pf-title").textContent = PFT[n] || "Profil";
+      mmq("pf-body").innerHTML = `<div class="pf-tabs">${PFTABS.map(t => `<button class="opt-btn ${t[0] === n ? "selected" : ""}" onclick="pfView('${t[0]}')">${t[1]} ${t[2]}</button>`).join("")}</div>` + ({ hub: pfHubH, avatar: pfAv, pass: pfPassH, quests: pfQ, shop: pfShop, stats: pfStats, prof: pfProf, save: pfSave })[n]();
+      if (n === "pass") { const e = document.querySelector("#pf-track .cur"); if (e) e.scrollIntoView({ inline: "center", block: "nearest" }); }
+      updateFocusableElements();
+    }
+
+    /* ===== v5 : configuration du Mercato en onglets ===== */
+    const GRP = { cartes: ["size", "uni", "db", "rar", "rounds", "pos"], ench: ["budget", "st", "inc", "timer", "rev", "myPay"], opt: ["mode", "hints", "gate", "ai", "style", "tr"] };
+    const CTABS = [["cartes", "🃏 Cartes"], ["ench", "💰 Enchères"], ["opt", "⚙️ Options"]];
+    let SOLOT = "cartes";
+    const cfgTabs = (cur, fn) => `<div class="pf-tabs">${CTABS.map(t => `<button class="opt-btn ${cur === t[0] ? "selected" : ""}" onclick="${fn}('${t[0]}')">${t[1]}</button>`).join("")}</div>`;
+    function lpCfg() {
+      const uc = LP.g === "uc"; if (!uc) lpFix(); LP.tab = LP.tab || "cartes";
+      mmq("lp-body").innerHTML = (uc ? "" : `<div class="mm-tag" style="align-self:center">${SALE[MC.sale].i} ${SALE[MC.sale].n} · ${LP.n} joueurs</div>${cfgTabs(LP.tab, "lpTab")}`)
+        + (uc ? rowsH(UC_CFG, UCC, "ucSet") : rowsM(MM_CFG.filter(r => r[3] !== "S" && GRP[LP.tab].includes(r[1]))))
+        + `<div style="display:flex;gap:10px"><button class="game-btn" style="flex:1;padding:12px" onclick="lpNames()">Retour</button><button class="game-btn" style="flex:2;padding:12px" onclick="${uc ? "ucStart()" : "lmStart()"}">Lancer la partie 🚀</button></div>`;
+      updateFocusableElements();
+    }
+    function lpTab(t) { LP.tab = t; lpCfg(); }
+    function soloTab(t) { SOLOT = t; mmCfgBuild(); }
+    function mmCfgBuild() { const s = MC.sale; MC.sale = "classic"; mmq("mm-cfg-body").innerHTML = cfgTabs(SOLOT, "soloTab") + rowsM(MM_CFG.filter(r => r[3] !== "L" && GRP[SOLOT].includes(r[1]))); MC.sale = s; updateFocusableElements(); }
+
+    /* ===== v5 : bonus quotidien (série de connexion) et vibrations ===== */
+    function pfDaily() {
+      const u = pfMe(); if (!u) return;
+      const d = new Date().toISOString().slice(0, 10); if (u.p.dl === d) return;
+      const y = new Date(Date.now() - 864e5).toISOString().slice(0, 10);
+      u.p.sk = u.p.dl === y ? Math.min((u.p.sk || 0) + 1, 7) : 1; u.p.dl = d;
+      const c = 20 + 10 * u.p.sk; u.p.coins += c; pfPut(u); pfRefresh(); pfToast("🎁 Bonus du jour : +" + c + " 🪙 (série " + u.p.sk + "/7)");
+    }
+    { const _ai = auIn; auIn = function (u) { _ai(u); setTimeout(pfDaily, 900); }; }
+    document.addEventListener("DOMContentLoaded", () => setTimeout(pfDaily, 1500));
+    const vib = n => { try { navigator.vibrate && navigator.vibrate(n); } catch (e) {} };
+    { const _g = lmGate; lmGate = function (...a) { vib([60, 40, 60]); _g(...a); }; }
+  
+    /* ===== v6 : correctif Mytho — si tout le monde refuse, le conteur garde la carte ===== */
+    function myEnd(w) {
+      const c = M.cur, nar = M.pl[M.nar], lie = M.ann.o > c.o + 2 || "CREL".indexOf(M.ann.r) > "CREL".indexOf(c.r);
+      M.busy = true; M.ph = "rev"; mmReveal(c);
+      mmLog("🎭 La vraie carte : " + c.n + " (" + MM_R[c.r].n + ", " + c.o + ") — " + (lie ? "le conteur a BLUFFÉ !" : "le conteur disait vrai."));
+      if (w) {
+        const pr = MC.sale === "myboid" ? myPrice() : 0; w.b -= pr; if (MC.myPay === "n") nar.b += pr; w.t.push(Object.assign({}, c, { paid: pr }));
+        if (pr) mmLog("💸 " + w.n + " paie " + pr + " M€" + (MC.myPay === "n" ? " à " + nar.n : " à la banque") + ".");
+        if (lie) { nar.pts++; mmLog("😈 " + nar.n + " a berné " + w.n + " (+1 point)."); } else { w.pts++; mmLog("🤝 " + w.n + " a eu raison de croire (+1 point)."); }
+      } else {
+        if (lie) { M.ref.forEach(i => M.pl[i].pts++); mmLog("🕵️ Bien vu : " + M.ref.map(i => M.pl[i].n).join(", ") + " ont flairé le mytho (+1 point)."); }
+        if (mmCan(nar.t, c)) { nar.t.push(Object.assign({}, c, { paid: 0 })); mmLog("🙅 Personne n'en veut : " + nar.n + " garde la carte" + (lie ? " (et se retrouve avec son bluff sur les bras !)" : " !")); }
+        else mmLog("🗑️ Personne n'en veut et " + nar.n + " n'a pas de place pour ce poste : carte défaussée.");
+      }
+      lmRender(); lmAct();
+      const m = M; setTimeout(() => { if (live(m)) lmNext(); }, 3500);
+    }
+
+    /* ===== v6 : plus de quêtes (semaine) et succès ===== */
+    const WQ = [["w_play", "Jouer 10 parties", 10, 300, 150], ["w_win", "Gagner 5 parties", 5, 350, 200], ["w_buy", "Acheter 15 cartes", 15, 300, 150], ["w_epic", "Acheter 3 cartes épiques ou légendaires", 3, 400, 250], ["w_local", "Jouer 4 parties en local", 4, 300, 180], ["w_myth", "Jouer 3 parties de Mytho", 3, 320, 200], ["w_uc", "Jouer 3 parties d'Undercover", 3, 280, 160], ["w_login", "Te connecter 4 jours", 4, 250, 150]];
+    const WEV = { play: "w_play", win: "w_win", buy: "w_buy", epic: "w_epic", local: "w_local", myth: "w_myth", uc: "w_uc", login: "w_login" };
+    const wkKey = () => { const d = new Date(), t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())), n = t.getUTCDay() || 7; t.setUTCDate(t.getUTCDate() + 4 - n); const y = new Date(Date.UTC(t.getUTCFullYear(), 0, 1)); return t.getUTCFullYear() + "-W" + Math.ceil(((t - y) / 864e5 + 1) / 7); };
+    function pfWQ(u) {
+      const k = wkKey(); if (u.p.wq && u.p.wq.wk === k) return u.p.wq;
+      let h = 0; for (const ch of k + u.email) h = (h * 31 + ch.charCodeAt(0)) % 9973;
+      const pick = []; while (pick.length < 3) { h = (h * 7 + 13) % 9973; const id = WQ[h % WQ.length][0]; if (!pick.includes(id)) pick.push(id); }
+      u.p.wq = { wk: k, items: pick, prog: {}, done: {} }; return u.p.wq;
+    }
+    function pfEvW(t) {
+      const u = pfMe(); if (!u) return;
+      const q = pfWQ(u), id = WEV[t]; if (id && q.items.includes(id)) q.prog[id] = (q.prog[id] || 0) + 1;
+      const ac = u.p.ac = u.p.ac || {}; if (["buy", "epic", "myth", "uc"].includes(t)) ac[t] = (ac[t] || 0) + 1;
+      pfPut(u);
+    }
+    { const _pe = pfEv; pfEv = function (t) { _pe(t); pfEvW(t); }; }
+    { const _pg = pfGame; pfGame = function (k, w) { _pg(k, w); if (k === "uc") pfEv("uc"); if (k === "lm" && (MC.sale === "mytho" || MC.sale === "myboid")) pfEv("myth"); }; }
+    { const _pd = pfDaily; pfDaily = function () { const u = pfMe(), b = u && u.p.dl; _pd(); const a = pfMe(); if (a && a.p.dl !== b) pfEvW("login"); }; }
+    const qRows = (q, list, fn) => q.items.map(id => { const d = list.find(x => x[0] === id), pg = Math.min(q.prog[id] || 0, d[2]), ok = pg >= d[2]; return `<div class="row"><div style="flex:1;min-width:180px"><div class="settings-label">🎯 ${d[1]}</div><div class="pf-bar"><i style="width:${pg / d[2] * 100}%"></i></div><div class="settings-desc">${pg}/${d[2]} · +${d[3]} 🪙 · +${d[4]} XP</div></div>${q.done[id] ? '<span class="tag ok">Réclamée</span>' : `<button class="game-btn" style="padding:8px 14px" ${ok ? "" : "disabled"} onclick="${fn}('${id}')">Réclamer</button>`}</div>`; }).join("");
+    function pfQ() {
+      const u = pfMe(), q = pfQuests(u), w = pfWQ(u); pfPut(u);
+      return `<h3 class="sh">🌅 Quêtes du jour</h3>${qRows(q, QP, "pfQClaim")}<h3 class="sh">📅 Quêtes de la semaine</h3>${qRows(w, WQ, "pfWClaim")}<p class="settings-desc" style="text-align:center">Les quêtes du jour changent chaque jour, celles de la semaine chaque lundi.</p>`;
+    }
+    function pfWClaim(id) {
+      const u = pfMe(), q = pfWQ(u), d = WQ.find(x => x[0] === id);
+      if (q.done[id] || (q.prog[id] || 0) < d[2]) return;
+      q.done[id] = 1; u.p.coins += d[3]; pfPut(u); const up = pfAdd(0, d[4]);
+      pfToast("📅 +" + d[3] + " 🪙 +" + d[4] + " XP" + (up ? " ⭐ Niveau " + up + " !" : "")); pfView("quests");
+    }
+    const ACH = [["a_p10", "Débutant", "Jouer 10 parties", "games", 10, 100], ["a_p50", "Habitué", "Jouer 50 parties", "games", 50, 400], ["a_w10", "Vainqueur", "Gagner 10 parties", "wins", 10, 200], ["a_w50", "Champion", "Gagner 50 parties", "wins", 50, 800], ["a_b25", "Collectionneur", "Acheter 25 cartes", "buy", 25, 250], ["a_e10", "Chasseur de légendes", "Acheter 10 cartes épiques ou légendaires", "epic", 10, 500], ["a_l10", "Niveau 10", "Atteindre le niveau 10", "lvl", 10, 300], ["a_l30", "Maître", "Atteindre le niveau 30", "lvl", 30, 1500], ["a_t1", "VIP", "Acheter le passe Premium", "tier", 1, 300], ["a_t2", "Ultra VIP", "Acheter le passe Ultra", "tier", 2, 800], ["a_my", "Menteur né", "Jouer 5 parties de Mytho", "myth", 5, 300], ["a_uc", "Espion", "Jouer 10 parties d'Undercover", "uc", 10, 300], ["a_sk", "Fidèle", "Série de connexion de 7 jours", "sk", 7, 500]];
+    const achVal = (p, k) => k === "games" ? p.st.g : k === "wins" ? p.st.w : k === "lvl" ? p.lvl : k === "tier" ? (p.tier || 0) : k === "sk" ? (p.sk || 0) : ((p.ac || {})[k] || 0);
+    function pfAch() {
+      const p = pfMe().p, dn = p.acd || [];
+      return ACH.map(a => { const v = Math.min(achVal(p, a[3]), a[4]), ok = v >= a[4], d = dn.includes(a[0]); return `<div class="row"><div style="flex:1;min-width:180px"><div class="settings-label">🏅 ${a[1]}</div><div class="pf-bar"><i style="width:${v / a[4] * 100}%"></i></div><div class="settings-desc">${a[2]} · ${v}/${a[4]} · +${a[5]} 🪙</div></div>${d ? '<span class="tag ok">✔</span>' : `<button class="game-btn" style="padding:8px 14px" ${ok ? "" : "disabled"} onclick="pfAchClaim('${a[0]}')">Réclamer</button>`}</div>`; }).join("");
+    }
+    function pfAchClaim(id) {
+      const u = pfMe(), a = ACH.find(x => x[0] === id); if (!a) return; const p = u.p;
+      if ((p.acd || []).includes(id) || achVal(p, a[3]) < a[4]) return;
+      (p.acd = p.acd || []).push(id); p.coins += a[5]; pfPut(u); pfRefresh(); pfToast("🏅 +" + a[5] + " 🪙"); pfView("ach");
+    }
+    PFT.ach = "Succès"; PFTABS.splice(4, 0, ["ach", "🏅", "Succès"]);
+    function pfView(n) {
+      if (!pfMe()) return;
+      mmq("pf-title").textContent = PFT[n] || "Profil";
+      mmq("pf-body").innerHTML = `<div class="pf-tabs">${PFTABS.map(t => `<button class="opt-btn ${t[0] === n ? "selected" : ""}" onclick="pfView('${t[0]}')">${t[1]} ${t[2]}</button>`).join("")}</div>` + ({ hub: pfHubH, avatar: pfAv, pass: pfPassH, quests: pfQ, ach: pfAch, shop: pfShop, stats: pfStats, prof: pfProf, save: pfSave })[n]();
+      if (n === "pass") { const e = document.querySelector("#pf-track .cur"); if (e) e.scrollIntoView({ inline: "center", block: "nearest" }); }
+      updateFocusableElements();
+    }
+
+    /* ===== v6 : qualité graphique (Auto / Éco / Normal / Élevé / Ultra) ===== */
+    window.QLV = 2;
+    const SPK = [0, 0, 25, 55];
+    function qClasses(lv) { const b = document.body; [0, 1, 2, 3].forEach(i => b.classList.toggle("qlv-" + i, i === lv)); b.classList.toggle("lite", lv === 0); b.classList.toggle("mode-potato", lv === 0); }
+    function qApply(lv) {
+      window.QLV = lv; qClasses(lv);
+      try { generateSparkles(SPK[lv]); } catch (e) {}
+      const bg = document.getElementById("animated-bg"); if (bg) bg.classList.toggle("paused-fx", lv < 2);
+      const m = localStorage.getItem("elite_q") || "auto";
+      document.querySelectorAll("[data-q]").forEach(x => x.classList.toggle("selected", x.dataset.q === m));
+    }
+    const qMeasure = ms => new Promise(res => { let n = 0; const t0 = performance.now(); const f = t => { n++; if (t - t0 >= ms) res(n * 1000 / (t - t0)); else requestAnimationFrame(f); }; requestAnimationFrame(f); });
+    let qTok = 0;
+    async function qAuto() {
+      const tok = ++qTok; let lv = matchMedia("(pointer:coarse)").matches ? 2 : 3; qApply(lv);
+      for (let i = 0; i < 3 && lv > 1; i++) { await new Promise(r => setTimeout(r, 900)); if (tok !== qTok || document.hidden) break; const fps = await qMeasure(1500); if (tok !== qTok || fps >= 42) break; lv--; qApply(lv); }
+    }
+    function qSet(m) { localStorage.setItem("elite_q", m); qTok++; if (m === "auto") qAuto(); else qApply(+m); }
+    function setBgQuality(q, btn) { if (btn) { btn.parentElement.querySelectorAll(".opt-btn").forEach(b => b.classList.remove("selected")); btn.classList.add("selected"); } qSet(String({ potato: 0, eco: 1, high: 2, ultra: 3 }[q])); }
+    { const _st = setTheme; setTheme = function (n) { _st(n); qClasses(window.QLV); }; }
+    document.addEventListener("visibilitychange", () => document.body.classList.toggle("paused", document.hidden));
+
+    /* ===== v6 : fond animé (les modes de jeu défilent aux couleurs du thème) ===== */
+    const MODES = [["🔨", "Enchères"], ["🕵️", "Undercover"], ["⚽", "Mercato Royal"], ["🤥", "Mytho"], ["✉️", "Scellée"], ["⏬", "Hollandaise"], ["🎮", "Jeux vidéo"], ["🌀", "Animés"], ["📚", "Mangas"], ["📺", "Séries"], ["🎬", "Films"], ["🎤", "Rappeurs"], ["🎵", "Chanteurs"], ["🏆", "Passe de Combat"], ["🧑‍🎨", "Avatar"], ["🎯", "Quêtes"]];
+    function mbBuild() {
+      const old = document.getElementById("mode-bg"); if (old) old.remove();
+      const rows = [0, 1, 2, 3].map(r => { const set = MODES.slice(r * 3).concat(MODES.slice(0, r * 3)), tiles = set.map(m => `<div class="mb-t"><i>${m[0]}</i>${m[1]}</div>`).join(""); return `<div class="mb-row">${tiles}${tiles}</div>`; }).join("");
+      document.getElementById("animated-bg").insertAdjacentHTML("afterend", `<div id="rays"></div><div id="mode-bg">${rows}</div>`);
+    }
+
+    /* ===== v6 : écran « Appuie pour jouer » (plein écran + paysage) ===== */
+    function lockL() { try { if (matchMedia("(pointer:coarse)").matches && screen.orientation && screen.orientation.lock) screen.orientation.lock("landscape").catch(() => {}); } catch (e) {} }
+    function sgGo() {
+      const d = document.documentElement;
+      try { const r = d.requestFullscreen || d.webkitRequestFullscreen; if (r) { const p = r.call(d, { navigationUI: "hide" }); if (p && p.then) p.then(lockL, lockL); else lockL(); } else lockL(); } catch (e) { lockL(); }
+      try { initAudio(); } catch (e) {}
+      document.getElementById("sg").style.display = "none";
+    }
+    document.addEventListener("DOMContentLoaded", () => {
+      mbBuild();
+      document.querySelectorAll("#pane-graphics .settings-row").forEach(r => { if (r.textContent.includes("Interface légère")) r.remove(); });
+      const ios = /iP(hone|ad|od)/.test(navigator.userAgent), sa = navigator.standalone || matchMedia("(display-mode:standalone)").matches;
+      document.getElementById("sg-h").textContent = ios && !sa ? "Sur iPhone : pour le plein écran, ajoute le jeu à l'écran d'accueil (Partager → Sur l'écran d'accueil)." : "Un appui lance le plein écran et le mode paysage (selon ton appareil).";
+      qSet(localStorage.getItem("elite_q") || "auto");
+    });
+  
+    /* ===== v7 : qualité graphique dans les Paramètres + démarrage sans à-coups ===== */
+    window.QREADY = Promise.resolve();
+    async function qAuto() {
+      const tok = ++qTok; let lv = matchMedia("(pointer:coarse)").matches ? 2 : 3; qApply(lv);
+      let done; window.QREADY = new Promise(r => { done = r; });
+      try { for (let i = 0; i < 2 && lv > 1; i++) { await new Promise(r => setTimeout(r, 600)); if (tok !== qTok || document.hidden) break; const fps = await qMeasure(1000); if (tok !== qTok || fps >= 45) break; lv--; qApply(lv); } }
+      finally { done(); }
+    }
+    function qSet(m) { localStorage.setItem("elite_q", m); qTok++; window.QREADY = Promise.resolve(); if (m === "auto") qAuto(); else qApply(+m); }
+    async function sgGo() {
+      const d = document.documentElement, b = document.getElementById("sg-b"); b.disabled = true; b.textContent = "Préparation…";
+      try { const r = d.requestFullscreen || d.webkitRequestFullscreen; if (r) { const p = r.call(d, { navigationUI: "hide" }); if (p && p.then) p.then(lockL, lockL); else lockL(); } else lockL(); } catch (e) { lockL(); }
+      try { initAudio(); } catch (e) {}
+      try { await Promise.race([window.QREADY, new Promise(r => setTimeout(r, 2500))]); } catch (e) {}
+      document.getElementById("sg").style.display = "none";
+    }
+    document.addEventListener("DOMContentLoaded", () => {
+      const qb = document.getElementById("q-bar"); if (qb) qb.remove();
+      const pane = document.getElementById("pane-graphics");
+      if (pane) {
+        [...pane.querySelectorAll(".settings-row")].forEach(r => { if (r.textContent.includes("Animations & Performance")) r.remove(); });
+        const m = localStorage.getItem("elite_q") || "auto";
+        pane.insertAdjacentHTML("afterbegin", `<div class="settings-row"><div><div class="settings-label">Qualité graphique</div><div class="settings-desc">Auto adapte l'ambiance à ton appareil. Éco = fond fixe · Normal · Élevé = lumières · Ultra = rayons et profondeur.</div></div><div class="settings-select-group">${[["Auto", "auto"], ["Éco", "0"], ["Normal", "1"], ["Élevé", "2"], ["Ultra", "3"]].map(o => `<button class="opt-btn ${m === o[1] ? "selected" : ""}" data-q="${o[1]}" onclick="qSet('${o[1]}')">${o[0]}</button>`).join("")}</div></div>`);
+      }
+      if (!matchMedia("(hover:hover)").matches) mouseTrailActive = false;
+    });
+
+    /* ===== v7 : Tirs au but (multijoueur local, 2 à 4 joueurs) ===== */
+    LPG.pk = { t: "Tirs au but", min: 2, max: 4 };
+    const PKC = { shots: 5, grid: 6, power: true, sudden: true };
+    const PK_CFG = [["Tirs par joueur", "shots", [["3", 3], ["5", 5], ["7", 7], ["10", 10]]], ["Grille du but", "grid", [["6 zones", 6], ["9 zones", 9]]], ["Tirs puissants (risque de rater)", "power", [["Oui", true], ["Non", false]]], ["Mort subite en cas d'égalité", "sudden", [["Oui", true], ["Non", false]]]];
+    let PK = null;
+    function pkSet(k, v, b) { PKC[k] = v; b.parentElement.querySelectorAll(".opt-btn").forEach(x => x.classList.remove("selected")); b.classList.add("selected"); }
+    function lpOpen(g) { LP = { g, n: 0, names: [] }; mmq("lp-title").textContent = LPG[g].t; closeModal("modal-local"); if (g === "mm") lpSale(); else if (g === "pk") lpCount(); else ucPre(); openModal("modal-lp"); }
+    function lpCount() {
+      const mm = LP.g === "mm", pk = LP.g === "pk", r = mm ? SALE[MC.sale].p : pk ? [2, 4] : [3, 12];
+      if (mm && r[0] === r[1]) { pfToast("ℹ️ " + SALE[MC.sale].n + " : " + r[0] + " joueurs obligatoires."); lpPick(r[0]); return; }
+      let b = ""; for (let i = (mm || pk) ? 2 : 3; i <= ((mm || pk) ? 4 : 12); i++) { const bad = i < r[0] || i > r[1]; b += `<button class="opt-btn ${bad ? "dis" : ""}" ${bad ? "disabled" : ""} style="padding:14px 20px;font-size:1rem" onclick="lpPick(${i})">${i}</button>`; }
+      mmq("lp-body").innerHTML = `<p style="text-align:center;color:var(--silver-main)">Veuillez choisir le nombre de joueurs${mm ? " — " + SALE[MC.sale].n : ""}</p><div class="settings-select-group" style="justify-content:center">${b}</div>${mm ? '<button class="game-btn alt" style="padding:10px" onclick="lpSale()">← Changer de type de vente</button>' : ""}`;
+      updateFocusableElements();
+    }
+    function lpCfg() {
+      const uc = LP.g === "uc", pk = LP.g === "pk"; if (!uc && !pk) lpFix(); LP.tab = LP.tab || "cartes";
+      const body = uc ? rowsH(UC_CFG, UCC, "ucSet")
+        : pk ? `<div class="mm-tag" style="align-self:center">🥅 Tirs au but · ${LP.n} joueurs</div>` + rowsH(PK_CFG, PKC, "pkSet")
+        : `<div class="mm-tag" style="align-self:center">${SALE[MC.sale].i} ${SALE[MC.sale].n} · ${LP.n} joueurs</div>${cfgTabs(LP.tab, "lpTab")}` + rowsM(MM_CFG.filter(r => r[3] !== "S" && GRP[LP.tab].includes(r[1])));
+      mmq("lp-body").innerHTML = body + `<div style="display:flex;gap:10px"><button class="game-btn" style="flex:1;padding:12px" onclick="lpNames()">Retour</button><button class="game-btn" style="flex:2;padding:12px" onclick="${uc ? "ucStart()" : pk ? "pkStart()" : "lmStart()"}">Lancer la partie 🚀</button></div>`;
+      updateFocusableElements();
+    }
+    function pkLog(m) { const l = mmq("pk-log"); l.innerHTML += m + "<br>"; l.scrollTop = l.scrollHeight; }
+    function pkStart() {
+      closeModal("modal-lp"); window.LASTG = "pk";
+      PK = { pl: LP.names.map(n => ({ n, g: 0, sh: [] })), r: 1, i: 0, N: PKC.shots, rows: PKC.grid === 9 ? 3 : 2, sd: false, dead: false, busy: false, ph: "" };
+      mmq("pk-log").innerHTML = ""; mmq("pk-pass").style.display = "none"; openModal("modal-pk");
+      pkLog("🔔 Tirs au but : " + LP.names.join(", ") + " — " + PK.N + " tirs chacun."); pkShot();
+    }
+    function pkShot() {
+      if (PK.dead) return;
+      const n = PK.pl.length;
+      if (PK.i >= n) {
+        PK.i = 0; PK.r++;
+        if (PK.r > PK.N) { const mx = Math.max(...PK.pl.map(p => p.g)), top = PK.pl.filter(p => p.g === mx).length; if (top === 1 || !PKC.sudden) { pkEnd(); return; } if (!PK.sd) { PK.sd = true; pkLog("⚡ Égalité : mort subite !"); } }
+      }
+      PK.k = PK.i; PK.g = (PK.i + 1 + ((PK.r - 1) % (n - 1))) % n; PK.kz = null; PK.gz = null; PK.kp = false; PK.res = null; PK.ph = "kick";
+      pkBuild();
+      pkGate(PK.k, "Tu es le tireur : choisis ton coin !", pkUI);
+    }
+    function pkScore() {
+      mmq("pk-sc").innerHTML = PK.pl.map((p, i) => `<div class="mm-tb ${i === PK.k ? "on" : ""}"><div class="mm-th"><b>${i === PK.k ? "⚽ " : i === PK.g ? "🧤 " : ""}${mmE(p.n)}</b><span>${p.g} but${p.g > 1 ? "s" : ""}</span></div><div style="letter-spacing:2px">${p.sh.join(" ") || "—"}</div></div>`).join("");
+    }
+    function pkBuild() {
+      mmq("pk-goal").innerHTML = `<div class="pk-net" style="grid-template-rows:repeat(${PK.rows},1fr)">${Array.from({ length: PK.rows * 3 }, (_, i) => `<button class="pk-cell" data-z="${i}" onclick="pkPick(${i})"></button>`).join("")}</div><div class="pk-ball" id="pk-ball">⚽</div><div class="pk-keeper" id="pk-keeper">🧤</div><div class="pk-res" id="pk-res"></div>`;
+      pkScore(); mmq("pk-rnd").textContent = (PK.sd ? "Mort subite · " : "") + "Tir " + (PK.sd ? PK.r : Math.min(PK.r, PK.N)) + (PK.sd ? "" : " / " + PK.N);
+      mmq("pk-turn").textContent = "🥅 " + PK.pl[PK.k].n + " tire contre " + PK.pl[PK.g].n; mmq("pk-act").innerHTML = "";
+    }
+    function pkGate(i, msg, cb) {
+      PK.busy = true; const o = mmq("pk-pass"); o.style.display = "flex";
+      o.innerHTML = `<div class="uc-word">📱 Passe l'appareil à<br><b>${mmE(PK.pl[i].n)}</b><br><small>${msg}</small></div><button class="game-btn" style="padding:16px 28px" onclick="pkGo()">Je suis ${mmE(PK.pl[i].n)} ▶</button>`;
+      PK.gcb = cb; vib([60, 40, 60]); updateFocusableElements();
+    }
+    function pkGo() { mmq("pk-pass").style.display = "none"; PK.busy = false; const f = PK.gcb; PK.gcb = null; if (f) f(); }
+    function pkUI() {
+      const a = mmq("pk-act"); PK.sel = null;
+      document.querySelectorAll(".pk-cell").forEach(c => { c.classList.remove("sel"); c.textContent = ""; });
+      if (PK.ph === "kick") { mmq("pk-turn").textContent = "🎯 " + PK.pl[PK.k].n + " : choisis où tirer"; a.innerHTML = (PKC.power ? `<div class="settings-select-group"><button class="opt-btn selected" id="pk-p0" onclick="pkPow(false)">🎯 Précis</button><button class="opt-btn" id="pk-p1" onclick="pkPow(true)">💥 Puissant</button></div>` : "") + `<button class="game-btn" onclick="pkOk()">✅ Valider mon tir</button>`; }
+      else { mmq("pk-turn").textContent = "🧤 " + PK.pl[PK.g].n + " : choisis où plonger"; a.innerHTML = `<button class="game-btn" onclick="pkOk()">✅ Valider mon plongeon</button>`; }
+      updateFocusableElements();
+    }
+    function pkPick(z) {
+      if (PK.busy || PK.res || (PK.ph !== "kick" && PK.ph !== "keep")) return;
+      PK.sel = z; document.querySelectorAll(".pk-cell").forEach(c => { const on = +c.dataset.z === z; c.classList.toggle("sel", on); c.textContent = on ? (PK.ph === "kick" ? "🎯" : "🧤") : ""; });
+    }
+    function pkPow(v) { PK.kp = v; mmq("pk-p0").classList.toggle("selected", !v); mmq("pk-p1").classList.toggle("selected", v); }
+    function pkOk() {
+      if (PK.sel == null) { pfToast("Choisis d'abord une zone dans le but."); return; }
+      if (PK.ph === "kick") { PK.kz = PK.sel; PK.ph = "keep"; mmq("pk-act").innerHTML = ""; document.querySelectorAll(".pk-cell").forEach(c => { c.classList.remove("sel"); c.textContent = ""; }); pkGate(PK.g, "Tu es le gardien : choisis où plonger !", pkUI); }
+      else { PK.gz = PK.sel; pkResolve(); }
+    }
+    const pkPos = i => { const g = mmq("pk-goal"), c = g.querySelectorAll(".pk-cell")[i], a = g.getBoundingClientRect(), b = c.getBoundingClientRect(); return [b.left - a.left + b.width / 2, b.top - a.top + b.height / 2]; };
+    function pkSnd(res) { try { if (!set.sfx) return; au(); if (res === "goal") [523, 659, 784].forEach((f, i) => tone(f, i * .08, .3, "triangle", sv)); else if (res === "save") tone(180, 0, .25, "sawtooth", sv); else tone(300, 0, .4, "sine", sv); } catch (e) {} }
+    function pkResolve() {
+      PK.ph = "res"; PK.busy = true;
+      const z = PK.kz, d = PK.gz, zr = Math.floor(z / 3), zc = z % 3, dr = Math.floor(d / 3), dc = d % 3, pw = PK.kp;
+      let miss = (pw ? .18 : .05) + (zr === 0 && zc !== 1 ? .07 : 0), res;
+      if (Math.random() < miss) res = "miss";
+      else { const same = z === d, adj = !same && ((zr === dr && Math.abs(zc - dc) === 1) || (zc === dc && Math.abs(zr - dr) === 1)), sv = same ? (pw ? .7 : .92) : adj ? (pw ? .1 : .25) : 0; res = Math.random() < sv ? "save" : "goal"; }
+      PK.res = res;
+      document.querySelectorAll(".pk-cell").forEach(c => { c.disabled = true; });
+      const [bx, by] = pkPos(z), [kx, ky] = pkPos(d), ball = mmq("pk-ball"), kp = mmq("pk-keeper");
+      requestAnimationFrame(() => { ball.style.left = bx + "px"; ball.style.top = (res === "miss" ? -30 : by) + "px"; kp.style.left = kx + "px"; kp.style.top = ky + "px"; });
+      const k = PK.pl[PK.k]; k.sh.push(res === "goal" ? "⚽" : res === "save" ? "🧤" : "❌"); if (res === "goal") k.g++;
+      const msg = res === "goal" ? "⚽ BUT !" : res === "save" ? "🧤 ARRÊT !" : "❌ HORS CADRE !";
+      setTimeout(() => { if (PK.dead) return; const r = mmq("pk-res"); if (r) { r.textContent = msg; r.classList.add("on"); } mmq("pk-turn").textContent = msg; pkSnd(res); vib(res === "goal" ? [120, 60, 120] : 80); pkScore(); pkLog(`${msg} ${PK.pl[PK.k].n} (${pw ? "puissant" : "précis"}) contre ${PK.pl[PK.g].n}.`); }, 650);
+      setTimeout(() => { if (PK.dead) return; PK.i++; pkShot(); }, 3000);
+    }
+    function pkEnd() {
+      PK.dead = true;
+      const rows = PK.pl.map(p => ({ n: p.n, g: p.g, sh: p.sh })).sort((a, b) => b.g - a.g), mx = rows[0].g, win = rows.filter(r => r.g === mx);
+      pfGame("pk", win.length === 1 && ((pfMe() || {}).pseudo || "").toLowerCase() === win[0].n.toLowerCase());
+      mmq("mm-end-t").textContent = "Fin des tirs au but";
+      mmq("mm-end").innerHTML = `<div style="text-align:center;font-size:1.05rem;font-weight:800;color:var(--success-green)">${win.length === 1 ? "🏆 " + mmE(win[0].n) + " gagne la séance !" : "🤝 Égalité entre " + win.map(w => mmE(w.n)).join(", ")}</div>`
+        + rows.map((r, i) => `<div class="settings-row"><div><div class="settings-label">${["🥇", "🥈", "🥉"][i] || (i + 1) + "."} ${mmE(r.n)}</div><div class="settings-desc">${r.sh.join(" ")}</div></div><b style="color:var(--gold-light);font-size:1.1rem">${r.g}</b></div>`).join("");
+      closeModal("modal-pk"); openModal("modal-mm-end");
+    }
+    function pkQuit() { if (PK) PK.dead = true; closeModal("modal-pk"); }
+    function mmReplay() { closeModal("modal-mm-end"); if (window.LASTG === "pk") { openModal("modal-lp"); lpCfg(); return; } if (M && M.loc) { openModal("modal-lp"); lpCfg(); } else mmOpenCfg(); }
+    { const a = lmStart; lmStart = function () { window.LASTG = "mm"; mmq("mm-end-t").textContent = "Fin du Mercato"; a(); }; }
+    { const b = mmStart; mmStart = function () { window.LASTG = "mm"; mmq("mm-end-t").textContent = "Fin du Mercato"; b(); }; }
   </script>
 </body>
 </html>
