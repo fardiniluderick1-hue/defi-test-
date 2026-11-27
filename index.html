@@ -3508,4 +3508,75 @@
     await supabaseClient.auth.signOut();
   }
 </script>
+  <script>
+  (function () {
+    if (typeof supabaseClient === "undefined") return;
+
+    const _origReg = window.auReg;
+    window.auReg = async function () {
+      const v = id => (mmq(id).value || "").trim();
+      const fn = v("au-fn"), ln = v("au-ln"), mail = v("au-mail").toLowerCase(), pw = mmq("au-pw").value || "";
+      if (!fn || !ln) { auMsg("Prénom et nom obligatoires."); return; }
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)) { auMsg("Adresse e-mail invalide."); return; }
+      if (pw.length < 6) { auMsg("Mot de passe : 6 caractères minimum."); return; }
+      if (pw !== mmq("au-pw2").value) { auMsg("Les mots de passe ne correspondent pas."); return; }
+
+      const res = await inscrireCompte(mail, pw);
+      if (!res.ok) {
+        auMsg(res.message || "Erreur lors de l'inscription Supabase.");
+        return;
+      }
+
+      const pseudo = v("au-ps") || fn;
+      const existing = pfUsers()[mail];
+      const u = existing
+        ? Object.assign({}, existing, { first: fn, last: ln, pseudo })
+        : { email: mail, first: fn, last: ln, pseudo, salt: pfSalt(), hash: "", p: pfNew() };
+      pfPut(u);
+      auIn(u);
+    };
+
+    const _origLogin = window.auLogin;
+    window.auLogin = async function () {
+      const m = (mmq("au-mail").value || "").trim().toLowerCase();
+      const pw = mmq("au-pw").value || "";
+      if (!m || !pw) { auMsg("Renseigne ton e-mail et ton mot de passe."); return; }
+
+      const res = await connecterCompte(m, pw);
+      if (res.ok && res.user) {
+        const mail = (res.user.email || m).toLowerCase();
+        const nick = mail.split("@")[0];
+        const u = pfUsers()[mail] || {
+          email: mail,
+          first: nick,
+          last: "",
+          pseudo: nick,
+          salt: pfSalt(),
+          hash: "",
+          p: pfNew()
+        };
+        pfPut(u);
+        auIn(u);
+        return;
+      }
+
+      const localUser = pfUsers()[m];
+      if (localUser && localUser.hash && await pfHash(pw, localUser.salt) === localUser.hash) {
+        auIn(localUser);
+        return;
+      }
+
+      auMsg((res && res.message) || "E-mail ou mot de passe incorrect.");
+    };
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const logoutBtn = document.getElementById("nav-btn-logout");
+      if (logoutBtn) {
+        logoutBtn.addEventListener("click", () => {
+          deconnecterCompte().catch(() => {});
+        });
+      }
+    });
+  })();
+</script>
 </html>
