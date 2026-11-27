@@ -3486,4 +3486,26 @@
     { const b = mmStart; mmStart = function () { window.LASTG = "mm"; mmq("mm-end-t").textContent = "Fin du Mercato"; b(); }; }
   </script>
 </body>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+  const SUPABASE_URL = "https://lmcrascokhibxtrhvsn.supabase.co";
+  const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_d1WygFDRdFXLUQxZIvckcA_pZJ3Jcmo";
+  const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+
+  async function inscrireCompte(email, password) {
+    const { data, error } = await supabaseClient.auth.signUp({ email, password });
+    if (error) return { ok: false, message: error.message };
+    return { ok: true, user: data.user };
+  }
+
+  async function connecterCompte(email, password) {
+    const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
+    if (error) return { ok: false, message: error.message };
+    return { ok: true, user: data.user };
+  }
+
+  async function deconnecterCompte() {
+    await supabaseClient.auth.signOut();
+  }
+</script>
 </html>
